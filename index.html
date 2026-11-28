@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AssetTales</title>
+<meta name="description" content="Short-form business stories about the decisions, risks, and turning points behind well-known companies.">
+<style>
+:root{--bg:#fcf8f6;--text:#2a0a1e;--muted:rgba(42,10,30,.62);--border:rgba(42,10,30,.12);--navy:#071426;--blue:#087BEB}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+main{width:min(100% - 2rem,42rem);margin:0 auto;padding:2.5rem 0}
+h1{font-size:clamp(2rem,9vw,3rem);letter-spacing:-.03em;line-height:1.05;margin:0 0 .4rem}h2{font-size:1.5rem;letter-spacing:-.02em;margin:2.5rem 0 .75rem}h3{margin:0 0 .25rem;font-size:1.05rem}
+.tag{color:var(--blue);font-weight:600;margin:0 0 .75rem}.lead{color:var(--muted);margin:0 0 1.5rem}
+img,video{display:block;width:100%;max-width:420px;border-radius:14px;background:#000;margin:1rem 0}
+.row{border-top:1px solid var(--border);padding:1rem 0}.row p{margin:.25rem 0 .5rem;color:var(--muted)}a{color:var(--blue)}
+footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--border);margin-top:2.5rem;padding-top:1rem}
+#gate{min-height:100vh;display:grid;place-items:center;padding:1rem}#gate form{text-align:center;width:min(100%,20rem)}
+#gate input{width:100%;font:inherit;font-size:1.5rem;letter-spacing:.5em;text-align:center;padding:.75rem;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--text)}
+#gate button{margin-top:.75rem;width:100%;min-height:3rem;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:600}
+#err{color:#a3293b;min-height:1.5rem;margin:.5rem 0 0}.hidden{display:none}
+</style></head><body>
+<section id="gate"><form id="f"><h1>AssetTales</h1><p class="lead">Enter the PIN to continue.</p>
+<input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN"><p id="err" role="alert"></p><button type="submit">Enter</button></form></section>
+<main id="site" class="hidden">
+<h1>AssetTales</h1><p class="tag">Every Fortune Has a Story.</p>
+<p class="lead">Short-form business stories about the decisions, risks, and turning points behind well-known companies.</p>
+<img src="logo.jpg" alt="AssetTales logo: rising bars over a silver and blue swoosh, tagline Every Fortune Has a Story.">
+<h2>Opening animation</h2><p>The five-second AssetTales logo opening.</p>
+<video src="logo-animation.mp4" controls playsinline preload="metadata" poster="logo.jpg"></video>
+<h2>What we do</h2><p>AssetTales tells short-form business stories through concise videos. These story notes draw on two completed stories from the AssetTales video archive and link to original sources.</p>
+<h2>Stories</h2>
+<div class="row"><h3>Domino’s: the recipe change and the bad reviews</h3><p>In December 2009, Domino’s launched its Pizza Turnaround campaign and put customer criticism into the story of its new pizza. The company reported domestic same-store sales growth of 14.3% in the first quarter of 2010. Domino’s attributed the increase to higher store traffic after the new pizza was introduced; the sales result does not isolate the effect of advertising from the product change or other factors.</p><a href="https://business.columbia.edu/insights/brand-talk/dominos-wins-eating-little-humble-pie" rel="noopener">View source</a></div>
+<div class="row"><h3>YouTube: a $1.65 billion deal that kept growing</h3><p>Google announced in October 2006 that it had agreed to acquire YouTube for $1.65 billion in stock. Alphabet later reported that YouTube’s revenue across advertising and subscriptions exceeded $60 billion for the full year 2025.</p><a href="https://www.sec.gov/Archives/edgar/data/1288776/000119312506206884/dex991.htm" rel="noopener">View source</a></div>
+<h2>Sources</h2>
+<div class="row"><h3>Domino’s first-quarter 2010 results</h3><p>Domino’s May 4, 2010 release reports 14.3% domestic same-store sales growth and attributes the increase to store traffic following the new pizza’s introduction.</p><a href="https://www.sec.gov/Archives/edgar/data/1286681/000119312510105392/dex991.htm" rel="noopener">View source</a></div>
+<div class="row"><h3>Alphabet’s fiscal 2025 results</h3><p>Alphabet’s February 4, 2026 results state that YouTube revenue across ads and subscriptions exceeded $60 billion for full year 2025.</p><a href="https://www.sec.gov/Archives/edgar/data/1652044/000119312026000012/googexhibit991q42025.htm" rel="noopener">View source</a></div>
+<div class="row"><h3>Google’s 2006 YouTube acquisition announcement</h3><p>Google’s October 9, 2006 announcement states that it had agreed to acquire YouTube for $1.65 billion in stock.</p><a href="https://www.sec.gov/Archives/edgar/data/1288776/000119312506206884/dex991.htm" rel="noopener">View source</a></div>
+<div class="row"><h3>Columbia Business School on Domino’s Pizza Turnaround</h3><p>A Columbia Business School article describes the 2009 campaign and its use of customer criticism.</p><a href="https://business.columbia.edu/insights/brand-talk/dominos-wins-eating-little-humble-pie" rel="noopener">View source</a></div>
+<footer>Story notes based on the AssetTales video archive.</footer></main>
+<script>
+const HASH="0343742c11cbb710219790a17c5f4a7bc8e258bb7d403e130acb658cf41a7012";
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function open(){document.getElementById("gate").classList.add("hidden");document.getElementById("site").classList.remove("hidden")}
+if(sessionStorage.getItem("at")==="1")open();
+document.getElementById("f").addEventListener("submit",async e=>{e.preventDefault();const v=document.getElementById("pin").value;
+if(await sha("assettales:"+v)===HASH){sessionStorage.setItem("at","1");open()}else{document.getElementById("err").textContent="Wrong PIN";document.getElementById("pin").value=""}});
+</script></body></html>
