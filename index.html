@@ -18,7 +18,7 @@ footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--border);ma
 #err{color:#a3293b;min-height:1.5rem;margin:.5rem 0 0}.hidden{display:none}
 </style></head><body>
 <section id="gate"><form id="f"><h1>AssetTales</h1><p class="lead">Enter the PIN to continue.</p>
-<input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN"><p id="err" role="alert"></p><button type="submit">Enter</button></form></section>
+<input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autofocus autocomplete="off" aria-label="PIN"><p id="err" role="alert"></p><button type="submit" id="go">Enter</button></form></section>
 <main id="site" class="hidden">
 <h1>AssetTales</h1><p class="tag">Every Fortune Has a Story.</p>
 <p class="lead">Short-form business stories about the decisions, risks, and turning points behind well-known companies.</p>
@@ -36,10 +36,39 @@ footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--border);ma
 <div class="row"><h3>Columbia Business School on Domino’s Pizza Turnaround</h3><p>A Columbia Business School article describes the 2009 campaign and its use of customer criticism.</p><a href="https://business.columbia.edu/insights/brand-talk/dominos-wins-eating-little-humble-pie" rel="noopener">View source</a></div>
 <footer>Story notes based on the AssetTales video archive.</footer></main>
 <script>
-const HASH="0343742c11cbb710219790a17c5f4a7bc8e258bb7d403e130acb658cf41a7012";
-async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-function open(){document.getElementById("gate").classList.add("hidden");document.getElementById("site").classList.remove("hidden")}
-if(sessionStorage.getItem("at")==="1")open();
-document.getElementById("f").addEventListener("submit",async e=>{e.preventDefault();const v=document.getElementById("pin").value;
-if(await sha("assettales:"+v)===HASH){sessionStorage.setItem("at","1");open()}else{document.getElementById("err").textContent="Wrong PIN";document.getElementById("pin").value=""}});
+(function(){
+var HASH="0343742c11cbb710219790a17c5f4a7bc8e258bb7d403e130acb658cf41a7012";
+function sha256(ascii){
+  function rr(v,a){return(v>>>a)|(v<<(32-a))}
+  var mp=Math.pow,mw=mp(2,32),i,j,res="",words=[],al=ascii.length*8,hash=[],k=[],pc=0,ic={};
+  for(var c=2;pc<64;c++){if(!ic[c]){for(i=0;i<313;i+=c)ic[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}}
+  ascii+="\x80";while(ascii.length%64-56)ascii+="\x00";
+  for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);words[i>>2]|=j<<((3-i)%4)*8}
+  words[words.length]=(al/mw)|0;words[words.length]=al;
+  for(j=0;j<words.length;){
+    var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+    for(i=0;i<64;i++){
+      var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+      var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^(~e&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;hash.pop();
+    }
+    for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0;
+  }
+  for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:"")+b.toString(16)}
+  return res;
+}
+function store(k,v){try{if(v===undefined)return window.sessionStorage.getItem(k);window.sessionStorage.setItem(k,v)}catch(e){return null}}
+function show(){document.getElementById("gate").className="hidden";document.getElementById("site").className=""}
+function check(){
+  var el=document.getElementById("pin");var v=(el.value||"").replace(/[^0-9]/g,"");
+  if(v.length<4){return}
+  if(sha256("assettales:"+v)===HASH){store("at","1");show()}
+  else{document.getElementById("err").textContent="Wrong PIN";el.value=""}
+}
+if(store("at")==="1")show();
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();check()});
+document.getElementById("go").addEventListener("click",function(e){e.preventDefault();check()});
+document.getElementById("pin").addEventListener("input",function(){document.getElementById("err").textContent="";if(this.value.length>=4)check()});
+})();
 </script></body></html>
