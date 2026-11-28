@@ -63,10 +63,9 @@ function show(){document.getElementById("gate").className="hidden";document.getE
 function check(){
   var el=document.getElementById("pin");var v=(el.value||"").replace(/[^0-9]/g,"");
   if(v.length<4){return}
-  if(sha256("assettales:"+v)===HASH){store("at","1");show()}
+  if(sha256("assettales:"+v)===HASH){show()}
   else{document.getElementById("err").textContent="Wrong PIN";el.value=""}
 }
-if(store("at")==="1")show();
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();check()});
 document.getElementById("go").addEventListener("click",function(e){e.preventDefault();check()});
 document.getElementById("pin").addEventListener("input",function(){document.getElementById("err").textContent="";if(this.value.length>=4)check()});
