@@ -15,7 +15,7 @@ footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--border);ma
 #gate{min-height:100vh;display:grid;place-items:center;padding:1rem}#gate form{text-align:center;width:min(100%,20rem)}
 #gate input{width:100%;font:inherit;font-size:1.5rem;letter-spacing:.5em;text-align:center;padding:.75rem;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--text)}
 #gate button{margin-top:.75rem;width:100%;min-height:3rem;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:600}
-#err{color:#a3293b;min-height:1.5rem;margin:.5rem 0 0}.hidden{display:none}
+#err{color:#a3293b;min-height:1.5rem;margin:.5rem 0 0}.hidden{display:none!important}
 </style></head><body>
 <section id="gate"><form id="f"><h1>AssetTales</h1><p class="lead">Enter the PIN to continue.</p>
 <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autofocus autocomplete="off" aria-label="PIN"><p id="err" role="alert"></p><button type="submit" id="go">Enter</button></form></section>
@@ -59,7 +59,7 @@ function sha256(ascii){
   return res;
 }
 function store(k,v){try{if(v===undefined)return window.sessionStorage.getItem(k);window.sessionStorage.setItem(k,v)}catch(e){return null}}
-function show(){document.getElementById("gate").className="hidden";document.getElementById("site").className=""}
+function show(){document.getElementById("gate").className="hidden";document.getElementById("site").className="";try{window.scrollTo(0,0)}catch(e){}}
 function check(){
   var el=document.getElementById("pin");var v=(el.value||"").replace(/[^0-9]/g,"");
   if(v.length<4){return}
