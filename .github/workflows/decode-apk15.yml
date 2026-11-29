@@ -1,0 +1,25 @@
+name: apk-publish-15
+on:
+  push:
+    paths:
+      - '.apk-build/trigger15.txt'
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and verify
+        run: |
+          cat .apk-build/p15-part00.b64 .apk-build/p15-part01.b64 .apk-build/p15-part02.b64 | base64 -d > app/assettales-1.5.apk
+          test "$(stat -c %s app/assettales-1.5.apk)" = "427411"
+          echo "c103c074f0a1ba3362341c217921a264a6c6172deb4526f0e6ea54d81ae9c93b  app/assettales-1.5.apk" | sha256sum -c -
+      - name: Commit APK and remove temp files
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -rq .apk-build
+          git add app/assettales-1.5.apk
+          git commit -m "Publish assettales-1.5.apk"
+          git push
