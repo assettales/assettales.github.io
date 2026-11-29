@@ -1,0 +1,23 @@
+name: assemble-apk
+on:
+  push:
+    paths:
+      - '.apk-build/trigger.txt'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        run: |
+          cat .apk-build/part0 .apk-build/part1 .apk-build/part2 | base64 -d > app/assettales-1.9.apk
+          echo "3f686bb8d0a1381bd701ca9d39e3a104127bbc160ffb3932cf3784d909d7a2f1  app/assettales-1.9.apk" | sha256sum -c -
+      - name: Commit APK
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/assettales-1.9.apk
+          git commit -m "Add app 1.9 APK"
+          git push
