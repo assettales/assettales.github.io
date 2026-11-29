@@ -59,13 +59,12 @@ footer b{color:#fff}
 </style></head>
 <body><script>
 (function(){
-try{if(sessionStorage.getItem('at_intro')||matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}
+try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}
 var d=document,o=d.createElement('div');o.id='intro';o.setAttribute('role','dialog');o.setAttribute('aria-label','AssetTales intro');
 o.innerHTML='<video muted playsinline autoplay preload="auto" src="/logo-animation.mp4"></video><button type="button">Skip</button>';
 d.body.insertBefore(o,d.body.firstChild);
 var v=o.querySelector('video'),done=false,prev=d.documentElement.style.overflow;d.documentElement.style.overflow='hidden';
-function end(slow){if(done)return;done=true;try{sessionStorage.setItem('at_intro','1')}catch(e){}
-if(slow===true)o.classList.add('slow');o.classList.add('out');d.documentElement.style.overflow=prev;setTimeout(function(){o.remove()},slow===true?1900:800)}
+function end(slow){if(done)return;done=true;if(slow===true)o.classList.add('slow');o.classList.add('out');d.documentElement.style.overflow=prev;setTimeout(function(){o.remove()},slow===true?1900:800)}
 v.addEventListener('ended',function(){end(true)});v.addEventListener('error',function(){end()});v.addEventListener('timeupdate',function(){if(v.currentTime>=2.7)end(true)});
 o.querySelector('button').addEventListener('click',function(){end()});
 d.addEventListener('keydown',function(e){if(e.key==='Escape')end()});
