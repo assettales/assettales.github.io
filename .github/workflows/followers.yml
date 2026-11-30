@@ -1,0 +1,63 @@
+name: followers
+on:
+  schedule:
+    - cron: '21 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: followers
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read public follower counts
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re, urllib.request, datetime, os
+          UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          def get(url):
+              r = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
+              return urllib.request.urlopen(r, timeout=30).read().decode("utf-8", "replace")
+          def tiktok():
+              h = get("https://www.tiktok.com/@assettales")
+              m = re.search(r'"statsV2":\{[^}]*?"followerCount":"(\d+)"', h) or re.search(r'"stats":\{"followerCount":(\d+)', h)
+              return int(m.group(1)) if m else None
+          def snapchat():
+              h = get("https://www.snapchat.com/add/assettales")
+              m = re.search(r'"subscriberCount":"(\d+)"', h)
+              return int(m.group(1)) if m else None
+          now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          try:
+              old = json.load(open("followers.json")).get("platforms", {})
+          except Exception:
+              old = {}
+          out = {}
+          for name, fn in (("tiktok", tiktok), ("snapchat", snapchat)):
+              try:
+                  n = fn()
+              except Exception as e:
+                  print(name, "error", type(e).__name__)
+                  n = None
+              if n is not None:
+                  out[name] = {"n": n, "at": now}
+              elif name in old:
+                  out[name] = old[name]
+              print(name, n)
+          json.dump({"generatedAt": now, "platforms": out}, open("followers.json", "w"), indent=1)
+          open("followers.json", "a").write("\n")
+          PY
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "followers"
+          git config user.email "followers@users.noreply.github.com"
+          git add followers.json
+          git diff --cached --quiet && exit 0
+          git commit -m "followers"
+          git pull --rebase origin main
+          git push origin HEAD:main
