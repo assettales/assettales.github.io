@@ -42,6 +42,66 @@ jobs:
               if s.get("hiddenSubscriberCount"):
                   return None
               return int(s["subscriberCount"])
+          def ytvideos():
+              k = os.environ.get("YOUTUBE_API_KEY", "")
+              if not k:
+                  return None
+              j = json.loads(get("https://www.googleapis.com/youtube/v3/channels?part=statistics,contentDetails&id=UCQIdtB3qHrhgIBsT0vnUZJg&key=" + k))
+              it = j["items"][0]
+              if int(it["statistics"].get("videoCount", "0")) == 0:
+                  return []
+              pl = it["contentDetails"]["relatedPlaylists"]["uploads"]
+              j = json.loads(get("https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=2&playlistId=" + pl + "&key=" + k))
+              ids = [x["contentDetails"]["videoId"] for x in j.get("items", [])]
+              if not ids:
+                  return []
+              j = json.loads(get("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=" + ",".join(ids) + "&key=" + k))
+              out = []
+              for v in j.get("items", []):
+                  s = v.get("statistics", {})
+                  o = {"id": v["id"], "title": v["snippet"]["title"], "publishedAt": v["snippet"]["publishedAt"], "url": "https://www.youtube.com/watch?v=" + v["id"]}
+                  for a, b in (("views", "viewCount"), ("likes", "likeCount"), ("comments", "commentCount")):
+                      if b in s:
+                          o[a] = int(s[b])
+                  out.append(o)
+              out.sort(key=lambda o: o["publishedAt"], reverse=True)
+              return out[:2]
+          def tkvideos():
+              h = get("https://www.tiktok.com/@assettales")
+              m = re.search(r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', h, re.S)
+              if not m:
+                  return None
+              d = json.loads(m.group(1))
+              found = []
+              def walk(o):
+                  if isinstance(o, dict):
+                      st = o.get("stats")
+                      if isinstance(st, dict) and "playCount" in st and "id" in o:
+                          found.append(o)
+                      for v in o.values():
+                          walk(v)
+                  elif isinstance(o, list):
+                      for v in o:
+                          walk(v)
+              walk(d)
+              if not found:
+                  vc = re.search(r'"videoCount":(\d+)', h)
+                  return [] if (vc and int(vc.group(1)) == 0) else None
+              seen = {}
+              for o in found:
+                  seen[o["id"]] = o
+              items = sorted(seen.values(), key=lambda o: int(o.get("createTime", 0)), reverse=True)[:2]
+              out = []
+              for o in items:
+                  st = o["stats"]
+                  v = {"id": o["id"], "title": (o.get("desc") or "")[:120], "url": "https://www.tiktok.com/@assettales/video/" + str(o["id"])}
+                  if o.get("createTime"):
+                      v["publishedAt"] = datetime.datetime.fromtimestamp(int(o["createTime"]), datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                  for a, b in (("views", "playCount"), ("likes", "diggCount"), ("comments", "commentCount"), ("shares", "shareCount"), ("saves", "collectCount")):
+                      if b in st:
+                          v[a] = int(st[b])
+                  out.append(v)
+              return out
           now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
           try:
               old = json.load(open("followers.json")).get("platforms", {})
@@ -61,13 +121,32 @@ jobs:
               print(name, n)
           json.dump({"generatedAt": now, "platforms": out}, open("followers.json", "w"), indent=1)
           open("followers.json", "a").write("\n")
+          try:
+              oldv = json.load(open("video-stats.json")).get("platforms", {})
+          except Exception:
+              oldv = {}
+          vout = {}
+          for name, fn in (("youtube", ytvideos), ("tiktok", tkvideos)):
+              try:
+                  vs = fn()
+              except Exception as e:
+                  print(name, "videos error", type(e).__name__)
+                  vs = None
+              if vs is not None:
+                  vout[name] = {"state": "ok", "at": now, "videos": vs}
+              else:
+                  prev = oldv.get(name, {})
+                  vout[name] = {"state": "unavailable", "at": prev.get("at"), "videos": prev.get("videos", [])}
+              print(name, "videos", None if vs is None else len(vs))
+          json.dump({"generatedAt": now, "platforms": vout}, open("video-stats.json", "w"), indent=1)
+          open("video-stats.json", "a").write("\n")
           PY
       - name: Commit
         run: |
           set -euo pipefail
           git config user.name "followers"
           git config user.email "followers@users.noreply.github.com"
-          git add followers.json
+          git add followers.json video-stats.json
           git diff --cached --quiet && exit 0
           git commit -m "followers"
           git pull --rebase origin main
