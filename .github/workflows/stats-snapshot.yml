@@ -1,0 +1,48 @@
+name: stats-snapshot
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stats-snapshot
+  cancel-in-progress: false
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch stats and encrypt
+        env:
+          EXPORT_SECRET: ${{ secrets.EXPORT_SECRET }}
+          SNAPSHOT_KEY: ${{ secrets.SNAPSHOT_KEY }}
+        run: |
+          set -euo pipefail
+          curl -sS --fail --retry 3 --retry-delay 5 --max-time 30 \
+            -H "Authorization: Bearer ${EXPORT_SECRET}" \
+            https://assettales-stats.assettales.workers.dev/x/snap -o /tmp/snap.json
+          mkdir -p s
+          node --input-type=module -e '
+          import fs from "node:fs";
+          const raw = fs.readFileSync("/tmp/snap.json", "utf8");
+          const j = JSON.parse(raw);
+          if (!j.generatedAt || !j.ranges || !j.ranges["30"] || !j.ranges["90"] || !j.ranges["7"]) throw new Error("bad export");
+          const c = globalThis.crypto;
+          const kb = await c.subtle.digest("SHA-256", new TextEncoder().encode(process.env.SNAPSHOT_KEY));
+          const key = await c.subtle.importKey("raw", kb, "AES-GCM", false, ["encrypt"]);
+          const iv = c.getRandomValues(new Uint8Array(12));
+          const ct = new Uint8Array(await c.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(raw)));
+          const b64 = (u) => Buffer.from(u).toString("base64");
+          fs.writeFileSync("s/stats.enc", JSON.stringify({ v: 1, iv: b64(iv), ct: b64(ct) }) + "\n");
+          '
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "stats-snapshot"
+          git config user.email "stats-snapshot@users.noreply.github.com"
+          git add s/stats.enc
+          git commit -m "stats snapshot"
+          git pull --rebase origin main
+          git push origin HEAD:main
