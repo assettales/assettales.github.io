@@ -2,6 +2,9 @@ name: followers
 on:
   schedule:
     - cron: '21 * * * *'
+  push:
+    paths:
+      - 's/browser.enc'
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,6 +17,24 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Load previous private copy
+        env:
+          SNAPSHOT_KEY: ${{ secrets.SNAPSHOT_KEY }}
+        run: |
+          echo '{}' > /tmp/prev.json
+          if [ -f s/social.enc ]; then
+            node --input-type=module -e '
+            import fs from "node:fs";
+            const c = globalThis.crypto, b = (s) => Buffer.from(s, "base64");
+            try {
+              const e = JSON.parse(fs.readFileSync("s/social.enc", "utf8"));
+              const kb = await c.subtle.digest("SHA-256", new TextEncoder().encode(process.env.SNAPSHOT_KEY));
+              const key = await c.subtle.importKey("raw", kb, "AES-GCM", false, ["decrypt"]);
+              const pt = await c.subtle.decrypt({ name: "AES-GCM", iv: b(e.iv) }, key, b(e.ct));
+              fs.writeFileSync("/tmp/prev.json", Buffer.from(pt));
+            } catch (err) { console.log("no previous copy"); }
+            ' || true
+          fi
       - name: Read public follower counts
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -104,7 +125,7 @@ jobs:
               return out
           now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
           try:
-              old = json.load(open("followers.json")).get("platforms", {})
+              old = json.load(open("/tmp/prev.json")).get("followers", {}).get("platforms", {})
           except Exception:
               old = {}
           out = {}
@@ -119,10 +140,10 @@ jobs:
               elif name in old:
                   out[name] = old[name]
               print(name, n)
-          json.dump({"generatedAt": now, "platforms": out}, open("followers.json", "w"), indent=1)
-          open("followers.json", "a").write("\n")
+          json.dump({"generatedAt": now, "platforms": out}, open("/tmp/followers.json", "w"), indent=1)
+          open("/tmp/followers.json", "a").write("\n")
           try:
-              oldv = json.load(open("video-stats.json")).get("platforms", {})
+              oldv = json.load(open("/tmp/prev.json")).get("video", {}).get("platforms", {})
           except Exception:
               oldv = {}
           vout = {}
@@ -138,15 +159,47 @@ jobs:
                   prev = oldv.get(name, {})
                   vout[name] = {"state": "unavailable", "at": prev.get("at"), "videos": prev.get("videos", [])}
               print(name, "videos", None if vs is None else len(vs))
-          json.dump({"generatedAt": now, "platforms": vout}, open("video-stats.json", "w"), indent=1)
-          open("video-stats.json", "a").write("\n")
+          json.dump({"generatedAt": now, "platforms": vout}, open("/tmp/video-stats.json", "w"), indent=1)
+          open("/tmp/video-stats.json", "a").write("\n")
           PY
+      - name: Merge and encrypt private copy
+        env:
+          SNAPSHOT_KEY: ${{ secrets.SNAPSHOT_KEY }}
+          BROWSER_PRIVKEY: ${{ secrets.BROWSER_PRIVKEY }}
+        run: |
+          set -euo pipefail
+          node --input-type=module -e '
+          import fs from "node:fs";
+          const c = globalThis.crypto, b = (s) => Buffer.from(s, "base64"), u = (x) => Buffer.from(x).toString("base64url");
+          const rd = (p, d) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch (e) { return d; } };
+          const prev = rd("/tmp/prev.json", {});
+          let browser = prev.browser || {};
+          if (fs.existsSync("s/browser.enc") && process.env.BROWSER_PRIVKEY) {
+            try {
+              const pubj = rd("s/pub.json", null); const raw = b(pubj.pub);
+              const jwk = { kty: "EC", crv: "P-256", x: u(raw.subarray(1, 33)), y: u(raw.subarray(33, 65)), d: process.env.BROWSER_PRIVKEY.trim() };
+              const priv = await c.subtle.importKey("jwk", jwk, { name: "ECDH", namedCurve: "P-256" }, false, ["deriveBits"]);
+              const e = rd("s/browser.enc", null);
+              const epk = await c.subtle.importKey("raw", b(e.epk), { name: "ECDH", namedCurve: "P-256" }, false, []);
+              const sh = await c.subtle.deriveBits({ name: "ECDH", public: epk }, priv, 256);
+              const k2 = await c.subtle.importKey("raw", await c.subtle.digest("SHA-256", sh), "AES-GCM", false, ["decrypt"]);
+              browser = JSON.parse(Buffer.from(await c.subtle.decrypt({ name: "AES-GCM", iv: b(e.iv) }, k2, b(e.ct))).toString("utf8"));
+            } catch (err) { console.log("browser copy not readable, keeping previous"); }
+          }
+          const out = { v: 1, generatedAt: new Date().toISOString(), followers: rd("/tmp/followers.json", {}), video: rd("/tmp/video-stats.json", {}), browser };
+          const kb = await c.subtle.digest("SHA-256", new TextEncoder().encode(process.env.SNAPSHOT_KEY));
+          const key = await c.subtle.importKey("raw", kb, "AES-GCM", false, ["encrypt"]);
+          const iv = c.getRandomValues(new Uint8Array(12));
+          const ct = new Uint8Array(await c.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(out))));
+          fs.mkdirSync("s", { recursive: true });
+          fs.writeFileSync("s/social.enc", JSON.stringify({ v: 1, iv: Buffer.from(iv).toString("base64"), ct: Buffer.from(ct).toString("base64") }) + "\n");
+          '
       - name: Commit
         run: |
           set -euo pipefail
           git config user.name "followers"
           git config user.email "followers@users.noreply.github.com"
-          git add followers.json video-stats.json
+          git add s/social.enc
           git diff --cached --quiet && exit 0
           git commit -m "followers"
           git pull --rebase origin main
