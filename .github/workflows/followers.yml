@@ -88,39 +88,35 @@ jobs:
               out.sort(key=lambda o: o["publishedAt"], reverse=True)
               return out[:2]
           def tkvideos():
-              h = get("https://www.tiktok.com/@assettales")
-              m = re.search(r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', h, re.S)
-              if not m:
+              ids = []
+              try:
+                  ids = [x.strip() for x in open("tiktok-ids.txt").read().split() if x.strip().isdigit()]
+              except Exception:
+                  pass
+              if not ids:
+                  ids = ["7714049620132793618"]
+              items = []
+              for vid in ids[:12]:
+                  try:
+                      h = get("https://www.tiktok.com/@assettales/video/" + vid)
+                      m = re.search(r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', h, re.S)
+                      d = json.loads(m.group(1))
+                      it = d["__DEFAULT_SCOPE__"]["webapp.video-detail"]["itemInfo"]["itemStruct"]
+                      st = it["stats"]
+                      items.append((int(it.get("createTime", 0)), vid, it, st))
+                  except Exception as e:
+                      print("tiktok video", vid, "error", type(e).__name__)
+              if not items:
                   return None
-              d = json.loads(m.group(1))
-              found = []
-              def walk(o):
-                  if isinstance(o, dict):
-                      st = o.get("stats")
-                      if isinstance(st, dict) and "playCount" in st and "id" in o:
-                          found.append(o)
-                      for v in o.values():
-                          walk(v)
-                  elif isinstance(o, list):
-                      for v in o:
-                          walk(v)
-              walk(d)
-              if not found:
-                  vc = re.search(r'"videoCount":(\d+)', h)
-                  return [] if (vc and int(vc.group(1)) == 0) else None
-              seen = {}
-              for o in found:
-                  seen[o["id"]] = o
-              items = sorted(seen.values(), key=lambda o: int(o.get("createTime", 0)), reverse=True)[:2]
+              items.sort(key=lambda t: t[0], reverse=True)
               out = []
-              for o in items:
-                  st = o["stats"]
-                  v = {"id": o["id"], "title": (o.get("desc") or "")[:120], "url": "https://www.tiktok.com/@assettales/video/" + str(o["id"])}
-                  if o.get("createTime"):
-                      v["publishedAt"] = datetime.datetime.fromtimestamp(int(o["createTime"]), datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-                  for a, b in (("views", "playCount"), ("likes", "diggCount"), ("comments", "commentCount"), ("shares", "shareCount"), ("saves", "collectCount")):
-                      if b in st:
-                          v[a] = int(st[b])
+              for ct, vid, it, st in items[:2]:
+                  v = {"id": vid, "title": (it.get("desc") or "")[:120], "url": "https://www.tiktok.com/@assettales/video/" + vid}
+                  if ct:
+                      v["publishedAt"] = datetime.datetime.fromtimestamp(ct, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                  for a2, b2 in (("views", "playCount"), ("likes", "diggCount"), ("comments", "commentCount"), ("shares", "shareCount"), ("saves", "collectCount")):
+                      if b2 in st:
+                          v[a2] = int(st[b2])
                   out.append(v)
               return out
           now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
