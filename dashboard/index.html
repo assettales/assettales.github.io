@@ -257,7 +257,6 @@ var _all='<p class="psall">Overall: <strong>'+_D+' shots passed</strong>'+(_Tt?'
 _d.innerHTML='<h2>Production status</h2><table><thead><tr><th>Worker</th><th>Story</th><th>Shot</th><th>Status</th><th>Strikes</th><th>Updated</th></tr></thead><tbody>'+_rows+'</tbody></table>'+_all+'<div class="pssc">'+_chips+'</div><p class="psupd">Passed shots counted from the gate log, latest verdict per shot. A dash means no confirmed number yet. Feed updated '+_ag(j.updated_at)+' · page refreshes every 30 seconds.</p>';
 out.appendChild(_d)}
 }
-}
 async function loadProd(){let j;try{j=await api('/api/production')}catch(e){pbClearLoading();out.innerHTML='<div id="stats">'+pbPanel+'<p class="muted">'+(/http 404/.test(e.message)?'No production data yet. The board fills in as soon as the first line reports in.':'Could not load production status ('+esc(e.message)+'). Retrying every 30 seconds.')+'</p></div>';return}pbClearLoading();renderProd(j)}
 const PBSAMPLE={updated_at:new Date().toISOString(),lines:[
 {worker:'Pally 1',story_id:'S09',story:'Nike',doing:'Rendering scene 4 of 9',eta:new Date(Date.now()+42*6e4).toISOString()},
