@@ -188,7 +188,7 @@ async function render(days){
   if(MV){const h=sb.querySelector('.shead h3');if(h)h.textContent='Visitor analytics';
   row.innerHTML='<a href="./" style="color:var(--blue);font-weight:600;text-decoration:none">\u2190 Back to dashboard</a>';
   [...document.getElementById('site').children].forEach(c=>{if(c.tagName==='STYLE'||c.tagName==='IMG'||c.tagName==='H1'||(c.tagName==='P'&&c.classList.contains('tag'))||c===box)return;c.style.display='none'})}
-  else{row.innerHTML='<a href="?view=analytics" style="display:inline-block;padding:.65rem 1.2rem;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600">Visitor analytics</a>';
+  else{row.innerHTML='<span style="display:flex;gap:8px;flex-wrap:wrap"><a href="?view=production" style="display:inline-block;padding:.65rem 1.2rem;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600">Production board</a><a href="?view=analytics" style="display:inline-block;padding:.65rem 1.2rem;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600">Visitor analytics</a></span>';
   [...sb.children].forEach(c=>{if(c!==lo)c.style.display='none'});[...box.children].forEach(c=>{if(c!==sb)c.style.display='none'})}
   if(lo){lo.style.margin='0';row.appendChild(lo)}
   sb.insertAdjacentElement('afterbegin',row)}}
