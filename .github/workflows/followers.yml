@@ -50,10 +50,6 @@ jobs:
               h = get("https://www.tiktok.com/@assettales")
               m = re.search(r'"statsV2":\{[^}]*?"followerCount":"(\d+)"', h) or re.search(r'"stats":\{"followerCount":(\d+)', h)
               return int(m.group(1)) if m else None
-          def snapchat():
-              h = get("https://www.snapchat.com/add/assettales")
-              m = re.search(r'"subscriberCount":"(\d+)"', h)
-              return int(m.group(1)) if m else None
           def youtube():
               k = os.environ.get("YOUTUBE_API_KEY", "")
               if not k:
@@ -125,7 +121,7 @@ jobs:
           except Exception:
               old = {}
           out = {}
-          for name, fn in (("tiktok", tiktok), ("snapchat", snapchat), ("youtube", youtube)):
+          for name, fn in (("tiktok", tiktok), ("youtube", youtube)):
               try:
                   n = fn()
               except Exception as e:
