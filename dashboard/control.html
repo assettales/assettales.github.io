@@ -142,6 +142,81 @@ tr:last-child td{border-bottom:0}
 .sd-plat h4{margin:0 0 6px;font-size:13px;display:flex;align-items:center;gap:8px}
 .sd-plat table{width:100%}
 .st-pill{display:inline-block;padding:1px 8px;border-radius:5px;font-size:11px;border:1px solid var(--border);white-space:nowrap}
+
+/* ---------- phone layout (single column, cards, swipeable timeline) ---------- */
+@media (max-width:700px){
+  body{font-size:14px}
+  #topbar{height:auto;flex-wrap:wrap;gap:8px 10px;padding:8px 12px}
+  #topbar .brand{font-size:12px;letter-spacing:.08em}
+  #topbar .meta{display:none}
+  #topbar .spacer{display:none}
+  #topbar .brand{flex:1 1 auto}
+  #topbar .tb{min-height:40px;padding:8px 14px;font-size:13px}
+  #topbar a.tb{display:none}
+  #topbar .pill{order:2}
+  #grid{display:flex;flex-direction:column;gap:12px;padding:10px 10px 24px}
+  #grid>.panel{height:auto!important}
+  #pSched{order:1}#pPerf{order:2}#pQueue{order:3}#pAlerts{order:4}#pAgents{order:5}#pMap{order:6}
+  .panel>header{padding:12px 14px 10px;min-height:48px}
+  .chev{padding:8px 12px;font-size:13px}
+  .pbody{padding:0 12px 14px;overflow:visible}
+  .pbody#perfBody,.pbody#alertsBody{overflow-x:auto}
+  /* schedule: swipe sideways */
+  .lanes{overflow-x:auto;-webkit-overflow-scrolling:touch;justify-content:flex-start;padding-bottom:6px}
+  .lane{min-width:760px;height:38px;flex:none;max-height:none}
+  .lane .lname{width:84px;position:sticky;left:0;background:var(--panel);z-index:6;height:100%;font-size:12px}
+  .chip{height:22px;font-size:11px;padding:2px 8px}
+  #pSched .pbody::before{content:"Swipe the timeline sideways";display:block;color:var(--mut);font-size:11px;padding:0 0 6px}
+  .todaybar{font-size:12.5px}
+  /* queue: cards */
+  #pQueue .scrollwrap,#ovBody .scrollwrap{height:auto;max-height:none;overflow:visible}
+  #pQueue .pbody{max-height:none}
+  table.qt,table.qt tbody{display:block;width:100%}
+  table.qt tr:first-child{display:none}
+  table.qt tr{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:10px 2px;border-bottom:1px solid rgba(39,54,75,.6)}
+  table.qt td{display:block;padding:0;border:0;font-size:13px}
+  table.qt td:nth-child(4){order:1;flex:1 1 60%;font-weight:650;font-size:14.5px}
+  table.qt td:nth-child(2){order:2;margin-left:auto}
+  table.qt td:nth-child(1){order:3;color:var(--sec);font-size:12px}
+  table.qt td:nth-child(1)::before{content:"Line ";color:var(--mut)}
+  table.qt td:nth-child(3){order:4;color:var(--sec);font-size:12px}
+  table.qt td:nth-child(3)::before{content:"ETA ";color:var(--mut)}
+  table.qt td:nth-child(5){order:5;color:var(--sec);font-size:12px}
+  table.qt td:nth-child(6){order:6;flex:1 1 100%;color:var(--sec);font-size:12.5px;white-space:normal;word-break:break-word}
+  #pQueue .pbody{max-height:520px;overflow-y:auto}
+  /* tables elsewhere scroll cleanly */
+  .ovbody table:not(.qt){display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}
+  #perfBody table{font-size:12.5px}
+  #perfBody th{font-size:9px;letter-spacing:0;padding:5px 3px}
+  #perfBody th,#perfBody td{padding:7px 3px}
+  .kpi{min-width:100px;flex:1 1 30%}
+  /* alerts / agents */
+  .healthstrip{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .hchip{flex:0 0 118px}
+  .agentcols{flex-direction:column;gap:14px;height:auto}
+  .arow{padding:8px 0;font-size:13px;flex-wrap:wrap}
+  .arow .astat{max-width:none;white-space:normal;font-size:12.5px}
+  .arow .astat span.t{overflow:visible;white-space:normal}
+  #pAgents .pbody{overflow:visible}
+  /* map */
+  #pMap .pbody{display:block}
+  #pMap #map{height:260px;flex:none}
+  /* overlay = full screen page with a big back button */
+  #overlay{align-items:stretch}
+  #overlay .ovbox{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0}
+  #overlay header{flex-wrap:wrap;gap:8px 12px;padding:10px 12px;position:sticky;top:0;background:var(--panel);z-index:5}
+  #overlay .back{min-height:44px;padding:10px 16px;font-size:14px}
+  #overlay .ovtitle{font-size:15px}
+  #overlay .ovbody{padding:12px;overflow-y:auto;overflow-x:hidden;display:block;-webkit-overflow-scrolling:touch}
+  #overlay .ovbody>.lanes{overflow-x:auto}
+  #overlay .ovbody>#mapBig{height:70vh;min-height:320px}
+  #overlay .ovbody>.agentcols{overflow:visible}
+  #overlay .ovbody>.sd-wrap{overflow:visible}
+  #sdLanes{overflow-x:auto;touch-action:pan-x pan-y}
+  .sd-arrow{padding:10px 18px;font-size:22px}
+  .sd-nav{flex-wrap:wrap}
+  .sd-leg{margin-left:0;flex:1 1 100%}
+}
 /* misc */
 .sk{color:var(--mut);font-size:12px;padding:6px 0}
 .errbox{color:var(--err);font-size:12px;padding:6px 0}
@@ -422,7 +497,7 @@ function renderQueue(bodySel,detail){
   const failed=stories.filter(s=>(s.status||'').toLowerCase()==='failed').length;
   $('queueNote').textContent=stories.length+' stories · '+active.length+' active'+(failed?' · '+failed+' failed':'');
   const rows=(detail?stories:active);
-  let html='<div class="scrollwrap"><table><tr><th>Line</th><th>Status</th><th>ETA</th><th>Story</th><th>ID</th><th>Note</th></tr>';
+  let html='<div class="scrollwrap"><table class="qt"><tr><th>Line</th><th>Status</th><th>ETA</th><th>Story</th><th>ID</th><th>Note</th></tr>';
   if(!rows.length)html+='<tr><td colspan="6" class="dim">Nothing in the queue right now.</td></tr>';
   rows.forEach(s=>html+=storyRow(s,detail));
   html+='</table></div>';
