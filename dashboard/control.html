@@ -192,7 +192,7 @@ const PREVIEW=/*__PREVIEW_DATA__*/null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtN=n=>typeof n==='number'?n.toLocaleString('en-US'):'—';
-function ago(ts){const t=new Date(ts);if(isNaN(t))return'';const m=(Date.now()-t.getTime())/6e4;if(m<1)return'just now';if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<24)return(h<1.5?'1 hr':Math.round(h)+' hrs')+' ago';return Math.round(h/24)+' d ago'}
+function ago(ts){const t=new Date(ts);if(isNaN(t))return'';const sec=(Date.now()-t.getTime())/1e3;if(sec<90)return Math.max(1,Math.round(sec))+'s ago';const m=sec/60;if(m<1)return'just now';if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<24)return(h<1.5?'1 hr':Math.round(h)+' hrs')+' ago';return Math.round(h/24)+' d ago'}
 function clockET(d){return d.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})}
 const PLATFORMS=[
  {key:'youtube',name:'YouTube',color:'var(--yt)',cadenceMin:90},
@@ -285,7 +285,11 @@ function renderGlobal(){
   else if(attn.length){pill.className='pill warn';txt.textContent='attention'}
   else{pill.className='pill ok';txt.textContent='all good'}
   const nLines=S.prod?S.prod.lines.length:0;
-  $('topMeta').textContent=S.prod?('5 platforms · '+nLines+' generators · feed updated '+ago(S.prod.updated_at)):'';
+  let meta='5 platforms · '+nLines+' generators';
+  if(S.prod){meta+=' · feed written '+ago(S.prod.updated_at);meta+=S.prodAt?(' · checked '+ago(S.prodAt)):'';
+    if(S.prodErr)meta+=' · REFRESH FAILING'}
+  else meta+=S.prodErr?' · feed unreachable':'';
+  $('topMeta').textContent=meta;
 }
 /* ================= schedule ================= */
 function parseTimeToET(str){const m=/(\d{1,2}):(\d{2})\s*([AP])M\s*ET/i.exec(str);if(!m)return null;let h=+m[1];if(/P/i.test(m[3])&&h<12)h+=12;if(/A/i.test(m[3])&&h===12)h=0;return h+(+m[2])/60}
@@ -395,7 +399,7 @@ function buildAlerts(){
   const out=[];
   if(S.prod){
     const mins=(Date.now()-new Date(S.prod.updated_at).getTime())/6e4;
-    if(mins>45)out.push({sev:'warn',text:'Production feed has not been written for '+ago(S.prod.updated_at)+'. The upkeep agent writes every 30 min.',at:S.prod.updated_at});
+    if(mins>45)out.push({sev:'warn',text:'Production feed has not been written for '+ago(S.prod.updated_at)+'. The upkeep agent checks every 10 min and writes when something changes.',at:S.prod.updated_at});
     (S.prod.lines||[]).forEach(l=>{if(l.strikes>0)out.push({sev:'err',text:l.worker+': '+l.strikes+' strike'+(l.strikes>1?'s':'')+' on the current job.',at:l.updatedAt})});
   }else if(S.prodErr)out.push({sev:'err',text:'Production feed could not be loaded ('+S.prodErr+').'});
   PLATFORMS.forEach(p=>{const h=platHealth(p);
@@ -452,7 +456,7 @@ function renderAgents(bodySel,detail){
   SUPPORT_ROSTER.forEach(r=>{right+='<div class="arow"><span class="aname">'+esc(r[0])+'</span><span class="arole">'+esc(r[1])+'</span><span class="astat"><span class="t" style="color:var(--mut)">—</span></span></div>'});
   right+='</div>';
   el.innerHTML='<div class="agentcols">'+left+right+'</div>';
-  if(S.prod)$('agentsNote').textContent='feed updated '+ago(S.prod.updated_at);
+  if(S.prod)$('agentsNote').textContent='feed written '+ago(S.prod.updated_at)+(S.prodAt?' · checked '+ago(S.prodAt):'');
 }
 /* ================= map ================= */
 const CENT={"US":[39.8,-98.6],"IL":[31.4,34.8],"GB":[54,-2],"CA":[56.1,-106.3],"DE":[51.2,10.4],"IN":[21,78],"BR":[-10.8,-52.9],"AU":[-25.3,133.8],"FR":[46.6,2.5],"MX":[23.6,-102.6],"PH":[12.9,121.8],"ID":[-2.5,118],"NG":[9.1,8.7],"ZA":[-29,24],"ES":[40.2,-3.6],"IT":[42.8,12.8],"NL":[52.2,5.3],"SE":[62,15],"NO":[64.6,17.8],"PL":[52,19.4],"TR":[39,35.2],"SA":[24.7,44.5],"AE":[24.4,54.4],"EG":[26.8,30.8],"JP":[36.2,138.3],"KR":[36.4,127.9],"PK":[30.4,69.3],"BD":[23.7,90.4],"VN":[14.1,108.3],"TH":[15.9,101],"MY":[4.2,102],"SG":[1.35,103.8],"AR":[-35.4,-65.2],"CL":[-31.8,-71],"CO":[4.6,-74.1],"PE":[-9.2,-75],"RU":[56,38],"UA":[49,32],"GR":[39.1,22],"PT":[39.6,-8],"IE":[53.2,-8],"BE":[50.6,4.7],"CH":[46.8,8.2],"AT":[47.6,14.1],"DK":[55.7,10],"FI":[62.9,26],"CZ":[49.8,15.5],"RO":[45.9,25],"HU":[47.2,19.5],"KE":[-0.5,37.9],"GH":[7.9,-1.2],"MA":[31.8,-7],"DZ":[28,2.6],"IQ":[33.2,43.7],"IR":[32.6,54.6],"NZ":[-41.8,172.8],"JM":[31.4,34.8]};
@@ -517,7 +521,7 @@ $('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeOv()})
 document.querySelectorAll('.panel>header').forEach(h=>h.addEventListener('click',()=>openOv(h.dataset.ov)));
 /* ================= refresh all ================= */
 function renderAll(){renderGlobal();renderSched('schedBody');renderPerf('perfBody');renderQueue('queueBody');renderAlerts('alertsBody');renderAgents('agentsBody');renderMap();if(curOv)OV[curOv].b()}
-async function loadProd(){try{S.prod=PREVIEW?PREVIEW.prod:await api('/api/production');S.prodErr=null}catch(e){S.prodErr=e.message}}
+async function loadProd(){try{S.prod=PREVIEW?PREVIEW.prod:await api('/api/production');S.prodErr=null;S.prodAt=Date.now()}catch(e){S.prodErr=e.message}}
 async function loadSocial(){S.social=await window.__social();S.socialTried=true}
 async function loadStats(){const r=await getStats(7);S.stats=r;S.statsSaved=r&&r.saved;S.statsTried=true}
 async function loadSignins(){if(PREVIEW){S.signins=PREVIEW.signins||null;return}try{S.signins=await api('/api/signins')}catch(e){S.signins=null}}
@@ -534,6 +538,7 @@ function startData(){
   S.timers.push(setInterval(()=>{if(!document.hidden)refresh('prod')},30000));
   S.timers.push(setInterval(()=>{if(!document.hidden)refresh('social')},300000));
   S.timers.push(setInterval(()=>{if(!document.hidden)refresh('stats')},300000));
+  setInterval(()=>{if(!document.hidden)renderGlobal()},5000);
   setInterval(()=>{const n=new Date();$('clock').textContent=n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})+' local · '+clockET(n)+' ET'},1000);
 }
 $('refreshBtn').onclick=()=>{refresh('prod');refresh('social');refresh('stats')};
