@@ -435,7 +435,7 @@ function renderSched(bodySel,detail,win){
   const _ln=el.querySelector('.lanes');
   if(_ln&&_ln.scrollWidth>_ln.clientWidth+4){
     if(_sl!=null&&window.__schedCentered)_ln.scrollLeft=_sl;
-    else{const nl=_ln.querySelector('.nowline');if(nl){_ln.scrollLeft=Math.max(0,nl.offsetLeft+nl.parentElement.offsetLeft-_ln.clientWidth*0.55);window.__schedCentered=true}}
+    else{const nl=_ln.querySelector('.nowline');if(nl){_ln.scrollLeft=Math.max(0,_ln.scrollLeft+nl.getBoundingClientRect().left-_ln.getBoundingClientRect().left-_ln.clientWidth*0.55);window.__schedCentered=true}}
   }
   $('schedNote').textContent=(sc.days||'')+(sc.videos_per_day?' · '+sc.videos_per_day+' videos/day':'');
 }
