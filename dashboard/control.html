@@ -68,6 +68,8 @@ a{color:var(--accent);text-decoration:none}
 .chip{position:absolute;top:50%;height:18px;transform:translate(-50%,-50%);border:1px solid var(--accent);color:var(--accent);border-radius:5px;font-size:10px;padding:1px 7px;white-space:nowrap;background:rgba(88,166,255,.08);z-index:2}
 .chip.named{background:rgba(88,166,255,.18);font-weight:600}
 .chip.past{opacity:.38}
+.chip.live{border-color:var(--ok);color:var(--ok);background:rgba(53,197,139,.18);font-weight:600}
+.chip.missing{border-color:var(--warn);color:var(--warn);background:rgba(242,198,93,.14);border-style:dashed}
 .todaybar{margin-top:8px;flex:none;padding:9px 12px;background:var(--surface);border-radius:6px;font-size:12px;color:var(--sec)}
 .todaybar b{color:var(--text);font-weight:600}
 /* ---------- tables ---------- */
@@ -416,15 +418,17 @@ function renderSched(bodySel,detail,win){
     html+='<div class="nowline" style="left:'+nowP+'%"></div><div class="nowlab" style="left:'+nowP+'%">NOW</div>';
     /* hour ticks */
     for(let h=Math.ceil(left);h<=right;h++){if(h===Math.round(nowH))continue;const p=(h-left)/total*100;html+='<div style="position:absolute;left:'+p+'%;top:0;bottom:0;width:1px;background:rgba(39,54,75,.6)"></div>';if(detail)html+='<div style="position:absolute;left:'+p+'%;top:2px;transform:translateX(-50%);font-size:9px;color:var(--mut)">'+hourLabel(h).replace(' ','')+'</div>'}
-    (p.times||[]).forEach(tstr=>{
+    const _ss=(sc.slot_status||{})[p.platform]||[];
+    (p.times||[]).forEach((tstr,_si)=>{
       const t=parseTimeToET(tstr);if(t==null)return;
       for(let day=Math.floor(left/24)-1;day<=Math.ceil(right/24)+1;day++){
         let h=t+day*24;if(h<left||h>right)continue;
         const nm=(named[t.toFixed(2)]||[]);
         const name=day===noteOff&&nm.length?nm.shift():null;
-        const cls='chip'+(name?' named':'')+(h<nowH?' past':'');
+        const _st=day===noteOff?(_ss[_si]||''):'';
+        const cls='chip'+(name?' named':'')+(h<nowH&&_st!=='live'?' past':'')+(_st==='live'?' live':_st==='missing'?' missing':'');
         const lab=(detail&&name?name+' · ':'')+(detail&&day!==0?fmtWD(day)+' ':'')+tstr.replace(' ET','');
-        html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr)+'">'+esc(lab)+'</div>';
+        html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr+(_st==='live'?' - posted, verified live':_st==='missing'?' - NOT scheduled':_st==='scheduled'?' - scheduled':''))+'">'+esc(lab)+'</div>';
       }});
     html+='</div></div>';
   });
@@ -645,7 +649,8 @@ function renderSchedDetail(el){
     const pname=p.platform.replace(' Shorts','').replace(' Reels','');
     const col=colMap[p.platform]||'var(--sec)';
     let rows='';
-    (p.times||[]).forEach(tstr=>{
+    const _ss=(sc.slot_status||{})[p.platform]||[];
+    (p.times||[]).forEach((tstr,_si)=>{
       const t=parseTimeToET(tstr);if(t==null)return;
       for(let day=0;day<=2;day++){
         const h=t+day*24;if(h>nowH+48)continue;
@@ -653,7 +658,11 @@ function renderSchedDetail(el){
         const name=day===noteOff&&names.length?names[0]:'';
         const ilH=h+7;const ilDay=Math.floor(ilH/24);
         let st,stc;
-        if(h<nowH){st='passed — no post recorded';stc='var(--mut)'}
+        const _sv=day===noteOff?(_ss[_si]||''):'';
+        if(_sv==='live'){st='posted, verified live';stc='var(--ok)'}
+        else if(_sv==='missing'){st='NOT scheduled';stc='var(--warn)'}
+        else if(_sv==='scheduled'){st='scheduled';stc='var(--accent)'}
+        else if(h<nowH){st='passed — no post recorded';stc='var(--mut)'}
         else if(day===noteOff){const ps=facts.plat[pname];st=ps==='scheduled'?'scheduled':(ps==='pending'?'pending':(name?'scheduled':'pending'));stc=st==='scheduled'?'var(--accent)':'var(--warn)'}
         else{st='pending';stc='var(--warn)'}
         rows+='<tr><td'+(name?'':' class="dim"')+'>'+esc(name||(day===noteOff?'today\u2019s video — not named in feed':'recurring slot'))+'</td>'
