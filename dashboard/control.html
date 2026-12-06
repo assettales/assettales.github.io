@@ -313,6 +313,7 @@ function renderSched(bodySel,detail){
   const span=detail?{back:24,ahead:48}:{back:12,ahead:24};
   const left=nowH-span.back,right=nowH+span.ahead,total=span.back+span.ahead;
   /* named slots from today's note, e.g. "Kodak 2:00 PM ET" */
+  const noteOff=noteDayOff(sc.test);
   const named={};const re=/([A-Z][A-Za-z' .&-]*?)\s+(\d{1,2}:\d{2}\s*[AP]M\s*ET)/g;let mm;
   const test=sc.test||'';
   while((mm=re.exec(test))){const t=parseTimeToET(mm[2]);if(t!=null){(named[t.toFixed(2)]=named[t.toFixed(2)]||[]).push(mm[1].trim())}}
@@ -330,7 +331,7 @@ function renderSched(bodySel,detail){
       for(let day=-1;day<=2;day++){
         let h=t+day*24;if(h<left||h>right)continue;
         const nm=(named[t.toFixed(2)]||[]);
-        const name=day===0&&nm.length?nm.shift():null;
+        const name=day===noteOff&&nm.length?nm.shift():null;
         const cls='chip'+(name?' named':'')+(h<nowH?' past':'');
         const lab=(name?name+' · ':'')+(day!==0?fmtWD(day)+' ':'')+tstr.replace(' ET','');
         html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr)+'">'+esc(lab)+'</div>';
@@ -502,6 +503,7 @@ function renderMap(){const el=$('mapBody');
     L.circleMarker(ll,{radius:4+10*Math.sqrt(n/max),color:'#58A6FF',weight:1,fillColor:'#58A6FF',fillOpacity:.35}).addTo(mapMain).bindTooltip((c.country||'')+': '+fmtN(n)+' views')});
   $('mapNote').textContent=cts.length+' countries · 7 days';
 }
+function noteDayOff(test){const m=/Today\s+([A-Z][a-z]{2})\s+(\d{1,2})/.exec(test||'');if(!m)return 0;const MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};const n=etNow();const a=new Date(n.getFullYear(),n.getMonth(),n.getDate());const b=new Date(n.getFullYear(),MO[m[1]],+m[2]);return Math.round((b-a)/86400000)}
 /* ---- schedule detail: full per-platform slot table ---- */
 function hourLabel(h){const hh=((h%24)+24)%24;const H=Math.floor(hh),M=Math.round((hh-H)*60);const ap=H>=12?'PM':'AM';const h12=H%12===0?12:H%12;return h12+':'+String(M).padStart(2,'0')+' '+ap}
 function fmtWD(off){const b=etNow();const d=new Date(b.getFullYear(),b.getMonth(),b.getDate()+off);return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
@@ -525,7 +527,7 @@ function renderSchedDetail(el){
   if(!S.prod){el.innerHTML='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Schedule not available right now ('+esc(S.prodErr)+'). Retrying.':'Loading…')+'</div>';return}
   const sc=S.prod.schedule||{};const plats=sc.platforms||[];
   const now=etNow();const nowH=now.getHours()+now.getMinutes()/60;
-  const facts=schedNoteFacts(sc.test||'');
+  const facts=schedNoteFacts(sc.test||'');const noteOff=noteDayOff(sc.test);
   const colMap={X:'var(--x)','YouTube Shorts':'var(--yt)','Instagram Reels':'var(--ig)','Facebook Reels':'var(--fb)','TikTok':'var(--tt)'};
   let html='<div class="sd-wrap"><div class="sd-note">Every slot from today through 48 hours ahead. Times in ET and Israel time (Israel = ET + 7 hours). Status comes from the production feed; slots the feed does not confirm are marked plainly.</div>';
   plats.forEach(p=>{
@@ -537,13 +539,13 @@ function renderSchedDetail(el){
       for(let day=0;day<=2;day++){
         const h=t+day*24;if(h>nowH+48)continue;
         const names=(facts.names[pname+':'+t.toFixed(2)]||[]);
-        const name=day===0&&names.length?names[0]:'';
+        const name=day===noteOff&&names.length?names[0]:'';
         const ilH=h+7;const ilDay=Math.floor(ilH/24);
         let st,stc;
         if(h<nowH){st='passed — no post recorded';stc='var(--mut)'}
-        else if(day===0){const ps=facts.plat[pname];st=ps==='scheduled'?'scheduled':(ps==='pending'?'pending':(name?'scheduled':'pending'));stc=st==='scheduled'?'var(--accent)':'var(--warn)'}
+        else if(day===noteOff){const ps=facts.plat[pname];st=ps==='scheduled'?'scheduled':(ps==='pending'?'pending':(name?'scheduled':'pending'));stc=st==='scheduled'?'var(--accent)':'var(--warn)'}
         else{st='pending';stc='var(--warn)'}
-        rows+='<tr><td'+(name?'':' class="dim"')+'>'+esc(name||(day===0?'today\u2019s video — not named in feed':'recurring slot'))+'</td>'
+        rows+='<tr><td'+(name?'':' class="dim"')+'>'+esc(name||(day===noteOff?'today\u2019s video — not named in feed':'recurring slot'))+'</td>'
           +'<td style="white-space:nowrap">'+hourLabel(h)+' ET <span class="dim">'+fmtWD(day)+'</span></td>'
           +'<td style="white-space:nowrap">'+hourLabel(ilH)+' IL <span class="dim">'+fmtWD(ilDay)+'</span></td>'
           +'<td><span class="st-pill" style="color:'+stc+';border-color:'+stc+'">'+esc(st)+'</span></td></tr>';
