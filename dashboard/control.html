@@ -386,7 +386,7 @@ function renderGlobal(){
   else{pill.className='pill ok';txt.textContent='all good'}
   const nLines=S.prod?S.prod.lines.length:0;
   let meta='5 platforms · '+nLines+' generators';
-  if(S.prod){meta+=' · confirmed current '+ago(S.prod.beat_at||S.prod.updated_at)+' · last change '+ago(S.prod.updated_at);meta+=S.prodAt?(' · checked '+ago(S.prodAt)):'';
+  if(S.prod){meta+=' · feed confirmed '+ago(S.prod.beat_at||S.prod.updated_at);meta+=S.prodAt?(' · checked '+ago(S.prodAt)):'';
     if(S.prodErr)meta+=' · REFRESH FAILING'}
   else meta+=S.prodErr?' · feed unreachable':'';
   $('topMeta').textContent=meta;
