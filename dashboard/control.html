@@ -14,7 +14,7 @@
   --yt:#FF6464; --ig:#D96ACD; --fb:#4B8CF6; --tt:#73E0D2; --x:#DCE4EF;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden}
+html,body{min-height:100%;overflow-x:hidden;overflow-y:auto;scrollbar-color:var(--border) var(--bg)}
 body{background:var(--bg);color:var(--text);font:450 13px/1.45 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:var(--accent);text-decoration:none}
@@ -26,7 +26,7 @@ a{color:var(--accent);text-decoration:none}
 #login .btn{background:var(--accent);color:#08111f;font-weight:650;padding:11px 26px;border-radius:8px;font-size:14px}
 #login .err{color:var(--err);font-size:13px;max-width:420px;text-align:center}
 /* ---------- top bar ---------- */
-#topbar{position:absolute;left:0;top:0;width:1920px;height:64px;display:flex;align-items:center;gap:18px;padding:0 24px;border-bottom:1px solid var(--border);background:var(--panel)}
+#topbar{position:sticky;top:0;z-index:50;height:64px;display:flex;align-items:center;gap:18px;padding:0 24px;border-bottom:1px solid var(--border);background:var(--panel)}
 #topbar .brand{font-weight:650;font-size:14px;letter-spacing:.12em;white-space:nowrap}
 #topbar .brand span{color:var(--accent)}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:650;letter-spacing:.06em;border:1px solid var(--border);background:var(--surface)}
@@ -41,8 +41,13 @@ a{color:var(--accent);text-decoration:none}
 #topbar .tb:hover{color:var(--text);border-color:var(--accent)}
 #topbar a.tb{text-decoration:none}
 /* ---------- grid ---------- */
-#grid{position:absolute;left:0;top:80px;width:1920px;height:976px}
-.panel{position:absolute;background:var(--panel);border:1px solid var(--border);border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
+#grid{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,32fr);gap:16px;padding:16px 24px 28px;max-width:1920px;margin:0 auto}
+#pSched,#pQueue,#pAgents{grid-column:1}
+#pPerf,#pAlerts,#pMap{grid-column:2}
+#pSched,#pPerf{height:312px}
+#pQueue,#pAlerts{height:336px}
+#pAgents,#pMap{height:296px}
+.panel{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
 .panel>header{display:flex;align-items:center;gap:10px;padding:12px 16px 10px;cursor:pointer;flex:none}
 .panel>header:hover .ptitle{color:var(--accent)}
 .ptitle{font-size:14px;font-weight:650;letter-spacing:.02em}
@@ -52,17 +57,18 @@ a{color:var(--accent);text-decoration:none}
 .panel>header:hover .chev{color:var(--accent);border-color:var(--accent)}
 .pbody{flex:1;padding:0 16px 14px;overflow:hidden;position:relative}
 /* ---------- schedule ---------- */
-.lanes{display:flex;flex-direction:column;gap:9px;height:100%;justify-content:center}
-.lane{display:flex;align-items:center;gap:10px;height:34px}
+#schedBody{display:flex;flex-direction:column}
+.lanes{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;justify-content:center}
+.lane{display:flex;align-items:center;gap:10px;flex:1;min-height:20px;max-height:38px}
 .lane .lname{width:136px;flex:none;font-size:12px;color:var(--sec);display:flex;align-items:center;gap:7px}
 .pdot{width:8px;height:8px;border-radius:50%;flex:none}
-.track{position:relative;flex:1;height:34px;background:var(--surface);border-radius:6px;overflow:hidden}
+.track{position:relative;flex:1;height:100%;background:var(--surface);border-radius:6px;overflow:hidden}
 .nowline{position:absolute;top:0;bottom:0;width:2px;background:var(--err);z-index:3}
 .nowlab{position:absolute;top:-1px;transform:translateX(-50%);font-size:9px;font-weight:650;color:var(--err);z-index:4;letter-spacing:.05em}
-.chip{position:absolute;top:8px;height:18px;transform:translateX(-50%);border:1px solid var(--accent);color:var(--accent);border-radius:5px;font-size:10px;padding:1px 7px;white-space:nowrap;background:rgba(88,166,255,.08);z-index:2}
+.chip{position:absolute;top:50%;height:18px;transform:translate(-50%,-50%);border:1px solid var(--accent);color:var(--accent);border-radius:5px;font-size:10px;padding:1px 7px;white-space:nowrap;background:rgba(88,166,255,.08);z-index:2}
 .chip.named{background:rgba(88,166,255,.18);font-weight:600}
 .chip.past{opacity:.38}
-.todaybar{margin-top:10px;padding:9px 12px;background:var(--surface);border-radius:6px;font-size:12px;color:var(--sec)}
+.todaybar{margin-top:8px;flex:none;padding:9px 12px;background:var(--surface);border-radius:6px;font-size:12px;color:var(--sec)}
 .todaybar b{color:var(--text);font-weight:600}
 /* ---------- tables ---------- */
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
@@ -101,6 +107,9 @@ tr:last-child td{border-bottom:0}
 .arow .astat span.t{overflow:hidden;text-overflow:ellipsis}
 /* ---------- map ---------- */
 #map,#mapBig{width:100%;height:100%;border-radius:6px;background:var(--surface)}
+#pMap .pbody{display:flex;flex-direction:column}
+#pMap #map{flex:1;min-height:0;height:auto}
+.mapfoot{flex:none}
 .mapfoot{font-size:11px;color:var(--mut);padding-top:6px}
 .leaflet-container{background:var(--surface)}
 .leaflet-tile{filter:invert(1) hue-rotate(190deg) brightness(.9) contrast(.92)}
@@ -109,7 +118,7 @@ tr:last-child td{border-bottom:0}
 .leaflet-bar a{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
 /* ---------- overlay ---------- */
 #overlay{position:fixed;inset:0;background:rgba(6,10,18,.92);z-index:100;display:flex;align-items:center;justify-content:center}
-#overlay .ovbox{width:1760px;height:920px;background:var(--panel);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+#overlay .ovbox{width:calc(100vw - 48px);height:calc(100vh - 48px);max-width:1760px;max-height:920px;background:var(--panel);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
 #overlay header{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);flex:none}
 #overlay .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;color:var(--text);border:1px solid var(--border);background:var(--surface);border-radius:7px;padding:8px 14px}
 #overlay .back:hover{color:var(--accent);border-color:var(--accent)}
@@ -140,27 +149,27 @@ tr:last-child td{border-bottom:0}
     <button class="tb" id="logoutBtn">Log out</button>
   </div>
   <div id="grid">
-    <section class="panel" id="pSched" style="left:24px;top:0;width:1248px;height:312px">
+    <section class="panel" id="pSched">
       <header data-ov="sched"><span class="ptitle">Schedule</span><span class="pnote" id="schedNote"></span><span class="spacer"></span><span class="chev">Open detail</span></header>
       <div class="pbody" id="schedBody"><div class="sk">Loading…</div></div>
     </section>
-    <section class="panel" id="pPerf" style="left:1288px;top:0;width:608px;height:312px">
+    <section class="panel" id="pPerf">
       <header data-ov="perf"><span class="ptitle">Platform performance</span><span class="spacer"></span><span class="chev">Open detail</span></header>
       <div class="pbody" id="perfBody"><div class="sk">Loading…</div></div>
     </section>
-    <section class="panel" id="pQueue" style="left:24px;top:328px;width:1248px;height:336px">
+    <section class="panel" id="pQueue">
       <header data-ov="queue"><span class="ptitle">Production queue</span><span class="pnote" id="queueNote"></span><span class="spacer"></span><span class="chev">Open detail</span></header>
       <div class="pbody" id="queueBody"><div class="sk">Loading…</div></div>
     </section>
-    <section class="panel" id="pAlerts" style="left:1288px;top:328px;width:608px;height:336px">
+    <section class="panel" id="pAlerts">
       <header data-ov="alerts"><span class="ptitle">Alerts &amp; account health</span><span class="spacer"></span><span class="chev">Open detail</span></header>
       <div class="pbody" id="alertsBody"><div class="sk">Loading…</div></div>
     </section>
-    <section class="panel" id="pAgents" style="left:24px;top:680px;width:1248px;height:296px">
+    <section class="panel" id="pAgents">
       <header data-ov="agents"><span class="ptitle">Agents</span><span class="pnote" id="agentsNote"></span><span class="spacer"></span><span class="chev">Open detail</span></header>
       <div class="pbody" id="agentsBody"><div class="sk">Loading…</div></div>
     </section>
-    <section class="panel" id="pMap" style="left:1288px;top:680px;width:608px;height:296px">
+    <section class="panel" id="pMap">
       <header data-ov="map"><span class="ptitle">Audience map</span><span class="pnote" id="mapNote"></span><span class="spacer"></span><span class="chev">Open detail</span></header>
       <div class="pbody" id="mapBody"><div class="sk" style="padding-top:8px">Loading…</div></div>
     </section>
@@ -528,6 +537,7 @@ function startData(){
   setInterval(()=>{const n=new Date();$('clock').textContent=n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})+' local · '+clockET(n)+' ET'},1000);
 }
 $('refreshBtn').onclick=()=>{refresh('prod');refresh('social');refresh('stats')};
+window.addEventListener('resize',()=>{try{if(window.mapMain)mapMain.invalidateSize()}catch(e){}try{if(mapBigObj)mapBigObj.invalidateSize()}catch(e){}});
 boot();
 </script>
 </body></html>
