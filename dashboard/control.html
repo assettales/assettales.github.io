@@ -113,7 +113,7 @@ tr:last-child td{border-bottom:0}
 .mapfoot{flex:none}
 .mapfoot{font-size:11px;color:var(--mut);padding-top:6px}
 .leaflet-container{background:var(--surface)}
-.leaflet-container{background:#0d1522}
+.leaflet-container{background:#0d1522}.leaflet-tile{filter:invert(1) hue-rotate(180deg) saturate(.5) brightness(1.5) contrast(.9)}
 .leaflet-control-attribution{background:rgba(10,15,26,.7)!important;color:var(--mut)!important;font-size:9px!important}
 .leaflet-control-attribution a{color:var(--sec)!important}
 .leaflet-bar a{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
@@ -502,7 +502,7 @@ function buildMap(elId,detail){
   if(!cts.length){el.innerHTML='<div class="empty" style="padding:14px">'+(st?'No country data in this window yet.':'Audience map loads when site analytics are available.')+'</div>';return null}
   el.innerHTML='<div id="'+(detail?'mapBig':'map')+'"></div>';
   const m=L.map(detail?'mapBig':'map',{zoomControl:detail,attributionControl:true,worldCopyJump:true,scrollWheelZoom:detail}).setView([30,10],detail?2:1.4);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:10,subdomains:'abcd'}).addTo(m);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:10}).addTo(m);
   const max=Math.max.apply(null,cts.map(c=>c.n||c.count||1));
   let placed=0;
   cts.forEach(c=>{const code=(c.country||'').toUpperCase();const ll=CENT[code];if(!ll)return;placed++;
@@ -518,7 +518,7 @@ function renderMap(){const el=$('mapBody');
   el.innerHTML='';const d=document.createElement('div');d.id='map';el.appendChild(d);
   mapMain=L.map('map',{zoomControl:false,attributionControl:true,worldCopyJump:true,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false}).setView([30,10],1.4);
   setTimeout(()=>{try{mapMain&&mapMain.invalidateSize()}catch(e){}},80);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:10,subdomains:'abcd'}).addTo(mapMain);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:10}).addTo(mapMain);
   const st=S.stats.d;const cts=st&&Array.isArray(st.countries)?st.countries:[];
   if(!cts.length){el.innerHTML='<div class="empty" style="padding:14px">No country data in this window yet.</div>';return}
   const max=Math.max.apply(null,cts.map(c=>c.n||c.count||1));
@@ -616,7 +616,7 @@ const OV={
     mapBigObj=L.map('mapBig',{worldCopyJump:true}).setView([30,10],2);
     setTimeout(()=>{try{mapBigObj&&mapBigObj.invalidateSize()}catch(e){}},80);
     setTimeout(()=>{try{mapBigObj&&mapBigObj.invalidateSize()}catch(e){}},450);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:10,subdomains:'abcd'}).addTo(mapBigObj);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:10}).addTo(mapBigObj);
     const max=Math.max.apply(null,cts.map(c=>c.n||c.count||1));
     const rows=[];
     cts.forEach(c=>{const ll=CENT[(c.country||'').toUpperCase()];const n=c.n||c.count||0;rows.push([c.country,n]);
