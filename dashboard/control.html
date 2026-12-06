@@ -81,8 +81,8 @@ tr:last-child td{border-bottom:0}
 .scrollwrap{height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
 .scrollwrap::-webkit-scrollbar{width:6px}.scrollwrap::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
 /* ---------- KPIs ---------- */
-.kpis{display:flex;gap:10px;margin-bottom:10px}
-.kpi{flex:1;background:var(--surface);border-radius:7px;padding:8px 12px}
+.kpis{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.kpi{flex:0 1 auto;min-width:120px;max-width:190px;background:var(--surface);border-radius:7px;padding:8px 12px}
 .kpi .v{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
 .kpi .l{font-size:11px;color:var(--mut)}
 /* ---------- alerts ---------- */
@@ -333,7 +333,7 @@ function renderSched(bodySel,detail){
         const nm=(named[t.toFixed(2)]||[]);
         const name=day===noteOff&&nm.length?nm.shift():null;
         const cls='chip'+(name?' named':'')+(h<nowH?' past':'');
-        const lab=(name?name+' · ':'')+(day!==0?fmtWD(day)+' ':'')+tstr.replace(' ET','');
+        const lab=name?(name+' · '+tstr.replace(' ET','')):((day!==0?fmtWD(day)+' ':'')+tstr.replace(' ET',''));
         html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr)+'">'+esc(lab)+'</div>';
       }});
     html+='</div></div>';
@@ -495,6 +495,7 @@ function renderMap(){const el=$('mapBody');
   if(!S.stats){el.innerHTML='<div class="empty" style="padding:14px">'+(S.statsTried?'Site analytics are not available in this session, so the map has nothing to show yet.':'Loading analytics…')+'</div>';return}
   el.innerHTML='';const d=document.createElement('div');d.id='map';el.appendChild(d);
   mapMain=L.map('map',{zoomControl:false,attributionControl:true,worldCopyJump:true,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false}).setView([30,10],1.4);
+  setTimeout(()=>{try{mapMain&&mapMain.invalidateSize()}catch(e){}},80);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:10,subdomains:'abcd'}).addTo(mapMain);
   const st=S.stats.d;const cts=st&&Array.isArray(st.countries)?st.countries:[];
   if(!cts.length){el.innerHTML='<div class="empty" style="padding:14px">No country data in this window yet.</div>';return}
@@ -570,6 +571,8 @@ const OV={
     if(!cts.length){$('ovBody').innerHTML='<div class="empty" style="padding:14px">No country data in this window yet.</div>';return}
     if(mapBigObj){try{mapBigObj.remove()}catch(e){}mapBigObj=null}
     mapBigObj=L.map('mapBig',{worldCopyJump:true}).setView([30,10],2);
+    setTimeout(()=>{try{mapBigObj&&mapBigObj.invalidateSize()}catch(e){}},80);
+    setTimeout(()=>{try{mapBigObj&&mapBigObj.invalidateSize()}catch(e){}},450);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:10,subdomains:'abcd'}).addTo(mapBigObj);
     const max=Math.max.apply(null,cts.map(c=>c.n||c.count||1));
     const rows=[];
