@@ -75,6 +75,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:ta
 th{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);text-align:left;padding:5px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
 td{padding:5px 8px;border-bottom:1px solid rgba(39,54,75,.5);color:var(--text);vertical-align:middle}
 td.dim,span.dim{color:var(--sec)}
+#perfBody th,#perfBody td{padding:5px 4px}#perfBody th{font-size:10px;letter-spacing:.03em}#perfBody td:first-child{white-space:nowrap}#perfBody .rd{font-size:11px;color:var(--mut);margin:6px 0 0}
 tr:last-child td{border-bottom:0}
 .status{display:inline-flex;align-items:center;gap:6px;font-size:12px}
 .status .dot{width:7px;height:7px;border-radius:50%}
@@ -364,7 +365,7 @@ function renderPerf(bodySel,detail){
   }
   const sum=(vs,k)=>{const n=vs.filter(v=>typeof v[k]==='number');return n.length?fmtN(n.reduce((a,v)=>a+v[k],0)):'--'};
   const one=(v,k)=>typeof v[k]==='number'?fmtN(v[k]):'--';
-  html+='<table><tr><th>Platform</th><th>Followers</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th>'+(detail?'<th>Last read</th>':'<th>State</th>')+'</tr>';
+  html+='<table><tr><th>Platform</th><th>Followers</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th>'+(detail?'<th>Last read</th>':'')+'</tr>';
   const posts=[];
   PLATFORMS.forEach(p=>{
     const info=platInfo(p.key);const h=platHealth(p);
@@ -374,12 +375,12 @@ function renderPerf(bodySel,detail){
     const failed=info.vid&&info.vid.state==='unavailable';
     const c=k=>failed?'<span style="color:var(--err)">failed</span>':sum(vs,k);
     const sc=h.state==='ok'?'var(--ok)':h.state==='down'?'var(--err)':h.state==='stale'?'var(--warn)':'var(--mut)';
-    html+='<tr><td><span class="status"><span class="dot" style="background:'+p.color+'"></span>'+p.name+'</span></td>'
+    html+='<tr title="'+esc(h.label)+'"><td><span class="status"><span class="dot" style="background:'+p.color+'"></span>'+p.name+'</span></td>'
       +'<td>'+fol+'</td><td>'+c('views')+'</td><td>'+c('likes')+'</td><td>'+c('comments')+'</td><td>'+c('shares')+'</td>'
-      +'<td><span class="status"><span class="dot" style="background:'+sc+'"></span><span class="dim">'+esc(h.label)+'</span></span></td></tr>';
+      +(detail?'<td><span class="status"><span class="dot" style="background:'+sc+'"></span><span class="dim">'+esc(h.label)+'</span></span></td>':'')+'</tr>';
   });
   html+='</table>';
-  html+='<div class="empty" style="padding:6px 0 0;text-align:left">-- means the platform does not show that number. Totals add up the posts we can read.</div>';
+  html+='<div class="rd">-- = the platform does not show it. Totals add up the posts we can read.</div>';
   if(detail&&posts.length){
     html+='<h3 style="margin:16px 0 6px;font-size:13px">Per post</h3><table><tr><th>Platform</th><th>Post</th><th>Posted</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th></tr>';
     posts.forEach(({p,v})=>{
