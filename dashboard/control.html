@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AssetTales Control Room</title>
+<script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;600;650&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0F1A; --panel:#111827; --surface:#151F30; --border:#27364B;
+  --text:#EDF2F8; --sec:#A7B4C7; --mut:#73839B;
+  --accent:#58A6FF; --ok:#35C58B; --warn:#F2C65D; --err:#F06B75; --agent:#A78BFA; --teal:#57D6D0;
+  --yt:#FF6464; --ig:#D96ACD; --fb:#4B8CF6; --tt:#73E0D2; --x:#DCE4EF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font:450 13px/1.45 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+.hidden{display:none!important}
+/* ---------- login ---------- */
+#login{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(1200px 600px at 50% -10%,#14203a 0%,var(--bg) 60%)}
+#login .brand{font-size:22px;font-weight:650;letter-spacing:.14em}
+#login .sub{color:var(--sec);font-size:14px}
+#login .btn{background:var(--accent);color:#08111f;font-weight:650;padding:11px 26px;border-radius:8px;font-size:14px}
+#login .err{color:var(--err);font-size:13px;max-width:420px;text-align:center}
+/* ---------- top bar ---------- */
+#topbar{position:absolute;left:0;top:0;width:1920px;height:64px;display:flex;align-items:center;gap:18px;padding:0 24px;border-bottom:1px solid var(--border);background:var(--panel)}
+#topbar .brand{font-weight:650;font-size:14px;letter-spacing:.12em;white-space:nowrap}
+#topbar .brand span{color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:650;letter-spacing:.06em;border:1px solid var(--border);background:var(--surface)}
+.pill .dot{width:8px;height:8px;border-radius:50%}
+.pill.ok{color:var(--ok)}.pill.ok .dot{background:var(--ok)}
+.pill.warn{color:var(--warn)}.pill.warn .dot{background:var(--warn)}
+.pill.err{color:var(--err)}.pill.err .dot{background:var(--err)}
+.pill.idle{color:var(--mut)}.pill.idle .dot{background:var(--mut)}
+#topbar .meta{color:var(--sec);font-size:12px;white-space:nowrap}
+#topbar .spacer{flex:1}
+#topbar .tb{font-size:12px;color:var(--sec);border:1px solid var(--border);background:var(--surface);border-radius:7px;padding:6px 12px}
+#topbar .tb:hover{color:var(--text);border-color:var(--accent)}
+#topbar a.tb{text-decoration:none}
+/* ---------- grid ---------- */
+#grid{position:absolute;left:0;top:80px;width:1920px;height:976px}
+.panel{position:absolute;background:var(--panel);border:1px solid var(--border);border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
+.panel>header{display:flex;align-items:center;gap:10px;padding:12px 16px 10px;cursor:pointer;flex:none}
+.panel>header:hover .ptitle{color:var(--accent)}
+.ptitle{font-size:14px;font-weight:650;letter-spacing:.02em}
+.pnote{font-size:11px;color:var(--mut)}
+.panel>header .spacer{flex:1}
+.chev{color:var(--mut);font-size:12px;border:1px solid var(--border);border-radius:6px;padding:3px 9px;background:var(--surface)}
+.panel>header:hover .chev{color:var(--accent);border-color:var(--accent)}
+.pbody{flex:1;padding:0 16px 14px;overflow:hidden;position:relative}
+/* ---------- schedule ---------- */
+.lanes{display:flex;flex-direction:column;gap:9px;height:100%;justify-content:center}
+.lane{display:flex;align-items:center;gap:10px;height:34px}
+.lane .lname{width:136px;flex:none;font-size:12px;color:var(--sec);display:flex;align-items:center;gap:7px}
+.pdot{width:8px;height:8px;border-radius:50%;flex:none}
+.track{position:relative;flex:1;height:34px;background:var(--surface);border-radius:6px;overflow:hidden}
+.nowline{position:absolute;top:0;bottom:0;width:2px;background:var(--err);z-index:3}
+.nowlab{position:absolute;top:-1px;transform:translateX(-50%);font-size:9px;font-weight:650;color:var(--err);z-index:4;letter-spacing:.05em}
+.chip{position:absolute;top:8px;height:18px;transform:translateX(-50%);border:1px solid var(--accent);color:var(--accent);border-radius:5px;font-size:10px;padding:1px 7px;white-space:nowrap;background:rgba(88,166,255,.08);z-index:2}
+.chip.named{background:rgba(88,166,255,.18);font-weight:600}
+.chip.past{opacity:.38}
+.todaybar{margin-top:10px;padding:9px 12px;background:var(--surface);border-radius:6px;font-size:12px;color:var(--sec)}
+.todaybar b{color:var(--text);font-weight:600}
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);text-align:left;padding:5px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:5px 8px;border-bottom:1px solid rgba(39,54,75,.5);color:var(--text);vertical-align:middle}
+td.dim,span.dim{color:var(--sec)}
+tr:last-child td{border-bottom:0}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.status .dot{width:7px;height:7px;border-radius:50%}
+.scrollwrap{height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.scrollwrap::-webkit-scrollbar{width:6px}.scrollwrap::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+/* ---------- KPIs ---------- */
+.kpis{display:flex;gap:10px;margin-bottom:10px}
+.kpi{flex:1;background:var(--surface);border-radius:7px;padding:8px 12px}
+.kpi .v{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:11px;color:var(--mut)}
+/* ---------- alerts ---------- */
+.healthstrip{display:flex;gap:8px;margin-bottom:10px}
+.hchip{flex:1;background:var(--surface);border-radius:7px;padding:7px 10px;font-size:11px}
+.hchip .hname{display:flex;align-items:center;gap:6px;font-weight:650;font-size:12px;margin-bottom:2px}
+.hchip .hstat{color:var(--sec)}
+.alertrow{display:flex;align-items:flex-start;gap:9px;padding:7px 2px;border-bottom:1px solid rgba(39,54,75,.5);font-size:12px}
+.alertrow:last-child{border-bottom:0}
+.alertrow .dot{width:8px;height:8px;border-radius:50%;margin-top:4px;flex:none}
+.alertrow .at{margin-left:auto;color:var(--mut);font-size:11px;white-space:nowrap;padding-top:2px}
+.empty{color:var(--mut);font-size:12px;padding:10px 2px}
+/* ---------- agents ---------- */
+.agentcols{display:flex;gap:24px;height:100%}
+.agentcol{flex:1;min-width:0}
+.agentcol h4{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);padding:4px 0 6px}
+.arow{display:flex;align-items:center;gap:9px;padding:3px 0;border-bottom:1px solid rgba(39,54,75,.5);font-size:12px}
+.arow:last-child{border-bottom:0}
+.arow .aname{font-weight:600;white-space:nowrap}
+.arow .arole{color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arow .astat{margin-left:auto;white-space:nowrap;font-size:11.5px;display:flex;align-items:center;gap:6px;color:var(--sec);max-width:46%;overflow:hidden}
+.arow .astat span.t{overflow:hidden;text-overflow:ellipsis}
+/* ---------- map ---------- */
+#map,#mapBig{width:100%;height:100%;border-radius:6px;background:var(--surface)}
+.mapfoot{font-size:11px;color:var(--mut);padding-top:6px}
+.leaflet-container{background:var(--surface)}
+.leaflet-control-attribution{background:rgba(10,15,26,.7)!important;color:var(--mut)!important;font-size:9px!important}
+.leaflet-control-attribution a{color:var(--sec)!important}
+.leaflet-bar a{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+/* ---------- overlay ---------- */
+#overlay{position:fixed;inset:0;background:rgba(6,10,18,.92);z-index:100;display:flex;align-items:center;justify-content:center}
+#overlay .ovbox{width:1760px;height:920px;background:var(--panel);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+#overlay header{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border);flex:none}
+#overlay .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;color:var(--text);border:1px solid var(--border);background:var(--surface);border-radius:7px;padding:8px 14px}
+#overlay .back:hover{color:var(--accent);border-color:var(--accent)}
+#overlay .ovtitle{font-size:16px;font-weight:650}
+#overlay .ovbody{flex:1;padding:16px 18px;overflow:hidden}
+/* misc */
+.sk{color:var(--mut);font-size:12px;padding:6px 0}
+.errbox{color:var(--err);font-size:12px;padding:6px 0}
+.legend{font-size:10.5px;color:var(--mut)}
+</style></head>
+<body>
+<div id="login">
+  <div class="brand">ASSETTALES <span style="color:var(--accent)">CONTROL ROOM</span></div>
+  <div class="sub">Private operations dashboard. Sign in to continue.</div>
+  <button class="btn" id="loginBtn">Sign in</button>
+  <div class="err hidden" id="loginErr"></div>
+</div>
+
+<div id="app" class="hidden">
+  <div id="topbar">
+    <div class="brand">ASSETTALES <span>CONTROL ROOM</span></div>
+    <div class="pill idle" id="globalPill"><span class="dot"></span><span id="globalTxt">loading</span></div>
+    <div class="meta" id="topMeta"></div>
+    <div class="spacer"></div>
+    <div class="meta" id="clock"></div>
+    <button class="tb" id="refreshBtn">Refresh</button>
+    <a class="tb" href="/dashboard/">Classic view</a>
+    <button class="tb" id="logoutBtn">Log out</button>
+  </div>
+  <div id="grid">
+    <section class="panel" id="pSched" style="left:24px;top:0;width:1248px;height:312px">
+      <header data-ov="sched"><span class="ptitle">Schedule</span><span class="pnote" id="schedNote"></span><span class="spacer"></span><span class="chev">Open detail</span></header>
+      <div class="pbody" id="schedBody"><div class="sk">Loading…</div></div>
+    </section>
+    <section class="panel" id="pPerf" style="left:1288px;top:0;width:608px;height:312px">
+      <header data-ov="perf"><span class="ptitle">Platform performance</span><span class="spacer"></span><span class="chev">Open detail</span></header>
+      <div class="pbody" id="perfBody"><div class="sk">Loading…</div></div>
+    </section>
+    <section class="panel" id="pQueue" style="left:24px;top:328px;width:1248px;height:336px">
+      <header data-ov="queue"><span class="ptitle">Production queue</span><span class="pnote" id="queueNote"></span><span class="spacer"></span><span class="chev">Open detail</span></header>
+      <div class="pbody" id="queueBody"><div class="sk">Loading…</div></div>
+    </section>
+    <section class="panel" id="pAlerts" style="left:1288px;top:328px;width:608px;height:336px">
+      <header data-ov="alerts"><span class="ptitle">Alerts &amp; account health</span><span class="spacer"></span><span class="chev">Open detail</span></header>
+      <div class="pbody" id="alertsBody"><div class="sk">Loading…</div></div>
+    </section>
+    <section class="panel" id="pAgents" style="left:24px;top:680px;width:1248px;height:296px">
+      <header data-ov="agents"><span class="ptitle">Agents</span><span class="pnote" id="agentsNote"></span><span class="spacer"></span><span class="chev">Open detail</span></header>
+      <div class="pbody" id="agentsBody"><div class="sk">Loading…</div></div>
+    </section>
+    <section class="panel" id="pMap" style="left:1288px;top:680px;width:608px;height:296px">
+      <header data-ov="map"><span class="ptitle">Audience map</span><span class="pnote" id="mapNote"></span><span class="spacer"></span><span class="chev">Open detail</span></header>
+      <div class="pbody" id="mapBody"><div class="sk" style="padding-top:8px">Loading…</div></div>
+    </section>
+  </div>
+</div>
+
+<div id="overlay" class="hidden">
+  <div class="ovbox">
+    <header><button class="back" id="ovBack">&#8592; Back to control room</button><span class="ovtitle" id="ovTitle"></span><span class="spacer" style="flex:1"></span><span class="pnote" id="ovNote"></span></header>
+    <div class="ovbody" id="ovBody"></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ================= config ================= */
+const CFG={domain:'dev-wgavb40putysrdim.us.auth0.com',clientId:'PJrvNjiF88fJeYv84cdOhVNUQ1HF5aJi',audience:'https://assettales-stats',api:'https://assettales-stats.assettales.workers.dev',redirect:location.origin+location.pathname};
+const PREVIEW=/*__PREVIEW_DATA__*/null;
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN=n=>typeof n==='number'?n.toLocaleString('en-US'):'—';
+function ago(ts){const t=new Date(ts);if(isNaN(t))return'';const m=(Date.now()-t.getTime())/6e4;if(m<1)return'just now';if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<24)return(h<1.5?'1 hr':Math.round(h)+' hrs')+' ago';return Math.round(h/24)+' d ago'}
+function clockET(d){return d.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})}
+const PLATFORMS=[
+ {key:'youtube',name:'YouTube',color:'var(--yt)',cadenceMin:90},
+ {key:'tiktok',name:'TikTok',color:'var(--tt)',cadenceMin:90},
+ {key:'instagram',name:'Instagram',color:'var(--ig)',cadenceMin:90},
+ {key:'x',name:'X',color:'var(--x)',cadenceMin:90},
+ {key:'facebook',name:'Facebook',color:'var(--fb)',cadenceMin:240}
+];
+/* ================= auth ================= */
+let client=null;
+async function boot(){
+  if(PREVIEW){$('login').classList.add('hidden');$('app').classList.remove('hidden');startData();return}
+  try{
+    client=await window.auth0.createAuth0Client({domain:CFG.domain,clientId:CFG.clientId,cacheLocation:'localstorage',useRefreshTokens:true,authorizationParams:{audience:CFG.audience,redirect_uri:CFG.redirect}});
+    if(location.search.indexOf('code=')>-1&&location.search.indexOf('state=')>-1){try{await client.handleRedirectCallback()}catch(e){showLoginErr(e.message)}history.replaceState({},'',location.pathname)}
+    const authed=await client.isAuthenticated();
+    if(!authed){$('login').classList.remove('hidden');return}
+    $('login').classList.add('hidden');$('app').classList.remove('hidden');startData();
+  }catch(e){showLoginErr(e.message)}
+}
+function showLoginErr(m){const e=$('loginErr');e.textContent='Could not sign in ('+m+').';e.classList.remove('hidden');$('login').classList.remove('hidden')}
+$('loginBtn').onclick=()=>client.loginWithRedirect();
+$('logoutBtn').onclick=()=>client.logout({logoutParams:{returnTo:location.origin+location.pathname}});
+async function api(path,opt={}){
+  const t=await client.getTokenSilently();
+  const c=new AbortController(),tm=setTimeout(()=>c.abort(),20000);
+  const r=await fetch(CFG.api+path,{...opt,signal:c.signal,headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'}}).finally(()=>clearTimeout(tm));
+  if(r.status===401)throw new Error('unauthorized');
+  if(!r.ok)throw new Error('http '+r.status);
+  return r.json();
+}
+/* ================= encrypted social copy (same pattern as classic dashboard) ================= */
+window.__social=window.__social||(function(){let done=null;return function(){if(done)return done;done=(async function(){
+  if(PREVIEW)return PREVIEW.social||null;
+  for(let i=0;i<90;i++){let k=null;
+    try{if(client){let cl=await client.getIdTokenClaims();k=cl&&cl['https://assettales.github.io/snapkey'];
+      if(!k&&i===8){await client.getTokenSilently({cacheMode:'off'});cl=await client.getIdTokenClaims();k=cl&&cl['https://assettales.github.io/snapkey']}}}catch(e){}
+    if(k&&k.v===1&&k.k){try{
+      const r=await fetch('/s/social.enc?'+Date.now(),{cache:'no-store'});if(!r.ok)return null;
+      const e=await r.json();const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+      const kb=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k.k));
+      const key=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);
+      const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(e.iv)},key,b(e.ct));
+      return JSON.parse(new TextDecoder().decode(pt))}catch(x){return null}}
+    await new Promise(r=>setTimeout(r,1000))}
+  return null})();return done}})();
+async function getStats(days){
+  if(PREVIEW)return PREVIEW.stats||null;
+  try{return {d:await api('/api/stats?days='+days),saved:false}}catch(e){
+    try{const soc=await window.__social();const k=await (async()=>{const cl=await client.getIdTokenClaims();return cl&&cl['https://assettales.github.io/snapkey']})();
+      if(k&&k.k){const r=await fetch('/s/stats.enc?'+Date.now(),{cache:'no-store'});if(r.ok){const e2=await r.json();const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+        const kb=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k.k));
+        const key=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);
+        const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(e2.iv)},key,b(e2.ct));
+        return {d:JSON.parse(new TextDecoder().decode(pt)),saved:true}}} }catch(e3){}
+    return null}
+}
+/* ================= state ================= */
+const S={prod:null,prodErr:null,social:null,socialTried:false,stats:null,statsSaved:false,statsTried:false,signins:null,timers:[]};
+/* ================= platform data merge ================= */
+function platInfo(key){
+  const soc=S.social;
+  let fol=null,vid=null;
+  if(soc){
+    if(soc.followers&&soc.followers.platforms&&soc.followers.platforms[key])fol=soc.followers.platforms[key];
+    const src=(key==='youtube'||key==='tiktok')?soc.video:soc.browser;
+    if(src&&src.platforms&&src.platforms[key])vid=src.platforms[key];
+  }
+  return {fol,vid};
+}
+function platHealth(p){
+  const info=platInfo(p.key);
+  if(!S.social)return{state:'unknown',label:'not read yet'};
+  const at=info.vid&&(info.vid.at||info.vid.videosAt)||(info.fol&&info.fol.at);
+  const state=info.vid&&info.vid.state==='unavailable'?'down':'ok';
+  if(!at)return{state:'unknown',label:'not read yet'};
+  if(state==='down')return{state:'down',label:'last read failed',at};
+  const mins=(Date.now()-new Date(at).getTime())/6e4;
+  if(mins>p.cadenceMin*2.5)return{state:'stale',label:'old read ('+ago(at)+')',at};
+  return{state:'ok',label:'read '+ago(at),at};
+}
+/* ================= global status ================= */
+function renderGlobal(){
+  let attn=[],down=[];
+  const feedStale=!S.prod||(Date.now()-new Date(S.prod.updated_at).getTime())>45*6e4;
+  if(feedStale)attn.push('feed');
+  PLATFORMS.forEach(p=>{const h=platHealth(p);if(h.state==='down')down.push(p.name);else if(h.state==='stale')attn.push(p.name)});
+  const pill=$('globalPill'),txt=$('globalTxt');
+  if(down.length){pill.className='pill err';txt.textContent=down.length+' read'+(down.length>1?'s':'')+' failing'}
+  else if(attn.length){pill.className='pill warn';txt.textContent='attention'}
+  else{pill.className='pill ok';txt.textContent='all good'}
+  const nLines=S.prod?S.prod.lines.length:0;
+  $('topMeta').textContent=S.prod?('5 platforms · '+nLines+' generators · feed updated '+ago(S.prod.updated_at)):'';
+}
+/* ================= schedule ================= */
+function parseTimeToET(str){const m=/(\d{1,2}):(\d{2})\s*([AP])M\s*ET/i.exec(str);if(!m)return null;let h=+m[1];if(/P/i.test(m[3])&&h<12)h+=12;if(/A/i.test(m[3])&&h===12)h=0;return h+(+m[2])/60}
+function etNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));return d}
+function renderSched(bodySel,detail){
+  const el=typeof bodySel==='string'?$(bodySel):bodySel;
+  if(!S.prod){el.innerHTML='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Schedule not available right now ('+esc(S.prodErr)+'). Retrying.':'Loading…')+'</div>';return}
+  const sc=S.prod.schedule||{};
+  const plats=sc.platforms||[];
+  const now=etNow();const nowH=now.getHours()+now.getMinutes()/60;
+  const span=detail?{back:24,ahead:48}:{back:12,ahead:24};
+  const left=nowH-span.back,right=nowH+span.ahead,total=span.back+span.ahead;
+  /* named slots from today's note, e.g. "Kodak 2:00 PM ET" */
+  const named={};const re=/([A-Z][A-Za-z' .&-]*?)\s+(\d{1,2}:\d{2}\s*[AP]M\s*ET)/g;let mm;
+  const test=sc.test||'';
+  while((mm=re.exec(test))){const t=parseTimeToET(mm[2]);if(t!=null){(named[t.toFixed(2)]=named[t.toFixed(2)]||[]).push(mm[1].trim())}}
+  let html='<div class="lanes">';
+  plats.forEach(p=>{
+    const col={X:'var(--x)','YouTube Shorts':'var(--yt)','Instagram Reels':'var(--ig)','Facebook Reels':'var(--fb)','TikTok':'var(--tt)'}[p.platform]||'var(--sec)';
+    html+='<div class="lane"><div class="lname"><span class="pdot" style="background:'+col+'"></span>'+esc(p.platform.replace(' Shorts','').replace(' Reels',''))+'</div><div class="track">';
+    /* now line */
+    const nowP=(nowH-left)/total*100;
+    html+='<div class="nowline" style="left:'+nowP+'%"></div><div class="nowlab" style="left:'+nowP+'%">NOW</div>';
+    /* hour ticks */
+    for(let h=Math.ceil(left);h<=right;h++){if(h===Math.round(nowH))continue;const p=(h-left)/total*100;html+='<div style="position:absolute;left:'+p+'%;top:0;bottom:0;width:1px;background:rgba(39,54,75,.6)"></div>'}
+    (p.times||[]).forEach(tstr=>{
+      const t=parseTimeToET(tstr);if(t==null)return;
+      for(let day=-1;day<=2;day++){
+        let h=t+day*24;if(h<left||h>right)continue;
+        const nm=(named[t.toFixed(2)]||[]);
+        const name=day===0&&nm.length?nm.shift():null;
+        const cls='chip'+(name?' named':'')+(h<nowH?' past':'');
+        const lab=(name?name+' · ':'')+tstr.replace(' ET','')+(day!==0?(day>0?' +'+day+'d':' '+day+'d'):'');
+        html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr)+'">'+esc(lab)+'</div>';
+      }});
+    html+='</div></div>';
+  });
+  html+='</div>';
+  if(test)html+='<div class="todaybar"><b>Today:</b> '+esc(test)+'</div>';
+  el.innerHTML=html;
+  $('schedNote').textContent=(sc.days||'')+(sc.videos_per_day?' · '+sc.videos_per_day+' videos/day':'');
+}
+/* ================= platform performance ================= */
+function renderPerf(bodySel,detail){
+  const el=typeof bodySel==='string'?$(bodySel):bodySel;
+  let html='';
+  const st=S.stats&&S.stats.d;
+  html+='<div class="kpis">'
+    +'<div class="kpi"><div class="v">'+(st?fmtN(st.total):'—')+'</div><div class="l">site views · 7d'+(S.stats&&S.stats.saved?' (saved copy)':'')+'</div></div>'
+    +'<div class="kpi"><div class="v">'+(st?fmtN(st.visitors):'—')+'</div><div class="l">visitors · 7d</div></div>'
+    +'<div class="kpi"><div class="v">'+(st&&st.countries?st.countries.length:'—')+'</div><div class="l">countries</div></div>'
+    +'</div>';
+  html+='<table><tr><th>Platform</th><th>Followers</th><th>Latest read</th><th>State</th></tr>';
+  PLATFORMS.forEach(p=>{
+    const info=platInfo(p.key);const h=platHealth(p);
+    const fol=info.fol&&typeof info.fol.n==='number'?fmtN(info.fol.n):'—';
+    let latest='—';
+    if(info.vid){
+      if(info.vid.state==='unavailable')latest='<span style="color:var(--err)">read failed</span>';
+      else{const v=(info.vid.videos||[])[0];
+        if(v){latest=typeof v.views==='number'?fmtN(v.views)+' views':'posted '+(v.publishedAt?ago(v.publishedAt):'—')}
+        else if(S.social)latest='no videos yet'}
+    }
+    const sc=h.state==='ok'?'var(--ok)':h.state==='down'?'var(--err)':h.state==='stale'?'var(--warn)':'var(--mut)';
+    html+='<tr><td><span class="status"><span class="dot" style="background:'+p.color+'"></span>'+p.name+'</span></td>'
+      +'<td>'+fol+'</td><td class="dim">'+latest+'</td>'
+      +'<td><span class="status"><span class="dot" style="background:'+sc+'"></span><span class="dim">'+esc(h.label)+'</span></span></td></tr>';
+  });
+  html+='</table>';
+  if(!S.social&&detail)html+='<div class="empty" style="padding-top:8px">'+(S.socialTried?'Social data not available in this session. The hourly read fills this in.':'Loading social data…')+'</div>';
+  el.innerHTML=html;
+}
+/* ================= production queue ================= */
+const STATUS_ORDER={rendering:0,'in progress':0,live:0,review:1,ready:2,scheduled:2,queued:3,waiting:3,idea:4,draft:4,done:6,published:6,failed:-1};
+function statusColor(s){s=(s||'').toLowerCase();
+  if(s==='failed'||s==='error')return'var(--err)';
+  if(s==='live'||s==='rendering'||s==='in progress')return'var(--agent)';
+  if(s==='review')return'var(--warn)';
+  if(s==='ready'||s==='scheduled')return'var(--accent)';
+  if(s==='done'||s==='published')return'var(--ok)';
+  return'var(--mut)'}
+function storyRow(st,detail){
+  return '<tr><td class="dim">'+esc(st.id||'')+'</td><td>'+esc(st.name||'')+'</td>'
+    +'<td class="dim">'+esc(st.worker||'unassigned')+'</td>'
+    +'<td><span class="status"><span class="dot" style="background:'+statusColor(st.status)+'"></span>'+esc(st.status||'—')+'</span></td>'
+    +(detail?'<td class="dim">'+esc(st.eta?new Date(st.eta).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'—')+'</td>':'')
+    +'<td class="dim" style="max-width:'+(detail?520:430)+'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(st.note||'')+'</td></tr>';
+}
+function renderQueue(bodySel,detail){
+  const el=typeof bodySel==='string'?$(bodySel):bodySel;
+  if(!S.prod){el.innerHTML='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Production queue not available right now ('+esc(S.prodErr)+'). Retrying.':'Loading…')+'</div>';return}
+  const stories=(S.prod.stories||[]).slice().sort((a,b)=>{
+    const sa=STATUS_ORDER[(a.status||'').toLowerCase()];const sb=STATUS_ORDER[(b.status||'').toLowerCase()];
+    return (sa==null?5:sa)-(sb==null?5:sb)||String(a.id).localeCompare(String(b.id))});
+  const active=stories.filter(s=>!['done','published'].includes((s.status||'').toLowerCase()));
+  const failed=stories.filter(s=>(s.status||'').toLowerCase()==='failed').length;
+  $('queueNote').textContent=stories.length+' stories · '+active.length+' active'+(failed?' · '+failed+' failed':'');
+  const rows=(detail?stories:active);
+  let html='<div class="scrollwrap"><table><tr><th>ID</th><th>Story</th><th>Line</th><th>Status</th>'+(detail?'<th>ETA</th>':'')+'<th>Note</th></tr>';
+  if(!rows.length)html+='<tr><td colspan="6" class="dim">Nothing in the queue right now.</td></tr>';
+  rows.forEach(s=>html+=storyRow(s,detail));
+  html+='</table></div>';
+  el.innerHTML=html;
+}
+/* ================= alerts & health ================= */
+function buildAlerts(){
+  const out=[];
+  if(S.prod){
+    const mins=(Date.now()-new Date(S.prod.updated_at).getTime())/6e4;
+    if(mins>45)out.push({sev:'warn',text:'Production feed has not been written for '+ago(S.prod.updated_at)+'. The upkeep agent writes every 30 min.',at:S.prod.updated_at});
+    (S.prod.lines||[]).forEach(l=>{if(l.strikes>0)out.push({sev:'err',text:l.worker+': '+l.strikes+' strike'+(l.strikes>1?'s':'')+' on the current job.',at:l.updatedAt})});
+  }else if(S.prodErr)out.push({sev:'err',text:'Production feed could not be loaded ('+S.prodErr+').'});
+  PLATFORMS.forEach(p=>{const h=platHealth(p);
+    if(h.state==='down')out.push({sev:'err',text:p.name+' hourly read failed at the last check. Shown numbers are the last good read.',at:h.at});
+    else if(h.state==='stale')out.push({sev:'warn',text:p.name+' numbers are '+h.label+'.',at:h.at})});
+  if(S.signins&&Array.isArray(S.signins.signins)){
+    const day=Date.now()-24*36e5;
+    const recent=S.signins.signins.filter(s=>{const t=new Date(s.at||s.ts||s.time||s.date||0);return !isNaN(t)&&t.getTime()>day});
+    if(recent.length)out.push({sev:'warn',text:recent.length+' dashboard sign-in'+(recent.length>1?'s':'')+' in the last 24 hours.',at:recent[0].at||recent[0].ts});
+  }
+  return out.sort((a,b)=>(a.sev===b.sev?0:a.sev==='err'?-1:1));
+}
+function renderAlerts(bodySel,detail){
+  const el=typeof bodySel==='string'?$(bodySel):bodySel;
+  let html='<div class="healthstrip">';
+  PLATFORMS.forEach(p=>{const h=platHealth(p);
+    const c=h.state==='ok'?'var(--ok)':h.state==='down'?'var(--err)':h.state==='stale'?'var(--warn)':'var(--mut)';
+    html+='<div class="hchip"><div class="hname"><span class="pdot" style="background:'+p.color+'"></span>'+p.name+'</div><div class="hstat"><span style="color:'+c+'">●</span> '+esc(h.label)+'</div></div>'});
+  html+='</div>';
+  const alerts=buildAlerts();
+  if(!alerts.length)html+='<div class="empty">No alerts right now. Every source is reporting normally.</div>';
+  else html+=(detail?'<div class="scrollwrap">':'')+alerts.map(a=>'<div class="alertrow"><span class="dot" style="background:'+(a.sev==='err'?'var(--err)':'var(--warn)')+'"></span><span>'+esc(a.text)+'</span>'+(a.at?'<span class="at">'+esc(ago(a.at))+'</span>':'')+'</div>').join('')+(detail?'</div>':'');
+  if(detail&&S.signins&&Array.isArray(S.signins.signins)&&S.signins.signins.length){
+    html+='<h4 style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:14px 0 6px">Recent dashboard sign-ins</h4><table><tr><th>When</th><th>Browser</th><th>Device</th></tr>';
+    S.signins.signins.slice(0,12).forEach(s=>{const t=new Date(s.at||s.ts||s.time||s.date||0);
+      html+='<tr><td>'+(isNaN(t)?'—':esc(t.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})))+'</td><td class="dim">'+esc(s.browser||'—')+'</td><td class="dim">'+esc(s.device_id?String(s.device_id).slice(0,10)+'…':'—')+'</td></tr>'});
+    html+='</table>';
+  }
+  el.innerHTML=html;
+}
+/* ================= agents ================= */
+const SUPPORT_ROSTER=[
+ ['Me','Boss · research, scripts'],
+ ['ChatGPT','Auditor'],
+ ['Gemini','Clip checker'],
+ ['Claude','Captions & titles'],
+ ['Perplexity','Fact-checker (proposed)'],
+ ['Gate / builder','Pre-publish quality gate'],
+ ['Connection watcher','Account sign-in health'],
+ ['Bridge operator','Pally bridge'],
+ ['Analytics','Reads & this dashboard']
+];
+function renderAgents(bodySel,detail){
+  const el=typeof bodySel==='string'?$(bodySel):bodySel;
+  let left='<div class="agentcol"><h4>Generators</h4>';
+  if(!S.prod)left+='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Generator status not available right now.':'Loading…')+'</div>';
+  else{(S.prod.lines||[]).forEach(l=>{
+    const st=(l.status||'').toLowerCase();
+    const c=st==='live'?'var(--ok)':st==='idle'?'var(--mut)':st==='failed'?'var(--err)':'var(--warn)';
+    left+='<div class="arow"><span class="aname">'+esc(l.worker)+'</span><span class="arole">'+esc(l.story?('on '+l.story):'')+'</span>'
+      +'<span class="astat"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:'+c+';flex:none"></span><span class="t">'+esc(l.doing||l.status||'—')+'</span></span></div>'})}
+  left+='</div>';
+  let right='<div class="agentcol"><h4>Support <span style="text-transform:none;letter-spacing:0;font-weight:450">(— = no live signal yet)</span></h4>';
+  SUPPORT_ROSTER.forEach(r=>{right+='<div class="arow"><span class="aname">'+esc(r[0])+'</span><span class="arole">'+esc(r[1])+'</span><span class="astat"><span class="t" style="color:var(--mut)">—</span></span></div>'});
+  right+='</div>';
+  el.innerHTML='<div class="agentcols">'+left+right+'</div>';
+  if(S.prod)$('agentsNote').textContent='feed updated '+ago(S.prod.updated_at);
+}
+/* ================= map ================= */
+const CENT={"US":[39.8,-98.6],"IL":[31.4,34.8],"GB":[54,-2],"CA":[56.1,-106.3],"DE":[51.2,10.4],"IN":[21,78],"BR":[-10.8,-52.9],"AU":[-25.3,133.8],"FR":[46.6,2.5],"MX":[23.6,-102.6],"PH":[12.9,121.8],"ID":[-2.5,118],"NG":[9.1,8.7],"ZA":[-29,24],"ES":[40.2,-3.6],"IT":[42.8,12.8],"NL":[52.2,5.3],"SE":[62,15],"NO":[64.6,17.8],"PL":[52,19.4],"TR":[39,35.2],"SA":[24.7,44.5],"AE":[24.4,54.4],"EG":[26.8,30.8],"JP":[36.2,138.3],"KR":[36.4,127.9],"PK":[30.4,69.3],"BD":[23.7,90.4],"VN":[14.1,108.3],"TH":[15.9,101],"MY":[4.2,102],"SG":[1.35,103.8],"AR":[-35.4,-65.2],"CL":[-31.8,-71],"CO":[4.6,-74.1],"PE":[-9.2,-75],"RU":[56,38],"UA":[49,32],"GR":[39.1,22],"PT":[39.6,-8],"IE":[53.2,-8],"BE":[50.6,4.7],"CH":[46.8,8.2],"AT":[47.6,14.1],"DK":[55.7,10],"FI":[62.9,26],"CZ":[49.8,15.5],"RO":[45.9,25],"HU":[47.2,19.5],"KE":[-0.5,37.9],"GH":[7.9,-1.2],"MA":[31.8,-7],"DZ":[28,2.6],"IQ":[33.2,43.7],"IR":[32.6,54.6],"NZ":[-41.8,172.8],"JM":[31.4,34.8]};
+let mapMain=null,mapBigObj=null;
+function buildMap(elId,detail){
+  const st=S.stats&&S.stats.d;
+  const cts=st&&Array.isArray(st.countries)?st.countries:[];
+  const el=$(elId);
+  if(!cts.length){el.innerHTML='<div class="empty" style="padding:14px">'+(st?'No country data in this window yet.':'Audience map loads when site analytics are available.')+'</div>';return null}
+  el.innerHTML='<div id="'+(detail?'mapBig':'map')+'"></div>';
+  const m=L.map(detail?'mapBig':'map',{zoomControl:detail,attributionControl:true,worldCopyJump:true,scrollWheelZoom:detail}).setView([30,10],detail?2:1.4);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:10,subdomains:'abcd'}).addTo(m);
+  const max=Math.max.apply(null,cts.map(c=>c.n||c.count||1));
+  let placed=0;
+  cts.forEach(c=>{const code=(c.country||'').toUpperCase();const ll=CENT[code];if(!ll)return;placed++;
+    const n=c.n||c.count||0;
+    L.circleMarker(ll,{radius:4+10*Math.sqrt(n/max),color:'#58A6FF',weight:1,fillColor:'#58A6FF',fillOpacity:.35})
+     .addTo(m).bindTooltip(code+': '+fmtN(n)+' views')});
+  if(!detail)$('mapNote').textContent=cts.length+' countries · 7 days';
+  return m;
+}
+function renderMap(){const el=$('mapBody');
+  if(!S.stats){el.innerHTML='<div class="empty" style="padding:14px">'+(S.statsTried?'Site analytics are not available in this session, so the map has nothing to show yet.':'Loading analytics…')+'</div>';return}
+  el.innerHTML='';const d=document.createElement('div');d.id='map';el.appendChild(d);
+  mapMain=L.map('map',{zoomControl:false,attributionControl:true,worldCopyJump:true,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false}).setView([30,10],1.4);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:10,subdomains:'abcd'}).addTo(mapMain);
+  const st=S.stats.d;const cts=st&&Array.isArray(st.countries)?st.countries:[];
+  if(!cts.length){el.innerHTML='<div class="empty" style="padding:14px">No country data in this window yet.</div>';return}
+  const max=Math.max.apply(null,cts.map(c=>c.n||c.count||1));
+  cts.forEach(c=>{const ll=CENT[(c.country||'').toUpperCase()];if(!ll)return;const n=c.n||c.count||0;
+    L.circleMarker(ll,{radius:4+10*Math.sqrt(n/max),color:'#58A6FF',weight:1,fillColor:'#58A6FF',fillOpacity:.35}).addTo(mapMain).bindTooltip((c.country||'')+': '+fmtN(n)+' views')});
+  $('mapNote').textContent=cts.length+' countries · 7 days';
+}
+/* ================= overlays ================= */
+const OV={
+  sched:{t:'Schedule — full window',n:'48 hours ahead, Eastern Time',b:()=>{renderSched($('ovBody'),true)}},
+  perf:{t:'Platform performance — detail',n:'',b:()=>{renderPerf($('ovBody'),true)}},
+  queue:{t:'Production queue — all stories',n:'',b:()=>{renderQueue($('ovBody'),true)}},
+  alerts:{t:'Alerts & account health — detail',n:'',b:()=>{renderAlerts($('ovBody'),true)}},
+  agents:{t:'Agents — roster',n:'',b:()=>{renderAgents($('ovBody'),true)}},
+  map:{t:'Audience map — detail',n:'Page views of the public site, 7 days',b:()=>{
+    $('ovBody').innerHTML='<div id="mapBig"></div>';
+    const st=S.stats&&S.stats.d;const cts=st&&Array.isArray(st.countries)?st.countries:[];
+    if(!cts.length){$('ovBody').innerHTML='<div class="empty" style="padding:14px">No country data in this window yet.</div>';return}
+    if(mapBigObj){try{mapBigObj.remove()}catch(e){}mapBigObj=null}
+    mapBigObj=L.map('mapBig',{worldCopyJump:true}).setView([30,10],2);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:10,subdomains:'abcd'}).addTo(mapBigObj);
+    const max=Math.max.apply(null,cts.map(c=>c.n||c.count||1));
+    const rows=[];
+    cts.forEach(c=>{const ll=CENT[(c.country||'').toUpperCase()];const n=c.n||c.count||0;rows.push([c.country,n]);
+      if(ll)L.circleMarker(ll,{radius:4+10*Math.sqrt(n/max),color:'#58A6FF',weight:1,fillColor:'#58A6FF',fillOpacity:.35}).addTo(mapBigObj).bindTooltip((c.country||'')+': '+fmtN(n)+' views')});
+    rows.sort((a,b)=>b[1]-a[1]);
+    $('ovNote').textContent=cts.length+' countries · top: '+rows.slice(0,5).map(r=>r[0]+' '+fmtN(r[1])).join(' · ');
+  }}
+};
+let curOv=null;
+function openOv(k){curOv=k;$('overlay').classList.remove('hidden');$('ovTitle').textContent=OV[k].t;$('ovNote').textContent=OV[k].n;OV[k].b()}
+function closeOv(){$('overlay').classList.add('hidden');if(mapBigObj){try{mapBigObj.remove()}catch(e){}mapBigObj=null}curOv=null}
+$('ovBack').onclick=closeOv;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+$('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeOv()});
+document.querySelectorAll('.panel>header').forEach(h=>h.addEventListener('click',()=>openOv(h.dataset.ov)));
+/* ================= refresh all ================= */
+function renderAll(){renderGlobal();renderSched('schedBody');renderPerf('perfBody');renderQueue('queueBody');renderAlerts('alertsBody');renderAgents('agentsBody');renderMap();if(curOv)OV[curOv].b()}
+async function loadProd(){try{S.prod=PREVIEW?PREVIEW.prod:await api('/api/production');S.prodErr=null}catch(e){S.prodErr=e.message}}
+async function loadSocial(){S.social=await window.__social();S.socialTried=true}
+async function loadStats(){const r=await getStats(7);S.stats=r;S.statsSaved=r&&r.saved;S.statsTried=true}
+async function loadSignins(){if(PREVIEW){S.signins=PREVIEW.signins||null;return}try{S.signins=await api('/api/signins')}catch(e){S.signins=null}}
+async function refresh(which){
+  if(which==='prod')await loadProd();
+  if(which==='social')await loadSocial();
+  if(which==='stats'){await loadStats();await loadSignins()}
+  renderAll();
+}
+function startData(){
+  refresh('prod');
+  refresh('social');
+  refresh('stats');
+  S.timers.push(setInterval(()=>{if(!document.hidden)refresh('prod')},30000));
+  S.timers.push(setInterval(()=>{if(!document.hidden)refresh('social')},300000));
+  S.timers.push(setInterval(()=>{if(!document.hidden)refresh('stats')},300000));
+  setInterval(()=>{const n=new Date();$('clock').textContent=n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})+' local · '+clockET(n)+' ET'},1000);
+}
+$('refreshBtn').onclick=()=>{refresh('prod');refresh('social');refresh('stats')};
+boot();
+</script>
+</body></html>
