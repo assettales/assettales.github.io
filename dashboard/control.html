@@ -123,7 +123,17 @@ tr:last-child td{border-bottom:0}
 #overlay .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;color:var(--text);border:1px solid var(--border);background:var(--surface);border-radius:7px;padding:8px 14px}
 #overlay .back:hover{color:var(--accent);border-color:var(--accent)}
 #overlay .ovtitle{font-size:16px;font-weight:650}
-#overlay .ovbody{flex:1;padding:16px 18px;overflow:hidden}
+#overlay .ovbody{flex:1;padding:16px 18px;overflow:hidden;display:flex;flex-direction:column}
+#overlay .ovbody>.lanes{flex:1;min-height:0}
+#overlay .ovbody>.scrollwrap{flex:1;min-height:0;height:auto}
+#overlay .ovbody>#mapBig{flex:1;min-height:0;height:auto}
+#overlay .ovbody>.agentcols{flex:1;min-height:0;overflow:auto}
+#overlay .ovbody>.sd-wrap{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.sd-note{margin:2px 0 14px;font-size:12px;color:var(--sec)}
+.sd-plat{margin:0 0 16px}
+.sd-plat h4{margin:0 0 6px;font-size:13px;display:flex;align-items:center;gap:8px}
+.sd-plat table{width:100%}
+.st-pill{display:inline-block;padding:1px 8px;border-radius:5px;font-size:11px;border:1px solid var(--border);white-space:nowrap}
 /* misc */
 .sk{color:var(--mut);font-size:12px;padding:6px 0}
 .errbox{color:var(--err);font-size:12px;padding:6px 0}
@@ -490,9 +500,62 @@ function renderMap(){const el=$('mapBody');
     L.circleMarker(ll,{radius:4+10*Math.sqrt(n/max),color:'#58A6FF',weight:1,fillColor:'#58A6FF',fillOpacity:.35}).addTo(mapMain).bindTooltip((c.country||'')+': '+fmtN(n)+' views')});
   $('mapNote').textContent=cts.length+' countries · 7 days';
 }
+/* ---- schedule detail: full per-platform slot table ---- */
+function hourLabel(h){const hh=((h%24)+24)%24;const H=Math.floor(hh),M=Math.round((hh-H)*60);const ap=H>=12?'PM':'AM';const h12=H%12===0?12:H%12;return h12+':'+String(M).padStart(2,'0')+' '+ap}
+function dayLabel(off){return off===0?'today':off===1?'tomorrow':off===-1?'yesterday':(off>1?'+'+off+' days':off+' days')}
+function schedNoteFacts(test){
+  const facts={names:{},plat:{}};
+  if(!test)return facts;
+  let m;const rePlat=/(TikTok|Facebook(?: reels)?|Instagram(?: reels)?|YouTube(?: Shorts)?|X)\s*\(([^)]*)\)/g;
+  while((m=rePlat.exec(test))){
+    const plat=m[1].replace(/ reels/i,'').replace(/ Shorts/i,'');
+    const inner=m[2];let n;const rePair=/([A-Z][A-Za-z' .&-]*?)\s+(\d{1,2}:\d{2}\s*[AP]M\s*ET)/g;
+    while((n=rePair.exec(inner))){const t=parseTimeToET(n[2]);if(t!=null)(facts.names[plat+':'+t.toFixed(2)]=facts.names[plat+':'+t.toFixed(2)]||[]).push(n[1].trim())}
+  }
+  test.split(/\.\s+/).forEach(s=>{
+    const sched=/are scheduled/i.test(s),pend=/pending/i.test(s);
+    if(!sched&&!pend)return;
+    [['TikTok',/\btiktok\b/i],['Facebook',/\bfacebook\b/i],['Instagram',/\binstagram\b/i],['YouTube',/\byoutube\b/i],['X',/\bx\b/i]].forEach(([p,re])=>{if(re.test(s))facts.plat[p]=sched?'scheduled':'pending'});
+  });
+  return facts;
+}
+function renderSchedDetail(el){
+  if(!S.prod){el.innerHTML='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Schedule not available right now ('+esc(S.prodErr)+'). Retrying.':'Loading…')+'</div>';return}
+  const sc=S.prod.schedule||{};const plats=sc.platforms||[];
+  const now=etNow();const nowH=now.getHours()+now.getMinutes()/60;
+  const facts=schedNoteFacts(sc.test||'');
+  const colMap={X:'var(--x)','YouTube Shorts':'var(--yt)','Instagram Reels':'var(--ig)','Facebook Reels':'var(--fb)','TikTok':'var(--tt)'};
+  let html='<div class="sd-wrap"><div class="sd-note">Every slot from today through 48 hours ahead. Times in ET and Israel time (Israel = ET + 7 hours). Status comes from the production feed; slots the feed does not confirm are marked plainly.</div>';
+  plats.forEach(p=>{
+    const pname=p.platform.replace(' Shorts','').replace(' Reels','');
+    const col=colMap[p.platform]||'var(--sec)';
+    let rows='';
+    (p.times||[]).forEach(tstr=>{
+      const t=parseTimeToET(tstr);if(t==null)return;
+      for(let day=0;day<=2;day++){
+        const h=t+day*24;if(h>nowH+48)continue;
+        const names=(facts.names[pname+':'+t.toFixed(2)]||[]);
+        const name=day===0&&names.length?names[0]:'';
+        const ilH=h+7;const ilDay=Math.floor(ilH/24);
+        let st,stc;
+        if(h<nowH){st='passed — no post recorded';stc='var(--mut)'}
+        else if(day===0){const ps=facts.plat[pname];st=ps==='scheduled'?'scheduled':(ps==='pending'?'pending':(name?'scheduled':'pending'));stc=st==='scheduled'?'var(--accent)':'var(--warn)'}
+        else{st='pending';stc='var(--warn)'}
+        rows+='<tr><td'+(name?'':' class="dim"')+'>'+esc(name||(day===0?'today\u2019s video — not named in feed':'recurring slot'))+'</td>'
+          +'<td style="white-space:nowrap">'+hourLabel(h)+' ET'+(day>0?' <span class="dim">'+dayLabel(day)+'</span>':'')+'</td>'
+          +'<td style="white-space:nowrap">'+hourLabel(ilH)+' IL <span class="dim">'+dayLabel(ilDay)+'</span></td>'
+          +'<td><span class="st-pill" style="color:'+stc+';border-color:'+stc+'">'+esc(st)+'</span></td></tr>';
+      }});
+    html+='<div class="sd-plat"><h4><span class="pdot" style="background:'+col+'"></span>'+esc(pname)+'</h4>'
+      +'<table><tr><th>Video</th><th>Time (ET)</th><th>Time (Israel)</th><th>Status</th></tr>'+rows+'</table></div>';
+  });
+  html+='</div>';
+  el.innerHTML=html;
+  const sn=$('schedNote');if(sn)sn.textContent=(sc.days||'')+(sc.videos_per_day?' · '+sc.videos_per_day+' videos/day':'');
+}
 /* ================= overlays ================= */
 const OV={
-  sched:{t:'Schedule — full window',n:'48 hours ahead, Eastern Time',b:()=>{renderSched($('ovBody'),true)}},
+  sched:{t:'Schedule — full window',n:'Every slot, today through 48 hours ahead',b:()=>{renderSchedDetail($('ovBody'))}},
   perf:{t:'Platform performance — detail',n:'',b:()=>{renderPerf($('ovBody'),true)}},
   queue:{t:'Production queue — all stories',n:'',b:()=>{renderQueue($('ovBody'),true)}},
   alerts:{t:'Alerts & account health — detail',n:'',b:()=>{renderAlerts($('ovBody'),true)}},
@@ -513,8 +576,10 @@ const OV={
   }}
 };
 let curOv=null;
-function openOv(k){curOv=k;$('overlay').classList.remove('hidden');$('ovTitle').textContent=OV[k].t;$('ovNote').textContent=OV[k].n;OV[k].b()}
-function closeOv(){$('overlay').classList.add('hidden');if(mapBigObj){try{mapBigObj.remove()}catch(e){}mapBigObj=null}curOv=null}
+function openOv(k){curOv=k;try{history.pushState({ov:k},'')}catch(e){}$('overlay').classList.remove('hidden');$('ovTitle').textContent=OV[k].t;$('ovNote').textContent=OV[k].n;OV[k].b()}
+function hideOv(){$('overlay').classList.add('hidden');if(mapBigObj){try{mapBigObj.remove()}catch(e){}mapBigObj=null}curOv=null}
+function closeOv(){try{if(history.state&&history.state.ov){history.back();return}}catch(e){}hideOv()}
+window.addEventListener('popstate',()=>{if(curOv)hideOv()});
 $('ovBack').onclick=closeOv;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
 $('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeOv()});
