@@ -340,7 +340,7 @@ function renderSched(bodySel,detail,win){
         const nm=(named[t.toFixed(2)]||[]);
         const name=day===noteOff&&nm.length?nm.shift():null;
         const cls='chip'+(name?' named':'')+(h<nowH?' past':'');
-        const lab=name?(name+' · '+tstr.replace(' ET','')):((day!==0?fmtWD(day)+' ':'')+tstr.replace(' ET',''));
+        const lab=name?(name+' · '+tstr.replace(' ET','')):(detail&&day!==0?fmtWD(day)+' ':'')+tstr.replace(' ET','');
         html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr)+'">'+esc(lab)+'</div>';
       }});
     html+='</div></div>';
