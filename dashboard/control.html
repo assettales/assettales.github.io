@@ -426,9 +426,9 @@ function renderSched(bodySel,detail,win){
         const nm=(named[t.toFixed(2)]||[]);
         const name=day===noteOff&&nm.length?nm.shift():null;
         const _st=day===noteOff?(_ss[_si]||''):'';
-        const cls='chip'+(name?' named':'')+(h<nowH&&_st!=='live'?' past':'')+(_st==='live'?' live':_st==='missing'?' missing':'');
+        const _ef=_st||(h<nowH?'':'missing');const cls='chip'+(name?' named':'')+(h<nowH&&_st!=='live'?' past':'')+(_ef==='live'?' live':_ef==='missing'?' missing':'');
         const lab=(detail&&name?name+' · ':'')+(detail&&day!==0?fmtWD(day)+' ':'')+tstr.replace(' ET','');
-        html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr+(_st==='live'?' - posted, verified live':_st==='missing'?' - NOT scheduled':_st==='scheduled'?' - scheduled':''))+'">'+esc(lab)+'</div>';
+        html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr+(_ef==='live'?' - posted, verified live':_ef==='missing'?' - NOT scheduled yet':_ef==='scheduled'?' - scheduled':''))+'">'+esc(lab)+'</div>';
       }});
     html+='</div></div>';
   });
@@ -663,8 +663,7 @@ function renderSchedDetail(el){
         else if(_sv==='missing'){st='NOT scheduled';stc='var(--warn)'}
         else if(_sv==='scheduled'){st='scheduled';stc='var(--accent)'}
         else if(h<nowH){st='passed — no post recorded';stc='var(--mut)'}
-        else if(day===noteOff){const ps=facts.plat[pname];st=ps==='scheduled'?'scheduled':(ps==='pending'?'pending':(name?'scheduled':'pending'));stc=st==='scheduled'?'var(--accent)':'var(--warn)'}
-        else{st='pending';stc='var(--warn)'}
+        else{st='not scheduled yet';stc='var(--warn)'}
         rows+='<tr><td'+(name?'':' class="dim"')+'>'+esc(name||(day===noteOff?'today\u2019s video — not named in feed':'recurring slot'))+'</td>'
           +'<td style="white-space:nowrap">'+hourLabel(h)+' ET <span class="dim">'+fmtWD(day)+'</span></td>'
           +'<td style="white-space:nowrap">'+hourLabel(ilH)+' IL <span class="dim">'+fmtWD(ilDay)+'</span></td>'
@@ -687,7 +686,7 @@ function renderSchedDay(el){
   let html='<div class="sd-nav"><button class="sd-arrow" id="sdPrev">&#8249;</button>'
     +'<span class="sd-day">'+esc(label)+'</span>'
     +'<button class="sd-arrow" id="sdNext">&#8250;</button>'
-    +'<span class="sd-leg">Chips: scheduled slots. Dimmed = time passed. Border only = upcoming. Times ET. '+(window.innerWidth<=700?'Swipe the timeline sideways for the hours. Use the arrows to change day.':'Drag sideways or use the arrows to change day.')+'</span></div>';
+    +'<span class="sd-leg">Chips: scheduled slots. Dimmed = time passed. Border only = upcoming. Dashed yellow = not scheduled yet. Times ET. '+(window.innerWidth<=700?'Swipe the timeline sideways for the hours. Use the arrows to change day.':'Drag sideways or use the arrows to change day.')+'</span></div>';
   html+='<div id="sdLanes" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>';
   el.innerHTML=html;
   const wrap=$('sdLanes');
