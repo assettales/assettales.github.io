@@ -382,11 +382,11 @@ function statusColor(s){s=(s||'').toLowerCase();
   if(s==='done'||s==='published')return'var(--ok)';
   return'var(--mut)'}
 function storyRow(st,detail){
-  return '<tr><td class="dim">'+esc(st.id||'')+'</td><td>'+esc(st.name||'')+'</td>'
-    +'<td class="dim">'+esc(st.worker||'unassigned')+'</td>'
+  return '<tr><td class="dim">'+esc(st.worker||'unassigned')+'</td>'
     +'<td><span class="status"><span class="dot" style="background:'+statusColor(st.status)+'"></span>'+esc(st.status||'—')+'</span></td>'
-    +(detail?'<td class="dim">'+esc(st.eta?new Date(st.eta).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'—')+'</td>':'')
-    +'<td class="dim" style="max-width:'+(detail?520:430)+'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(st.note||'')+'</td></tr>';
+    +'<td class="dim" style="white-space:nowrap">'+esc(st.eta?new Date(st.eta).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'--')+'</td>'
+    +'<td>'+esc(st.name||'')+'</td><td class="dim">'+esc(st.id||'')+'</td>'
+    +'<td class="dim" style="max-width:'+(detail?480:380)+'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(st.note||'')+'</td></tr>';
 }
 function renderQueue(bodySel,detail){
   const el=typeof bodySel==='string'?$(bodySel):bodySel;
@@ -398,7 +398,7 @@ function renderQueue(bodySel,detail){
   const failed=stories.filter(s=>(s.status||'').toLowerCase()==='failed').length;
   $('queueNote').textContent=stories.length+' stories · '+active.length+' active'+(failed?' · '+failed+' failed':'');
   const rows=(detail?stories:active);
-  let html='<div class="scrollwrap"><table><tr><th>ID</th><th>Story</th><th>Line</th><th>Status</th>'+(detail?'<th>ETA</th>':'')+'<th>Note</th></tr>';
+  let html='<div class="scrollwrap"><table><tr><th>Line</th><th>Status</th><th>ETA</th><th>Story</th><th>ID</th><th>Note</th></tr>';
   if(!rows.length)html+='<tr><td colspan="6" class="dim">Nothing in the queue right now.</td></tr>';
   rows.forEach(s=>html+=storyRow(s,detail));
   html+='</table></div>';
