@@ -65,8 +65,10 @@ a{color:var(--accent);text-decoration:none}
 .track{position:relative;flex:1;height:100%;background:var(--surface);border-radius:6px;overflow:hidden}
 .nowline{position:absolute;top:0;bottom:0;width:2px;background:var(--err);z-index:3}
 .nowlab{position:absolute;top:-1px;transform:translateX(-50%);font-size:9px;font-weight:650;color:var(--err);z-index:4;letter-spacing:.05em}
-.chip{position:absolute;top:50%;height:18px;transform:translate(-50%,-50%);border:1px solid var(--accent);color:var(--accent);border-radius:5px;font-size:10px;padding:1px 7px;white-space:nowrap;background:rgba(88,166,255,.08);z-index:2}
-.chip.named{background:rgba(88,166,255,.18);font-weight:600}
+.chip{position:absolute;top:50%;height:18px;transform:translate(-50%,-50%);border:1px solid var(--mut);color:var(--mut);border-radius:5px;font-size:10px;padding:1px 7px;white-space:nowrap;background:rgba(115,131,155,.08);z-index:2}
+.chip.named{background:rgba(115,131,155,.16);font-weight:600}
+.chip.sched{border-color:var(--accent);color:var(--accent);background:rgba(88,166,255,.08)}
+.chip.sched.named{background:rgba(88,166,255,.18)}
 .chip.past{opacity:.38}
 .chip.live{border-color:var(--ok);color:var(--ok);background:rgba(53,197,139,.18);font-weight:600}
 .chip.missing{border-color:var(--warn);color:var(--warn);background:rgba(242,198,93,.14);border-style:dashed}
@@ -426,13 +428,14 @@ function renderSched(bodySel,detail,win){
         const nm=(named[t.toFixed(2)]||[]);
         const name=day===noteOff&&nm.length?nm.shift():null;
         const _st=day===noteOff?(_ss[_si]||''):'';
-        const _ef=_st||(h<nowH?'':'missing');const cls='chip'+(name?' named':'')+(h<nowH&&_st!=='live'?' past':'')+(_ef==='live'?' live':_ef==='missing'?' missing':'');
+        const _ef=_st||(h<nowH?'':'missing');const cls='chip'+(name?' named':'')+(h<nowH&&_ef!=='live'?' past':'')+(_ef==='live'?' live':_ef==='scheduled'?' sched':_ef==='missing'&&h>=nowH?' missing':'');
         const lab=(detail&&name?name+' · ':'')+(detail&&day!==0?fmtWD(day)+' ':'')+tstr.replace(' ET','');
-        html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr+(_ef==='live'?' - posted, verified live':_ef==='missing'?' - NOT scheduled yet':_ef==='scheduled'?' - scheduled':''))+'">'+esc(lab)+'</div>';
+        html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr+(_ef==='live'?' - posted, verified live':_ef==='scheduled'?' - scheduled':h<nowH?' - past':' - NOT scheduled yet'))+'">'+esc(lab)+'</div>';
       }});
     html+='</div></div>';
   });
   html+='</div>';
+  html+='<div class="legend" style="margin-top:2px;flex:none"><span style="color:var(--mut)">&#9632;</span> past &nbsp;<span style="color:var(--warn)">&#9632;</span> not scheduled &nbsp;<span style="color:var(--accent)">&#9632;</span> scheduled &nbsp;<span style="color:var(--ok)">&#9632;</span> live</div>';
   if(test)html+='<div class="todaybar"><b>Today:</b> '+esc(test)+'</div>';
   const _old=el.querySelector('.lanes');const _sl=_old?_old.scrollLeft:null;
   el.innerHTML=html;
