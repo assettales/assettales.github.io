@@ -1,24 +1,28 @@
 {
-    "videos": [
-          {
-                  "id": "u-toR_B-G-o",
-                  "title": "The $1.7B Snapple bottle swap. The story of Snapple."
-          },
-          {
-                  "id": "B4ZIwL6cRG8",
-                  "title": "AC was invented to fix a printing problem. The story of Carrier"
-          },
-          {
-                  "id": "5ENZTB77tcg",
-                  "title": "How Hyundai fought its way back. Every Fortune Has a Story."
-          },
-          {
-                  "id": "4AjD3-Q32Q8",
-                  "title": "The fall of Kodak. Every Fortune Has a Story."
-          },
-          {
-                  "id": "mk_YWF6iQPQ",
-                  "title": "Why Toys R Us Closed (And Why the Giraffe Came Back)"
-          }
-    ]
+  "videos": [
+    {
+      "id": "G31iMjCrBak",
+      "title": "Otis cut his own elevator rope in front of a crowd. The story of Otis."
+    },
+    {
+      "id": "u-toR_B-G-o",
+      "title": "The $1.7B Snapple bottle swap. The story of Snapple."
+    },
+    {
+      "id": "B4ZIwL6cRG8",
+      "title": "AC was invented to fix a printing problem. The story of Carrier"
+    },
+    {
+      "id": "5ENZTB77tcg",
+      "title": "How Hyundai fought its way back. Every Fortune Has a Story."
+    },
+    {
+      "id": "4AjD3-Q32Q8",
+      "title": "The fall of Kodak. Every Fortune Has a Story."
+    },
+    {
+      "id": "mk_YWF6iQPQ",
+      "title": "Why Toys R Us Closed (And Why the Giraffe Came Back)"
+    }
+  ]
 }
