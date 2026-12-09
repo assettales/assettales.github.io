@@ -1,7 +1,7 @@
 {
- "versionCode": 10,
- "versionName": "1.9",
- "apkUrl": "https://assettales.github.io/app/assettales-1.9.apk",
- "sha256": "3f686bb8d0a1381bd701ca9d39e3a104127bbc160ffb3932cf3784d909d7a2f1",
- "size": 329107
+  "versionCode": 21,
+  "versionName": "3.6",
+  "sha256": "af85ebbf99f30b21acec85fdbe2f08300f83a7056dbf4feb1b77539c6a0dd878",
+  "size": 238525,
+  "apkUrl": "https://assettales.github.io/app/assettales-3.6.apk"
 }
