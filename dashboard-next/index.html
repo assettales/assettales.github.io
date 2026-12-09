@@ -755,6 +755,10 @@ function startData(){
   setInterval(()=>{if(!document.hidden)renderGlobal()},5000);
   setInterval(()=>{const n=new Date();$('clock').textContent=n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})+' local · '+clockET(n)+' ET'},1000);
 }
+/*wake-refresh*/
+(function(){const last={social:Date.now(),stats:Date.now()};const orig=refresh;refresh=async function(w){if(w in last)last[w]=Date.now();return orig(w)};
+function wake(){if(document.hidden)return;try{refresh('prod');if(Date.now()-last.social>120000)refresh('social');if(Date.now()-last.stats>120000)refresh('stats')}catch(e){}}
+document.addEventListener('visibilitychange',wake);window.addEventListener('focus',wake);window.addEventListener('pageshow',wake);window.addEventListener('online',wake)})();
 $('refreshBtn').onclick=()=>{refresh('prod');refresh('social');refresh('stats')};
 window.addEventListener('resize',()=>{try{if(window.mapMain)mapMain.invalidateSize()}catch(e){}try{if(mapBigObj)mapBigObj.invalidateSize()}catch(e){}});
 boot();
