@@ -768,15 +768,20 @@ window.addEventListener('resize',()=>{try{if(window.mapMain)mapMain.invalidateSi
 boot();
 </script>
 <script>
-/* status snapshot: static data from status.json, committed by the AssetTales agents */
+/* status snapshot: live from the Worker (/api/status, pushed by the AssetTales agents), status.json as fallback */
 (function(){var e=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-fetch('status.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+function draw(d){
 var h='<div style="font-size:12px;color:var(--sec);padding:6px 0">Pool, usable backup clips ('+e(d.pool.asOf)+')</div><div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px">';
 d.pool.counts.forEach(function(c){h+='<span>'+e(c[0])+' <b>'+e(c[1])+'</b></span>'});
 h+='</div><div style="font-size:12px;color:var(--sec);padding:10px 0 4px">Today: '+e(d.today.story)+'</div>';
-d.today.posts.forEach(function(p){h+='<div style="font-size:13px;padding:2px 0">'+e(p[0])+': '+(p[1]?'<a href="'+e(p[1])+'" target="_blank" rel="noopener" style="color:inherit">'+e(p[2])+'</a>':e(p[2]))+'</div>'});
-h+='<div style="font-size:12px;color:var(--sec);padding:10px 0 4px">Production</div><div style="font-size:13px">'+e(d.production)+'</div>';
-document.getElementById('statusBody').innerHTML=h;document.getElementById('statusNote').textContent='updated '+new Date(d.updatedAt).toLocaleString();
-}).catch(function(){document.getElementById('statusBody').textContent='Status snapshot unavailable.'})})();
+d.today.posts.forEach(function(p){h+='<div style="font-size:13px;padding:2px 0">'+e(p[0])+': '+(/^https:\/\//.test(p[1])?'<a href="'+e(p[1])+'" target="_blank" rel="noopener" style="color:inherit">'+e(p[2])+'</a>':e(p[2]))+'</div>'});
+h+='<div style="font-size:12px;color:var(--sec);padding:10px 0 4px">Production</div><div style="font-size:13px">'+e(d.production||'')+'</div>';
+document.getElementById('statusBody').innerHTML=h;document.getElementById('statusNote').textContent='updated '+new Date(d.updatedAt).toLocaleString();}
+async function load(){var d=null;
+try{if(typeof client!=='undefined'&&client)d=await api('/api/status')}catch(_){}
+if(!d){try{var r=await fetch('status.json?'+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(_){}}
+if(d)draw(d);else document.getElementById('statusBody').textContent='Status snapshot unavailable.'}
+load();setInterval(function(){if(!document.hidden&&!document.getElementById('app').classList.contains('hidden'))load()},30000);
+setTimeout(load,4000);})();
 </script>
 </body></html>
