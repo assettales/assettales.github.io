@@ -1,14 +1,110 @@
 {
-  "updatedAt": "2026-12-09T18:15:00+02:00",
-  "pool": {"asOf": "18:15 IST", "note": "usable backup clips per brand", "counts": [
-    ["Hershey",18],["Kellogg's",15],["Gillette",15],["McDonald's",15],["LEGO",14],
-    ["Tetra Pak",14],["BIC",14],["Tupperware",14],["Slinky",13],["Band-Aid",12]]},
-  "today": {"story": "A ruined waffle iron built Nike", "posts": [
-    ["X","https://x.com/assettales/status/2130436821603725697","live"],
-    ["YouTube","https://youtube.com/shorts/eLrLBEJl2j0","live"],
-    ["Instagram","https://www.instagram.com/assettales/reel/DgtXxd2qo3T/","live"],
-    ["TikTok","https://www.tiktok.com/@assettales/video/7717100202854796596","live"],
-    ["Facebook","","failed to publish, retry in progress"],
-    ["Snapchat","","no account found"]]},
-  "production": "9 clips in the render queue, paused on a site-side ad outage since 18:25. Tupperware video posting tonight."
+ "pool": {
+  "asOf": "~18:15 IST",
+  "note": "usable backup clips per brand",
+  "counts": [
+   [
+    "Hershey",
+    18
+   ],
+   [
+    "Kellogg's",
+    15
+   ],
+   [
+    "Gillette",
+    15
+   ],
+   [
+    "McDonald's",
+    15
+   ],
+   [
+    "LEGO",
+    14
+   ],
+   [
+    "Tetra Pak",
+    14
+   ],
+   [
+    "BIC",
+    14
+   ],
+   [
+    "Tupperware",
+    14
+   ],
+   [
+    "Slinky",
+    13
+   ],
+   [
+    "Band-Aid",
+    13
+   ]
+  ]
+ },
+ "today": {
+  "story": "Nike1 (morning) and Tupperware1 (evening)",
+  "posts": [
+   [
+    "Nike1 X",
+    "https://x.com/assettales/status/2130436821603725697",
+    "live"
+   ],
+   [
+    "Nike1 YouTube",
+    "https://youtube.com/shorts/eLrLBEJl2j0",
+    "live"
+   ],
+   [
+    "Nike1 Instagram",
+    "https://www.instagram.com/assettales/reel/DgtXxd2qo3T/",
+    "live"
+   ],
+   [
+    "Nike1 TikTok",
+    "https://www.tiktok.com/@assettales/video/7717100202854796596",
+    "live"
+   ],
+   [
+    "Nike1 Facebook",
+    "https://www.facebook.com/reel/1545102207464993",
+    "live (18:48)"
+   ],
+   [
+    "Tupperware1 YouTube",
+    "https://youtube.com/shorts/yfFvt1fCou8",
+    "live"
+   ],
+   [
+    "Tupperware1 X",
+    "https://x.com/assettales/status/2130706818607301117",
+    "live"
+   ],
+   [
+    "Tupperware1 Instagram",
+    "https://www.instagram.com/assettales/reel/DgvEnV7KbID/",
+    "live"
+   ],
+   [
+    "Tupperware1 TikTok",
+    "https://www.tiktok.com/@assettales/video/7717349229240323380",
+    "live (public after review)"
+   ],
+   [
+    "Tupperware1 Facebook",
+    "",
+    "retrying"
+   ],
+   [
+    "Snapchat",
+    "",
+    "no account found"
+   ]
+  ]
+ },
+ "production": "TUPN50S rendering on lane c, second slot gated while a job is queued, lane h ad slot still down (watch running), 8 clips queued.",
+ "updatedAt": "2026-12-09T19:17:00+02:00"
 }
