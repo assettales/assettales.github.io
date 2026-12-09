@@ -46,7 +46,7 @@
   ]
  },
  "today": {
-  "story": "Nike1, Tupperware1, Hershey1 (going live now)",
+  "story": "Nike1, Tupperware1, Hershey1 (going live tonight)",
   "posts": [
    [
     "Nike1 X",
@@ -104,12 +104,32 @@
     "no account found"
    ],
    [
-    "Hershey1 v2",
+    "Hershey1 X",
+    "https://x.com/assettales/status/2130779545930207440",
+    "live"
+   ],
+   [
+    "Hershey1 YouTube",
+    "https://youtube.com/shorts/_CKtZf74-GE",
+    "live"
+   ],
+   [
+    "Hershey1 TikTok",
+    "https://www.tiktok.com/@assettales/video/7717424957290138881",
+    "posted, under review, public after"
+   ],
+   [
+    "Hershey1 Facebook",
     "",
-    "going live now on all five, links to follow"
+    "processing"
+   ],
+   [
+    "Hershey1 Instagram",
+    "",
+    "pending"
    ]
   ]
  },
  "production": "Lane c rendering KELN48S, 8 clips queued, lane h parked.",
- "updatedAt": "2026-12-09T23:39:00+02:00"
+ "updatedAt": "2026-12-09T23:55:00+02:00"
 }

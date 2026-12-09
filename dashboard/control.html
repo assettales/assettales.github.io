@@ -367,7 +367,7 @@ function platInfo(key){
   if(soc){
     if(soc.followers&&soc.followers.platforms&&soc.followers.platforms[key])fol=soc.followers.platforms[key];
     const bp=soc.browser&&soc.browser.platforms&&soc.browser.platforms[key];
-    if(!fol&&bp&&typeof bp.n==='number'&&bp.n>0)fol={n:bp.n,at:bp.at};
+    if(!fol&&bp&&typeof bp.n==='number')fol={n:bp.n,at:bp.at};
     /* TikTok and YouTube: public reads, unless the signed-in read lists more posts; prefers the signed-in read when it lists more posts */
     let src=(key==='youtube'||key==='tiktok')?soc.video:soc.browser;
     if(src&&src.platforms&&src.platforms[key])vid=src.platforms[key];
@@ -486,7 +486,7 @@ function renderPerf(bodySel,detail){
   const _ats=PLATFORMS.map(p=>{const i=platInfo(p.key);return i.vid&&(i.vid.videosAt||i.vid.at)}).filter(Boolean).map(a=>new Date(a).getTime());
   const _asof=_ats.length?new Date(Math.max.apply(null,_ats)).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'not read yet';
   const _cnt=PLATFORMS.map(p=>{const i=platInfo(p.key);return p.name+' '+(((i.vid&&i.vid.videos)||[]).length)}).join(', ');
-  html+='<div class="rd">Latest read '+esc(_asof)+' (your local time). Views, likes and comments add up the posts read: '+esc(_cnt)+'. -- = not read or not exposed by the platform (follower counts for X and Facebook need a signed-in read; shares are not shown by YouTube, TikTok Studio, Instagram or X).</div>';
+  html+='<div class="rd">Latest read '+esc(_asof)+' (your local time). Views, likes and comments add up the posts read: '+esc(_cnt)+'. -- = not read or not exposed by the platform (shares are not shown by YouTube, TikTok Studio, Instagram or X; YouTube comments and X replies are not readable).</div>';
   if(detail&&posts.length){
     html+='<h3 style="margin:16px 0 6px;font-size:13px">Per post</h3><table><tr><th>Platform</th><th>Post</th><th>Posted</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th></tr>';
     posts.forEach(({p,v})=>{
