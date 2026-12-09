@@ -1,7 +1,9 @@
 {
-  "versionCode": 21,
-  "versionName": "3.6",
-  "sha256": "af85ebbf99f30b21acec85fdbe2f08300f83a7056dbf4feb1b77539c6a0dd878",
-  "size": 238525,
-  "apkUrl": "https://assettales.github.io/app/assettales-3.6.apk"
+  "versionName": "3.7",
+  "versionCode": 22,
+  "minSupported": "1.9",
+  "apkUrl": "https://assettales.github.io/app/assettales-3.7.apk",
+  "notes": "Editing now sends changes to the system with your sign-in - no key needed. Pending edits are marked until they apply (about 10 minutes). Schedule groups by the schedule day, slot boxes show the video names, the map works offline, and the app can update itself.",
+  "sha256": "b3b58887d2d40f6d65ff7f0d9fc1e90cb20cf10c84392aa14fe3ae70b047fada",
+  "bytes": 238525
 }
