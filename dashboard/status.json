@@ -95,8 +95,8 @@
    ],
    [
     "Tupperware1 Facebook",
-    "",
-    "retrying"
+    "https://www.facebook.com/reel/1187230163825971",
+    "live (19:19)"
    ],
    [
     "Snapchat",
@@ -106,5 +106,5 @@
   ]
  },
  "production": "TUPN50S rendering on lane c, second slot gated while a job is queued, lane h ad slot still down (watch running), 8 clips queued.",
- "updatedAt": "2026-12-09T19:17:00+02:00"
+ "updatedAt": "2026-12-09T19:21:00+02:00"
 }
