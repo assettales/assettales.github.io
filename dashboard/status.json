@@ -1,6 +1,6 @@
 {
  "pool": {
-  "asOf": "~18:15 IST",
+  "asOf": "23:38 IST",
   "note": "usable backup clips per brand",
   "counts": [
    [
@@ -13,15 +13,15 @@
    ],
    [
     "Gillette",
-    15
+    16
    ],
    [
     "McDonald's",
-    15
+    16
    ],
    [
     "LEGO",
-    14
+    15
    ],
    [
     "Tetra Pak",
@@ -37,16 +37,16 @@
    ],
    [
     "Slinky",
-    13
+    14
    ],
    [
     "Band-Aid",
-    13
+    15
    ]
   ]
  },
  "today": {
-  "story": "Nike1 (morning) and Tupperware1 (evening)",
+  "story": "Nike1, Tupperware1, Hershey1 (going live now)",
   "posts": [
    [
     "Nike1 X",
@@ -102,9 +102,14 @@
     "Snapchat",
     "",
     "no account found"
+   ],
+   [
+    "Hershey1 v2",
+    "",
+    "going live now on all five, links to follow"
    ]
   ]
  },
- "production": "TUPN50S rendering on lane c, second slot gated while a job is queued, lane h ad slot still down (watch running), 8 clips queued.",
- "updatedAt": "2026-12-09T19:21:00+02:00"
+ "production": "Lane c rendering KELN48S, 8 clips queued, lane h parked.",
+ "updatedAt": "2026-12-09T23:39:00+02:00"
 }
