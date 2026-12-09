@@ -1,7 +1,7 @@
 name: followers
 on:
   schedule:
-    - cron: '21 * * * *'
+    - cron: '*/15 * * * *'
   push:
     paths:
       - 's/browser.enc'
