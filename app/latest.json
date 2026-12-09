@@ -1,9 +1,9 @@
 {
-  "versionName": "3.7",
-  "versionCode": 22,
+  "versionName": "3.8",
+  "versionCode": 23,
   "minSupported": "1.9",
-  "apkUrl": "https://assettales.github.io/app/assettales-3.7.apk",
-  "notes": "Editing now sends changes to the system with your sign-in - no key needed. Pending edits are marked until they apply (about 10 minutes). Schedule groups by the schedule day, slot boxes show the video names, the map works offline, and the app can update itself.",
-  "sha256": "b3b58887d2d40f6d65ff7f0d9fc1e90cb20cf10c84392aa14fe3ae70b047fada",
+  "apkUrl": "https://assettales.github.io/app/assettales-3.8.apk",
+  "notes": "Fixes the update checker getting stuck on some networks: it now times out cleanly, shows the real result in Settings, and falls back to a second download host. Editing sends changes with your sign-in; pending edits are marked until they apply.",
+  "sha256": "a1db89f57c6b0d9d193efcd181662f38b551cee683145cb9b4ac06733aea2158",
   "bytes": 238525
 }
