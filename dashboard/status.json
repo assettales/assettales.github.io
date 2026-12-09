@@ -1,0 +1,14 @@
+{
+  "updatedAt": "2026-12-09T18:15:00+02:00",
+  "pool": {"asOf": "18:15 IST", "note": "usable backup clips per brand", "counts": [
+    ["Hershey",18],["Kellogg's",15],["Gillette",15],["McDonald's",15],["LEGO",14],
+    ["Tetra Pak",14],["BIC",14],["Tupperware",14],["Slinky",13],["Band-Aid",12]]},
+  "today": {"story": "A ruined waffle iron built Nike", "posts": [
+    ["X","https://x.com/assettales/status/2130436821603725697","live"],
+    ["YouTube","https://youtube.com/shorts/eLrLBEJl2j0","live"],
+    ["Instagram","https://www.instagram.com/assettales/reel/DgtXxd2qo3T/","live"],
+    ["TikTok","https://www.tiktok.com/@assettales/video/7717100202854796596","live"],
+    ["Facebook","","failed to publish, retry in progress"],
+    ["Snapchat","","no account found"]]},
+  "production": "9 clips in the render queue, paused on a site-side ad outage since 18:25. Tupperware video posting tonight."
+}
