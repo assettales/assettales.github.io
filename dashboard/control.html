@@ -9,7 +9,7 @@
 <style>
 :root{
   --bg:#0A0F1A; --panel:#111827; --surface:#151F30; --border:#27364B;
-  --text:#EDF2F8; --sec:#A7B4C7; --mut:#73839B;
+  --text:#EDF2F8; --sec:#C3D0E2; --mut:#9DB0CB;
   --accent:#58A6FF; --ok:#35C58B; --warn:#F2C65D; --err:#F06B75; --agent:#A78BFA; --teal:#57D6D0;
   --yt:#FF6464; --ig:#D96ACD; --fb:#4B8CF6; --tt:#73E0D2; --x:#DCE4EF;
 }
@@ -69,7 +69,7 @@ a{color:var(--accent);text-decoration:none}
 .chip.named{background:rgba(115,131,155,.16);font-weight:600}
 .chip.sched{border-color:var(--accent);color:var(--accent);background:rgba(88,166,255,.08)}
 .chip.sched.named{background:rgba(88,166,255,.18)}
-.chip.past{opacity:.38}
+.chip.past{opacity:.8}
 .chip.live{border-color:var(--ok);color:var(--ok);background:rgba(53,197,139,.18);font-weight:600}
 .chip.missing{border-color:var(--warn);color:var(--warn);background:rgba(242,198,93,.14);border-style:dashed}
 .todaybar{margin-top:8px;flex:none;padding:9px 12px;background:var(--surface);border-radius:6px;font-size:12px;color:var(--sec)}
@@ -229,7 +229,7 @@ tr:last-child td{border-bottom:0}
   .sd-leg{margin-left:0;flex:1 1 100%}
 }
 /* misc */
-.sk{color:var(--mut);font-size:12px;padding:6px 0}
+.sk{color:var(--text);font-size:12px;padding:6px 0}
 .errbox{color:var(--err);font-size:12px;padding:6px 0}
 .legend{font-size:10.5px;color:var(--mut)}
 </style></head>
@@ -359,6 +359,8 @@ async function getStats(days){
     return null}
 }
 /* ================= state ================= */
+
+function fbHtml(msg){var d=window.__snap;if(!d)return '<div class="sk" style="color:var(--text)">'+esc(msg)+'</div>';var h='<div style="font-size:12px;color:var(--warn);padding:2px 0 6px">Showing last known data, updated '+esc(new Date(d.updatedAt).toLocaleString())+'</div>';h+='<div style="font-size:13px;color:var(--text);padding:2px 0 6px">'+esc(d.production||'')+'</div>';(d.today&&d.today.posts||[]).slice(0,5).forEach(function(p){h+='<div style="font-size:13px;color:var(--text);padding:2px 0"><b>'+esc(p[0])+'</b> <span style="color:var(--ok)">'+esc(p[2])+'</span> '+(/^https:/.test(p[1])?'<a href="'+esc(p[1])+'" target="_blank" rel="noopener" style="color:var(--accent)">view post &#8599;</a>':'')+'</div>'});return h}
 const S={prod:null,prodErr:null,social:null,socialTried:false,stats:null,statsSaved:false,statsTried:false,signins:null,timers:[]};
 /* ================= platform data merge ================= */
 function platInfo(key){
@@ -408,7 +410,7 @@ function parseTimeToET(str){const m=/(\d{1,2}):(\d{2})\s*([AP])M\s*ET/i.exec(str
 function etNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));return d}
 function renderSched(bodySel,detail,win){
   const el=typeof bodySel==='string'?$(bodySel):bodySel;
-  if(!S.prod){el.innerHTML='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Schedule not available right now ('+esc(S.prodErr)+'). Retrying.':'Loading…')+'</div>';return}
+  if(!S.prod){el.innerHTML=fbHtml('Loading…');return}
   const sc=S.prod.schedule||{};
   const plats=sc.platforms||[];
   const now=etNow();const nowH=now.getHours()+now.getMinutes()/60;
@@ -520,7 +522,7 @@ function storyRow(st,detail){
 }
 function renderQueue(bodySel,detail){
   const el=typeof bodySel==='string'?$(bodySel):bodySel;
-  if(!S.prod){el.innerHTML='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Production queue not available right now ('+esc(S.prodErr)+'). Retrying.':'Loading…')+'</div>';return}
+  if(!S.prod){el.innerHTML=fbHtml('Loading…');return}
   const stories=(S.prod.stories||[]).slice().sort((a,b)=>{
     const sa=STATUS_ORDER[(a.status||'').toLowerCase()];const sb=STATUS_ORDER[(b.status||'').toLowerCase()];
     return (sa==null?5:sa)-(sb==null?5:sb)||String(a.id).localeCompare(String(b.id))});
@@ -585,7 +587,7 @@ const SUPPORT_ROSTER=[
 function renderAgents(bodySel,detail){
   const el=typeof bodySel==='string'?$(bodySel):bodySel;
   let left='<div class="agentcol"><h4>Generators</h4>';
-  if(!S.prod)left+='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Generator status not available right now.':'Loading…')+'</div>';
+  if(!S.prod)left+=fbHtml('Loading…');
   else{(S.prod.lines||[]).forEach(l=>{
     const st=(l.status||'').toLowerCase();
     const c=st==='live'?'var(--ok)':st==='idle'?'var(--mut)':st==='failed'?'var(--err)':'var(--warn)';
@@ -653,7 +655,7 @@ function schedNoteFacts(test){
   return facts;
 }
 function renderSchedDetail(el){
-  if(!S.prod){el.innerHTML='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Schedule not available right now ('+esc(S.prodErr)+'). Retrying.':'Loading…')+'</div>';return}
+  if(!S.prod){el.innerHTML=fbHtml('Loading…');return}
   const sc=S.prod.schedule||{};const plats=sc.platforms||[];
   const now=etNow();const nowH=now.getHours()+now.getMinutes()/60;
   const facts=schedNoteFacts(sc.test||'');const noteOff=noteDayOff(sc.test);
@@ -787,7 +789,7 @@ document.getElementById('statusBody').innerHTML=h;var _m=(Date.now()-new Date(d.
 async function load(){var d=null;
 try{if(typeof client!=='undefined'&&client)d=await api('/api/status')}catch(_){}
 if(!d){try{var r=await fetch('status.json?'+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(_){}}
-if(d)draw(d);else document.getElementById('statusBody').textContent='Status snapshot unavailable.'}
+if(d){window.__snap=d;draw(d)}else document.getElementById('statusBody').textContent='Status snapshot unavailable.'}
 load();setInterval(function(){if(!document.hidden&&!document.getElementById('app').classList.contains('hidden'))load()},30000);
 setTimeout(load,4000);})();
 </script>
