@@ -360,7 +360,7 @@ async function getStats(days){
 }
 /* ================= state ================= */
 
-function fbHtml(msg){var d=window.__snap;if(!d)return '<div class="sk" style="color:var(--text)">'+esc(msg)+'</div>';var h='<div style="font-size:12px;color:var(--warn);padding:2px 0 6px">Showing last known data, updated '+esc(new Date(d.updatedAt).toLocaleString())+'</div>';h+='<div style="font-size:13px;color:var(--text);padding:2px 0 6px">'+esc(d.production||'')+'</div>';(d.today&&d.today.posts||[]).slice(0,5).forEach(function(p){h+='<div style="font-size:13px;color:var(--text);padding:2px 0"><b>'+esc(p[0])+'</b> <span style="color:var(--ok)">'+esc(p[2])+'</span> '+(/^https:/.test(p[1])?'<a href="'+esc(p[1])+'" target="_blank" rel="noopener" style="color:var(--accent)">view post &#8599;</a>':'')+'</div>'});return h}
+function fbHtml(msg){var d=window.__snap;if(!d)return '<div class="sk" style="color:var(--text)">'+esc(msg)+'</div>';var h=(typeof S!=='undefined'&&S.prodErr&&/token|login|auth/i.test(S.prodErr)?'<button class="btn" style="background:var(--accent);color:#08111f;font-weight:650;padding:8px 18px;border-radius:8px;margin:2px 0 8px" onclick="client.loginWithRedirect()">Session expired, tap to sign in again</button>':'')+'<div style="font-size:12px;color:var(--warn);padding:2px 0 6px">Showing last known data, updated '+esc(new Date(d.updatedAt).toLocaleString())+'</div>';h+='<div style="font-size:13px;color:var(--text);padding:2px 0 6px">'+esc(d.production||'')+'</div>';(d.today&&d.today.posts||[]).slice(0,5).forEach(function(p){h+='<div style="font-size:13px;color:var(--text);padding:2px 0"><b>'+esc(p[0])+'</b> <span style="color:var(--ok)">'+esc(p[2])+'</span> '+(/^https:/.test(p[1])?'<a href="'+esc(p[1])+'" target="_blank" rel="noopener" style="color:var(--accent)">view post &#8599;</a>':'')+'</div>'});return h}
 const S={prod:null,prodErr:null,social:null,socialTried:false,stats:null,statsSaved:false,statsTried:false,signins:null,timers:[]};
 /* ================= platform data merge ================= */
 function platInfo(key){
@@ -748,7 +748,7 @@ $('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeOv()})
 document.querySelectorAll('.panel>header').forEach(h=>h.addEventListener('click',()=>openOv(h.dataset.ov)));
 /* ================= refresh all ================= */
 function renderAll(){renderGlobal();renderSched('schedBody');renderPerf('perfBody');renderQueue('queueBody');renderAlerts('alertsBody');renderAgents('agentsBody');renderMap();if(curOv)OV[curOv].b()}
-async function loadProd(){try{S.prod=PREVIEW?PREVIEW.prod:await api('/api/production');S.prodErr=null;S.prodAt=Date.now()}catch(e){S.prodErr=e.message}}
+async function loadProd(){try{S.prod=PREVIEW?PREVIEW.prod:await api('/api/production');S.prodErr=null;S.prodAt=Date.now();try{localStorage.setItem('lastProd',JSON.stringify(S.prod))}catch(_){}}catch(e){S.prodErr=e.message;if(!S.prod){try{S.prod=JSON.parse(localStorage.getItem('lastProd')||'null')}catch(_){}}}}
 async function loadSocial(){S.social=await window.__social();S.socialTried=true}
 async function loadStats(){const r=await getStats(7);S.stats=r;S.statsSaved=r&&r.saved;S.statsTried=true}
 async function loadSignins(){if(PREVIEW){S.signins=PREVIEW.signins||null;return}try{S.signins=await api('/api/signins')}catch(e){S.signins=null}}
@@ -789,7 +789,7 @@ document.getElementById('statusBody').innerHTML=h;var _m=(Date.now()-new Date(d.
 async function load(){var d=null;
 try{if(typeof client!=='undefined'&&client)d=await api('/api/status')}catch(_){}
 if(!d){try{var r=await fetch('status.json?'+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(_){}}
-if(d){window.__snap=d;draw(d)}else document.getElementById('statusBody').textContent='Status snapshot unavailable.'}
+if(d){window.__snap=d;draw(d);try{if(!S.prod)renderAll()}catch(_){}}else document.getElementById('statusBody').textContent='Status snapshot unavailable.'}
 load();setInterval(function(){if(!document.hidden&&!document.getElementById('app').classList.contains('hidden'))load()},30000);
 setTimeout(load,4000);})();
 </script>
