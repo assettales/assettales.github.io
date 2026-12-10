@@ -1,130 +1,130 @@
 {
- "pool": {
-  "asOf": "14:15 Dec 10",
-  "note": "Usable clips per brand",
-  "counts": [
-   [
-    "Hershey",
-    18
-   ],
-   [
-    "Kellogg's",
-    16
-   ],
-   [
-    "Gillette",
-    16
-   ],
-   [
-    "McDonald's",
-    19
-   ],
-   [
-    "LEGO",
-    16
-   ],
-   [
-    "Tetra Pak",
-    "14 (held)"
-   ],
-   [
-    "BIC",
-    15
-   ],
-   [
-    "Tupperware",
-    14
-   ],
-   [
-    "Slinky",
-    14
-   ],
-   [
-    "Band-Aid",
-    24
-   ]
-  ]
- },
- "today": {
-  "story": "Dec 9 to 10 (Israel time): Hershey1, Tupperware1, Nike1",
-  "posts": [
-   [
-    "Hershey1 X",
-    "https://x.com/assettales/status/2130779545930207440",
-    "live"
-   ],
-   [
-    "Hershey1 YouTube",
-    "https://youtube.com/shorts/_CKtZf74-GE",
-    "live"
-   ],
-   [
-    "Hershey1 Instagram",
-    "https://www.instagram.com/assettales/reel/Dgvlxdai3xP/",
-    "live"
-   ],
-   [
-    "Hershey1 TikTok",
-    "https://www.tiktok.com/@assettales/video/7717424957290138881",
-    "live"
-   ],
-   [
-    "Hershey1 Facebook",
-    "https://www.facebook.com/reel/1824774828775584",
-    "live"
-   ],
-   [
-    "Tupperware1 X",
-    "https://x.com/assettales/status/2130706818607301117",
-    "live"
-   ],
-   [
-    "Tupperware1 YouTube",
-    "https://youtube.com/shorts/yfFvt1fCou8",
-    "live"
-   ],
-   [
-    "Tupperware1 Instagram",
-    "https://www.instagram.com/assettales/reel/DgvEnV7KbID/",
-    "live"
-   ],
-   [
-    "Tupperware1 TikTok",
-    "https://www.tiktok.com/@assettales/video/7717349229240323380",
-    "live"
-   ],
-   [
-    "Tupperware1 Facebook",
-    "https://www.facebook.com/reel/1187230163825971",
-    "live"
-   ],
-   [
-    "Nike1 X",
-    "https://x.com/assettales/status/2130436821603725697",
-    "live"
-   ],
-   [
-    "Nike1 YouTube",
-    "https://youtube.com/shorts/eLrLBEJl2j0",
-    "live"
-   ],
-   [
-    "Nike1 Instagram",
-    "https://www.instagram.com/assettales/reel/DgtXxd2qo3T/",
-    "live"
-   ],
-   [
-    "Nike1 TikTok",
-    "https://www.tiktok.com/@assettales/video/7717100202854796596",
-    "live"
-   ],
-   [
-    "Nike1 Facebook",
-    "https://www.facebook.com/reel/1545102207464993",
-    "live"
-   ]
-  ]
- },
- "production": "Kellogg's Dec 12 video: 14 of 15 shots done, last shot rendering. LEGO green-lit, build starts after Kellogg's. Boba 1 and 4 rendering. Lanes c and h in guest-state for production leases, sign-in lane investigating. Dec 10 (Gillette, Band-Aid) and Dec 11 (McDonald's v2, BIC v5) queued natively on X, YouTube, TikTok. Instagram live from slot wakes. Facebook queued in Meta Business Suite (Gillette 20:00 today, Band-Aid 00:45, McDonald's v2 20:00 Dec 11, BIC v5 00:45 Dec 12).",
- "updatedAt": "2026-12-10T12:43:51Z"
+  "pool": {
+    "asOf": "14:15 Dec 10",
+    "note": "Usable clips per brand",
+    "counts": [
+      [
+        "Hershey",
+        18
+      ],
+      [
+        "Kellogg's",
+        16
+      ],
+      [
+        "Gillette",
+        16
+      ],
+      [
+        "McDonald's",
+        19
+      ],
+      [
+        "LEGO",
+        16
+      ],
+      [
+        "Tetra Pak",
+        "14 (held)"
+      ],
+      [
+        "BIC",
+        15
+      ],
+      [
+        "Tupperware",
+        14
+      ],
+      [
+        "Slinky",
+        14
+      ],
+      [
+        "Band-Aid",
+        24
+      ]
+    ]
+  },
+  "today": {
+    "story": "Dec 9 to 10 (Israel time): Hershey1, Tupperware1, Nike1",
+    "posts": [
+      [
+        "Hershey1 X",
+        "https://x.com/assettales/status/2130779545930207440",
+        "live"
+      ],
+      [
+        "Hershey1 YouTube",
+        "https://youtube.com/shorts/_CKtZf74-GE",
+        "live"
+      ],
+      [
+        "Hershey1 Instagram",
+        "https://www.instagram.com/assettales/reel/Dgvlxdai3xP/",
+        "live"
+      ],
+      [
+        "Hershey1 TikTok",
+        "https://www.tiktok.com/@assettales/video/7717424957290138881",
+        "live"
+      ],
+      [
+        "Hershey1 Facebook",
+        "https://www.facebook.com/reel/1824774828775584",
+        "live"
+      ],
+      [
+        "Tupperware1 X",
+        "https://x.com/assettales/status/2130706818607301117",
+        "live"
+      ],
+      [
+        "Tupperware1 YouTube",
+        "https://youtube.com/shorts/yfFvt1fCou8",
+        "live"
+      ],
+      [
+        "Tupperware1 Instagram",
+        "https://www.instagram.com/assettales/reel/DgvEnV7KbID/",
+        "live"
+      ],
+      [
+        "Tupperware1 TikTok",
+        "https://www.tiktok.com/@assettales/video/7717349229240323380",
+        "live"
+      ],
+      [
+        "Tupperware1 Facebook",
+        "https://www.facebook.com/reel/1187230163825971",
+        "live"
+      ],
+      [
+        "Nike1 X",
+        "https://x.com/assettales/status/2130436821603725697",
+        "live"
+      ],
+      [
+        "Nike1 YouTube",
+        "https://youtube.com/shorts/eLrLBEJl2j0",
+        "live"
+      ],
+      [
+        "Nike1 Instagram",
+        "https://www.instagram.com/assettales/reel/DgtXxd2qo3T/",
+        "live"
+      ],
+      [
+        "Nike1 TikTok",
+        "https://www.tiktok.com/@assettales/video/7717100202854796596",
+        "live"
+      ],
+      [
+        "Nike1 Facebook",
+        "https://www.facebook.com/reel/1545102207464993",
+        "live"
+      ]
+    ]
+  },
+  "production": "Kellogg's: courtroom refire rejected. Replacement narration delivered; edit in progress using approved footage. LEGO assembly is proceeding independently. Neither final is delivered. WD-40 and Scotch Tape/3M reviews are complete; scripts are in revision and source-check. TikTok: all four Dec 10 and 11 posts were re-queued at unchanged times. Covers were checked in Studio; public covers are not yet verified. Facebook is queued in Meta Business Suite. Instagram posts from the slot wakes.",
+  "updatedAt": "2026-12-10T13:16:45Z"
 }
