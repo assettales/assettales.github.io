@@ -1,7 +1,7 @@
 {
  "pool": {
-  "asOf": "23:38 IST",
-  "note": "usable backup clips per brand",
+  "asOf": "03:10 Dec 10 (approx)",
+  "note": "Usable clips per brand",
   "counts": [
    [
     "Hershey",
@@ -17,11 +17,11 @@
    ],
    [
     "McDonald's",
-    16
+    18
    ],
    [
     "LEGO",
-    15
+    16
    ],
    [
     "Tetra Pak",
@@ -41,13 +41,63 @@
    ],
    [
     "Band-Aid",
-    15
+    22
    ]
   ]
  },
  "today": {
-  "story": "Nike1, Tupperware1, Hershey1 (going live tonight)",
+  "story": "Dec 9 to 10 (Israel time): Hershey1, Tupperware1, Nike1",
   "posts": [
+   [
+    "Hershey1 X",
+    "https://x.com/assettales/status/2130779545930207440",
+    "live"
+   ],
+   [
+    "Hershey1 YouTube",
+    "https://youtube.com/shorts/_CKtZf74-GE",
+    "live"
+   ],
+   [
+    "Hershey1 Instagram",
+    "https://www.instagram.com/assettales/reel/Dgvlxdai3xP/",
+    "live"
+   ],
+   [
+    "Hershey1 TikTok",
+    "https://www.tiktok.com/@assettales/video/7717424957290138881",
+    "live"
+   ],
+   [
+    "Hershey1 Facebook",
+    "https://www.facebook.com/reel/1824774828775584",
+    "live"
+   ],
+   [
+    "Tupperware1 X",
+    "https://x.com/assettales/status/2130706818607301117",
+    "live"
+   ],
+   [
+    "Tupperware1 YouTube",
+    "https://youtube.com/shorts/yfFvt1fCou8",
+    "live"
+   ],
+   [
+    "Tupperware1 Instagram",
+    "https://www.instagram.com/assettales/reel/DgvEnV7KbID/",
+    "live"
+   ],
+   [
+    "Tupperware1 TikTok",
+    "https://www.tiktok.com/@assettales/video/7717349229240323380",
+    "live"
+   ],
+   [
+    "Tupperware1 Facebook",
+    "https://www.facebook.com/reel/1187230163825971",
+    "live"
+   ],
    [
     "Nike1 X",
     "https://x.com/assettales/status/2130436821603725697",
@@ -71,65 +121,10 @@
    [
     "Nike1 Facebook",
     "https://www.facebook.com/reel/1545102207464993",
-    "live (18:48)"
-   ],
-   [
-    "Tupperware1 YouTube",
-    "https://youtube.com/shorts/yfFvt1fCou8",
     "live"
-   ],
-   [
-    "Tupperware1 X",
-    "https://x.com/assettales/status/2130706818607301117",
-    "live"
-   ],
-   [
-    "Tupperware1 Instagram",
-    "https://www.instagram.com/assettales/reel/DgvEnV7KbID/",
-    "live"
-   ],
-   [
-    "Tupperware1 TikTok",
-    "https://www.tiktok.com/@assettales/video/7717349229240323380",
-    "live (public after review)"
-   ],
-   [
-    "Tupperware1 Facebook",
-    "https://www.facebook.com/reel/1187230163825971",
-    "live (19:19)"
-   ],
-   [
-    "Snapchat",
-    "",
-    "no account found"
-   ],
-   [
-    "Hershey1 X",
-    "https://x.com/assettales/status/2130779545930207440",
-    "live"
-   ],
-   [
-    "Hershey1 YouTube",
-    "https://youtube.com/shorts/_CKtZf74-GE",
-    "live"
-   ],
-   [
-    "Hershey1 TikTok",
-    "https://www.tiktok.com/@assettales/video/7717424957290138881",
-    "posted, under review, public after"
-   ],
-   [
-    "Hershey1 Facebook",
-    "",
-    "processing"
-   ],
-   [
-    "Hershey1 Instagram",
-    "",
-    "pending"
    ]
   ]
  },
- "production": "Lane c rendering KELN48S, 8 clips queued, lane h parked.",
- "updatedAt": "2026-12-09T23:55:00+02:00"
+ "production": "Lane c (Pally 1): BANDN40S rendering, BANDS47S_v2 last in queue. Lane h idle. Pally 2 idle. Gillette v8 final delivered for 18:00 IST slot 1, native queuing due this morning. Band-Aid v8 still building for slot 2.",
+ "updatedAt": "2026-12-10T01:30:38Z"
 }
