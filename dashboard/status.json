@@ -1,6 +1,6 @@
 {
  "pool": {
-  "asOf": "03:10 Dec 10 (approx)",
+  "asOf": "04:09 Dec 10",
   "note": "Usable clips per brand",
   "counts": [
    [
@@ -17,7 +17,7 @@
    ],
    [
     "McDonald's",
-    18
+    19
    ],
    [
     "LEGO",
@@ -25,11 +25,11 @@
    ],
    [
     "Tetra Pak",
-    14
+    "14 (held)"
    ],
    [
     "BIC",
-    14
+    15
    ],
    [
     "Tupperware",
@@ -41,7 +41,7 @@
    ],
    [
     "Band-Aid",
-    22
+    24
    ]
   ]
  },
@@ -126,5 +126,5 @@
   ]
  },
  "production": "Render queue empty, lanes parked and signed in (08:54 check). Dec 10 (Gillette, Band-Aid) and Dec 11 (McDonald's v2, BIC v5) queued natively on X, YouTube, TikTok. Instagram goes live from slot wakes. Facebook hold lifted 11:09 after the user accepted the Meta automated-session risk, slots being scheduled and not yet verified. TikTok support report submitted. Dec 12 pair (LEGO, Kellogg's) in script phase.",
- "updatedAt": "2026-12-10T09:14:24Z"
+ "updatedAt": "2026-12-10T09:14:34Z"
 }
