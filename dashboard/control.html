@@ -449,12 +449,12 @@ function renderSched(bodySel,detail,win){
         const _q=qRow(p.platform,h);const _st=_q?qMap(_q.status):(day===noteOff?(_ss[_si]||''):'');
         const _ef=_st||(h<nowH?'':'missing');const cls='chip'+(name?' named':'')+(h<nowH&&_ef!=='live'?' past':'')+(_ef==='live'?' live':_ef==='scheduled'?' sched':_ef==='missing'&&h>=nowH?' missing':'');
         const lab=(detail&&name?name+' · ':'')+(detail&&day!==0?fmtWD(day)+' ':'')+tstr.replace(' ET','');
-        html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr+(_q?' - '+qText(_q,h<nowH,true):_ef==='live'?' - posted, verified live':_ef==='scheduled'?' - scheduled':h<nowH?' - past':' - NOT scheduled yet'))+'">'+esc(lab)+'</div>';
+        html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr+(_q?' - '+qText(_q,h<nowH,true):_ef==='live'?' - posted, verified live':_ef==='scheduled'?' - scheduled':h<nowH?' - slot passed, live status unconfirmed':' - schedule not confirmed here'))+'">'+esc(lab)+'</div>';
       }});
     html+='</div></div>';
   });
   html+='</div>';
-  html+='<div class="legend" style="margin-top:2px;flex:none"><span style="color:var(--mut)">&#9632;</span> past &nbsp;<span style="color:var(--warn)">&#9632;</span> not scheduled &nbsp;<span style="color:var(--accent)">&#9632;</span> scheduled &nbsp;<span style="color:var(--ok)">&#9632;</span> live</div>';
+  html+='<div class="legend" style="margin-top:2px;flex:none"><span style="color:var(--mut)">&#9632;</span> past &nbsp;<span style="color:var(--warn)">&#9632;</span> status unconfirmed &nbsp;<span style="color:var(--accent)">&#9632;</span> scheduled &nbsp;<span style="color:var(--ok)">&#9632;</span> live</div>';
   if(test)html+='<div class="todaybar"><b>Today:</b> '+esc(test)+'</div>';
   const _old=el.querySelector('.lanes');const _sl=_old?_old.scrollLeft:null;
   el.innerHTML=html;
@@ -685,10 +685,9 @@ function renderSchedDetail(el){
         let st,stc;
         const _q=qRow(p.platform,h);const _sv=_q?qMap(_q.status):(day===noteOff?(_ss[_si]||''):'');
         if(_sv==='live'){st='posted, verified live';stc='var(--ok)'}
-        else if(_sv==='missing'){st='NOT scheduled';stc='var(--warn)'}
         else if(_sv==='scheduled'){st='scheduled';stc='var(--accent)'}
-        else if(h<nowH){st='passed — no post recorded';stc='var(--mut)'}
-        else{st='not scheduled yet';stc='var(--warn)'}
+        else if(h<nowH){st='slot passed, live status unconfirmed';stc='var(--mut)'}
+        else{st='schedule not confirmed here';stc='var(--warn)'}
         if(_q){st=qText(_q,h<nowH);stc=_q.status==='live'?'var(--ok)':_q.status==='queued'&&h<nowH?'var(--warn)':_q.status==='held'||_q.status==='failed'?'var(--warn)':'var(--accent)'}
         rows+='<tr><td'+((name||(_q&&_q.video))?'':' class="dim"')+'>'+esc((_q&&_q.video)||name||(_q?'video not named':day===noteOff?'today\u2019s video — not named in feed':'recurring slot'))+'</td>'
           +'<td style="white-space:nowrap">'+hourLabel(h)+' ET <span class="dim">'+fmtWD(day)+'</span></td>'
@@ -712,7 +711,7 @@ function renderSchedDay(el){
   let html='<div class="sd-nav"><button class="sd-arrow" id="sdPrev">&#8249;</button>'
     +'<span class="sd-day">'+esc(label)+'</span>'
     +'<button class="sd-arrow" id="sdNext">&#8250;</button>'
-    +'<span class="sd-leg">Chips: scheduled slots. Dimmed = time passed. Border only = upcoming. Dashed yellow = not scheduled yet. Times ET. '+(window.innerWidth<=700?'Swipe the timeline sideways for the hours. Use the arrows to change day.':'Drag sideways or use the arrows to change day.')+'</span></div>';
+    +'<span class="sd-leg">Chips show posting slots. Dimmed = time passed. Dashed yellow = unconfirmed status, on hold, or failed. Check the slot for details. Times ET. '+(window.innerWidth<=700?'Swipe the timeline sideways for the hours. Use the arrows to change day.':'Drag sideways or use the arrows to change day.')+'</span></div>';
   html+='<div id="sdLanes" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>';
   el.innerHTML=html;
   const wrap=$('sdLanes');
