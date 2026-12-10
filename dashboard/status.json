@@ -1,6 +1,6 @@
 {
  "pool": {
-  "asOf": "04:09 Dec 10",
+  "asOf": "14:15 Dec 10",
   "note": "Usable clips per brand",
   "counts": [
    [
@@ -9,7 +9,7 @@
    ],
    [
     "Kellogg's",
-    15
+    16
    ],
    [
     "Gillette",
@@ -125,6 +125,6 @@
    ]
   ]
  },
- "production": "Render queue empty, lanes parked and signed in (08:54 check). Dec 10 (Gillette, Band-Aid) and Dec 11 (McDonald's v2, BIC v5) queued natively on X, YouTube, TikTok. Instagram goes live from slot wakes. Facebook hold lifted 11:09 after the user accepted the Meta automated-session risk, slots being scheduled and not yet verified. TikTok support report submitted. Dec 12 pair (LEGO, Kellogg's) in script phase.",
- "updatedAt": "2026-12-10T09:14:34Z"
+ "production": "Kellogg's Dec 12 video: 14 of 15 shots done, last shot rendering. LEGO green-lit, build starts after Kellogg's. Boba 1 and 4 rendering. Lanes c and h in guest-state for production leases, sign-in lane investigating. Dec 10 (Gillette, Band-Aid) and Dec 11 (McDonald's v2, BIC v5) queued natively on X, YouTube, TikTok. Instagram live from slot wakes. Facebook slots being scheduled, not yet verified.",
+ "updatedAt": "2026-12-10T12:15:59Z"
 }
