@@ -1,2 +1,42 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://assettales.github.io/</loc></url><url><loc>https://assettales.github.io/stories/toys-r-us/</loc></url><url><loc>https://assettales.github.io/stories/dominos/</loc></url><url><loc>https://assettales.github.io/stories/youtube/</loc></url><url><loc>https://assettales.github.io/privacy/</loc></url></urlset>
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://assettales.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/toys-r-us/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/dominos/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/youtube/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/carrier/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/hershey/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/hyundai/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/kodak/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/nike/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/otis/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/snapple/</loc>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/tupperware/</loc>
+  </url>
+</urlset>
