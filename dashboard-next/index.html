@@ -9,7 +9,7 @@
 <style>
 :root{
   --bg:#0A0F1A; --panel:#111827; --surface:#151F30; --border:#27364B;
-  --text:#EDF2F8; --sec:#A7B4C7; --mut:#73839B;
+  --text:#EDF2F8; --sec:#C3D0E2; --mut:#9DB0CB;
   --accent:#58A6FF; --ok:#35C58B; --warn:#F2C65D; --err:#F06B75; --agent:#A78BFA; --teal:#57D6D0;
   --yt:#FF6464; --ig:#D96ACD; --fb:#4B8CF6; --tt:#73E0D2; --x:#DCE4EF;
 }
@@ -69,7 +69,7 @@ a{color:var(--accent);text-decoration:none}
 .chip.named{background:rgba(115,131,155,.16);font-weight:600}
 .chip.sched{border-color:var(--accent);color:var(--accent);background:rgba(88,166,255,.08)}
 .chip.sched.named{background:rgba(88,166,255,.18)}
-.chip.past{opacity:.38}
+.chip.past{opacity:.8}
 .chip.live{border-color:var(--ok);color:var(--ok);background:rgba(53,197,139,.18);font-weight:600}
 .chip.missing{border-color:var(--warn);color:var(--warn);background:rgba(242,198,93,.14);border-style:dashed}
 .todaybar{margin-top:8px;flex:none;padding:9px 12px;background:var(--surface);border-radius:6px;font-size:12px;color:var(--sec)}
@@ -229,7 +229,7 @@ tr:last-child td{border-bottom:0}
   .sd-leg{margin-left:0;flex:1 1 100%}
 }
 /* misc */
-.sk{color:var(--mut);font-size:12px;padding:6px 0}
+.sk{color:var(--text);font-size:12px;padding:6px 0}
 .errbox{color:var(--err);font-size:12px;padding:6px 0}
 .legend{font-size:10.5px;color:var(--mut)}
 </style></head>
@@ -249,7 +249,7 @@ tr:last-child td{border-bottom:0}
     <div class="spacer"></div>
     <div class="meta" id="clock"></div>
     <button class="tb" id="refreshBtn">Refresh</button>
-    <a class="tb" href="/dashboard/">Classic view</a>
+    <a class="tb" href="/dashboard/?classic=1">Classic view</a>
     <button class="tb" id="logoutBtn">Log out</button>
   </div>
   <div id="grid">
@@ -276,6 +276,10 @@ tr:last-child td{border-bottom:0}
     <section class="panel" id="pMap">
       <header data-ov="map"><span class="ptitle">Audience map</span><span class="pnote" id="mapNote"></span><span class="spacer"></span><span class="chev">Open detail</span></header>
       <div class="pbody" id="mapBody"><div class="sk" style="padding-top:8px">Loading…</div></div>
+    </section>
+    <section class="panel" id="pStatus">
+      <header><span class="ptitle">Status snapshot</span><span class="pnote" id="statusNote"></span></header>
+      <div class="pbody" id="statusBody" style="overflow:auto"><div class="sk">Loading…</div></div>
     </section>
   </div>
 </div>
@@ -355,6 +359,8 @@ async function getStats(days){
     return null}
 }
 /* ================= state ================= */
+
+function fbHtml(msg){var d=window.__snap;if(!d)return '<div class="sk" style="color:var(--text)">'+esc(msg)+'</div>';var h=(typeof S!=='undefined'&&S.prodErr&&/token|login|auth/i.test(S.prodErr)?'<button class="btn" style="background:var(--accent);color:#08111f;font-weight:650;padding:8px 18px;border-radius:8px;margin:2px 0 8px" onclick="client.loginWithRedirect()">Session expired, tap to sign in again</button>':'')+'<div style="font-size:12px;color:var(--warn);padding:2px 0 6px">Showing last known data, updated '+esc(new Date(d.updatedAt).toLocaleString())+'</div>';h+='<div style="font-size:13px;color:var(--text);padding:2px 0 6px">'+esc(d.production||'')+'</div>';(d.today&&d.today.posts||[]).slice(0,5).forEach(function(p){h+='<div style="font-size:13px;color:var(--text);padding:2px 0"><b>'+esc(p[0])+'</b> <span style="color:var(--ok)">'+esc(p[2])+'</span> '+(/^https:/.test(p[1])?'<a href="'+esc(p[1])+'" target="_blank" rel="noopener" style="color:var(--accent)">view post &#8599;</a>':'')+'</div>'});return h}
 const S={prod:null,prodErr:null,social:null,socialTried:false,stats:null,statsSaved:false,statsTried:false,signins:null,timers:[]};
 /* ================= platform data merge ================= */
 function platInfo(key){
@@ -362,8 +368,12 @@ function platInfo(key){
   let fol=null,vid=null;
   if(soc){
     if(soc.followers&&soc.followers.platforms&&soc.followers.platforms[key])fol=soc.followers.platforms[key];
-    const src=(key==='youtube'||key==='tiktok')?soc.video:soc.browser;
+    const bp=soc.browser&&soc.browser.platforms&&soc.browser.platforms[key];
+    if(!fol&&bp&&typeof bp.n==='number')fol={n:bp.n,at:bp.at};
+    /* TikTok and YouTube: public reads, unless the signed-in read lists more posts; prefers the signed-in read when it lists more posts */
+    let src=(key==='youtube'||key==='tiktok')?soc.video:soc.browser;
     if(src&&src.platforms&&src.platforms[key])vid=src.platforms[key];
+    if((key==='tiktok'||key==='youtube')&&bp&&bp.videos&&bp.videos.length>((vid&&vid.videos)||[]).length)vid=bp;
   }
   return {fol,vid};
 }
@@ -398,9 +408,18 @@ function renderGlobal(){
 /* ================= schedule ================= */
 function parseTimeToET(str){const m=/(\d{1,2}):(\d{2})\s*([AP])M\s*ET/i.exec(str);if(!m)return null;let h=+m[1];if(/P/i.test(m[3])&&h<12)h+=12;if(/A/i.test(m[3])&&h===12)h=0;return h+(+m[2])/60}
 function etNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));return d}
+/* per-slot queue rows (written one slot at a time by the agent that queued or verified the post) */
+function tzOff(ms,tz){const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(new Date(ms)),g={};f.forEach(x=>{g[x.type]=+x.value});return Date.UTC(g.year,g.month-1,g.day,g.hour,g.minute,g.second)-Math.floor(ms/1000)*1000}
+function wallToInstant(y,mo,d,hh,mm,tz){let g=Date.UTC(y,mo,d,hh,mm);for(let i=0;i<3;i++)g=Date.UTC(y,mo,d,hh,mm)-tzOff(g,tz);return g}
+/* h = hours after midnight of today's New York date (may exceed 24); returns the same instant in Israel time, using the real zones on that actual date */
+function etToIL(h){const n=etNow();const base=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());const w=new Date(base+Math.round(h*60)*60000);const inst=wallToInstant(w.getUTCFullYear(),w.getUTCMonth(),w.getUTCDate(),w.getUTCHours(),w.getUTCMinutes(),'America/New_York');const f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(inst)),g={};f.forEach(x=>{g[x.type]=x.value});const hh=+g.hour+(+g.minute)/60;const dayOff=Math.round((Date.UTC(+g.year,+g.month-1,+g.day)-base)/864e5);return{str:g.year+'-'+g.month+'-'+g.day+'T'+g.hour+':'+g.minute,hh:hh,dayOff:dayOff}}
+function ilStr(h){return etToIL(h).str}
+function qRow(platform,h){const q=S.prod&&S.prod.queue;if(!q||!q.length)return null;const at=ilStr(h);for(let i=0;i<q.length;i++)if(q[i].platform===platform&&q[i].at===at)return q[i];return null}
+function qMap(st){return st==='live'?'live':st==='queued'||st==='draft'?'scheduled':'missing'}
+function qText(q,past,v){const t={queued:past?'past, not confirmed live':'queued',live:'posted, verified live',held:'on hold',failed:'failed',draft:'draft, posts from slot wake'}[q.status]||q.status;return t+(v&&q.video?' · '+q.video:'')}
 function renderSched(bodySel,detail,win){
   const el=typeof bodySel==='string'?$(bodySel):bodySel;
-  if(!S.prod){el.innerHTML='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Schedule not available right now ('+esc(S.prodErr)+'). Retrying.':'Loading…')+'</div>';return}
+  if(!S.prod){el.innerHTML=fbHtml('Loading…');return}
   const sc=S.prod.schedule||{};
   const plats=sc.platforms||[];
   const now=etNow();const nowH=now.getHours()+now.getMinutes()/60;
@@ -427,15 +446,15 @@ function renderSched(bodySel,detail,win){
         let h=t+day*24;if(h<left||h>right)continue;
         const nm=(named[t.toFixed(2)]||[]);
         const name=day===noteOff&&nm.length?nm.shift():null;
-        const _st=day===noteOff?(_ss[_si]||''):'';
+        const _q=qRow(p.platform,h);const _st=_q?qMap(_q.status):(day===noteOff?(_ss[_si]||''):'');
         const _ef=_st||(h<nowH?'':'missing');const cls='chip'+(name?' named':'')+(h<nowH&&_ef!=='live'?' past':'')+(_ef==='live'?' live':_ef==='scheduled'?' sched':_ef==='missing'&&h>=nowH?' missing':'');
         const lab=(detail&&name?name+' · ':'')+(detail&&day!==0?fmtWD(day)+' ':'')+tstr.replace(' ET','');
-        html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr+(_ef==='live'?' - posted, verified live':_ef==='scheduled'?' - scheduled':h<nowH?' - past':' - NOT scheduled yet'))+'">'+esc(lab)+'</div>';
+        html+='<div class="'+cls+'" style="left:'+((h-left)/total*100)+'%" title="'+esc(p.platform+' slot '+tstr+(_q?' - '+qText(_q,h<nowH,true):_ef==='live'?' - posted, verified live':_ef==='scheduled'?' - scheduled':h<nowH?' - slot passed, live status unconfirmed':' - schedule not confirmed here'))+'">'+esc(lab)+'</div>';
       }});
     html+='</div></div>';
   });
   html+='</div>';
-  html+='<div class="legend" style="margin-top:2px;flex:none"><span style="color:var(--mut)">&#9632;</span> past &nbsp;<span style="color:var(--warn)">&#9632;</span> not scheduled &nbsp;<span style="color:var(--accent)">&#9632;</span> scheduled &nbsp;<span style="color:var(--ok)">&#9632;</span> live</div>';
+  html+='<div class="legend" style="margin-top:2px;flex:none"><span style="color:var(--mut)">&#9632;</span> past &nbsp;<span style="color:var(--warn)">&#9632;</span> status unconfirmed &nbsp;<span style="color:var(--accent)">&#9632;</span> scheduled &nbsp;<span style="color:var(--ok)">&#9632;</span> live</div>';
   if(test)html+='<div class="todaybar"><b>Today:</b> '+esc(test)+'</div>';
   const _old=el.querySelector('.lanes');const _sl=_old?_old.scrollLeft:null;
   el.innerHTML=html;
@@ -475,7 +494,10 @@ function renderPerf(bodySel,detail){
       +(detail?'<td><span class="status"><span class="dot" style="background:'+sc+'"></span><span class="dim">'+esc(h.label)+'</span></span></td>':'')+'</tr>';
   });
   html+='</table>';
-  html+='<div class="rd">-- = the platform does not show it. Totals add up the posts we can read.</div>';
+  const _ats=PLATFORMS.map(p=>{const i=platInfo(p.key);return i.vid&&(i.vid.videosAt||i.vid.at)}).filter(Boolean).map(a=>new Date(a).getTime());
+  const _asof=_ats.length?new Date(Math.max.apply(null,_ats)).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'not read yet';
+  const _cnt=PLATFORMS.map(p=>{const i=platInfo(p.key);return p.name+' '+(((i.vid&&i.vid.videos)||[]).length)}).join(', ');
+  html+='<div class="rd">Latest read '+esc(_asof)+' (your local time). Views, likes and comments add up the posts read: '+esc(_cnt)+'. -- = not read or not exposed by the platform (shares are not shown by YouTube, TikTok Studio, Instagram or X; YouTube comments and X replies are not readable).</div>';
   if(detail&&posts.length){
     html+='<h3 style="margin:16px 0 6px;font-size:13px">Per post</h3><table><tr><th>Platform</th><th>Post</th><th>Posted</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th></tr>';
     posts.forEach(({p,v})=>{
@@ -509,7 +531,7 @@ function storyRow(st,detail){
 }
 function renderQueue(bodySel,detail){
   const el=typeof bodySel==='string'?$(bodySel):bodySel;
-  if(!S.prod){el.innerHTML='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Production queue not available right now ('+esc(S.prodErr)+'). Retrying.':'Loading…')+'</div>';return}
+  if(!S.prod){el.innerHTML=fbHtml('Loading…');return}
   const stories=(S.prod.stories||[]).slice().sort((a,b)=>{
     const sa=STATUS_ORDER[(a.status||'').toLowerCase()];const sb=STATUS_ORDER[(b.status||'').toLowerCase()];
     return (sa==null?5:sa)-(sb==null?5:sb)||String(a.id).localeCompare(String(b.id))});
@@ -574,7 +596,7 @@ const SUPPORT_ROSTER=[
 function renderAgents(bodySel,detail){
   const el=typeof bodySel==='string'?$(bodySel):bodySel;
   let left='<div class="agentcol"><h4>Generators</h4>';
-  if(!S.prod)left+='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Generator status not available right now.':'Loading…')+'</div>';
+  if(!S.prod)left+=fbHtml('Loading…');
   else{(S.prod.lines||[]).forEach(l=>{
     const st=(l.status||'').toLowerCase();
     const c=st==='live'?'var(--ok)':st==='idle'?'var(--mut)':st==='failed'?'var(--err)':'var(--warn)';
@@ -642,12 +664,12 @@ function schedNoteFacts(test){
   return facts;
 }
 function renderSchedDetail(el){
-  if(!S.prod){el.innerHTML='<div class="'+(S.prodErr?'errbox':'sk')+'">'+(S.prodErr?'Schedule not available right now ('+esc(S.prodErr)+'). Retrying.':'Loading…')+'</div>';return}
+  if(!S.prod){el.innerHTML=fbHtml('Loading…');return}
   const sc=S.prod.schedule||{};const plats=sc.platforms||[];
   const now=etNow();const nowH=now.getHours()+now.getMinutes()/60;
   const facts=schedNoteFacts(sc.test||'');const noteOff=noteDayOff(sc.test);
   const colMap={X:'var(--x)','YouTube Shorts':'var(--yt)','Instagram Reels':'var(--ig)','Facebook Reels':'var(--fb)','TikTok':'var(--tt)'};
-  let html='<div class="sd-wrap"><div class="sd-note">Every slot from today through 48 hours ahead. Times in ET and Israel time (Israel = ET + 7 hours). Status comes from the production feed; slots the feed does not confirm are marked plainly.</div>';
+  let html='<div class="sd-wrap"><div class="sd-note">Every slot from today through 48 hours ahead. Times in ET and Israel time, each converted at the real date of each slot (daylight saving aware). Status comes from the production feed; slots the feed does not confirm are marked plainly.</div>';
   plats.forEach(p=>{
     const pname=p.platform.replace(' Shorts','').replace(' Reels','');
     const col=colMap[p.platform]||'var(--sec)';
@@ -659,15 +681,15 @@ function renderSchedDetail(el){
         const h=t+day*24;if(h>nowH+48)continue;
         const names=(facts.names[pname+':'+t.toFixed(2)]||[]);
         const name=day===noteOff&&names.length?names[0]:'';
-        const ilH=h+7;const ilDay=Math.floor(ilH/24);
+        const _il=etToIL(h);const ilH=_il.hh;const ilDay=_il.dayOff;
         let st,stc;
-        const _sv=day===noteOff?(_ss[_si]||''):'';
+        const _q=qRow(p.platform,h);const _sv=_q?qMap(_q.status):(day===noteOff?(_ss[_si]||''):'');
         if(_sv==='live'){st='posted, verified live';stc='var(--ok)'}
-        else if(_sv==='missing'){st='NOT scheduled';stc='var(--warn)'}
         else if(_sv==='scheduled'){st='scheduled';stc='var(--accent)'}
-        else if(h<nowH){st='passed — no post recorded';stc='var(--mut)'}
-        else{st='not scheduled yet';stc='var(--warn)'}
-        rows+='<tr><td'+(name?'':' class="dim"')+'>'+esc(name||(day===noteOff?'today\u2019s video — not named in feed':'recurring slot'))+'</td>'
+        else if(h<nowH){st='slot passed, live status unconfirmed';stc='var(--mut)'}
+        else{st='schedule not confirmed here';stc='var(--warn)'}
+        if(_q){st=qText(_q,h<nowH);stc=_q.status==='live'?'var(--ok)':_q.status==='queued'&&h<nowH?'var(--warn)':_q.status==='held'||_q.status==='failed'?'var(--warn)':'var(--accent)'}
+        rows+='<tr><td'+((name||(_q&&_q.video))?'':' class="dim"')+'>'+esc((_q&&_q.video)||name||(_q?'video not named':day===noteOff?'today\u2019s video — not named in feed':'recurring slot'))+'</td>'
           +'<td style="white-space:nowrap">'+hourLabel(h)+' ET <span class="dim">'+fmtWD(day)+'</span></td>'
           +'<td style="white-space:nowrap">'+hourLabel(ilH)+' IL <span class="dim">'+fmtWD(ilDay)+'</span></td>'
           +'<td><span class="st-pill" style="color:'+stc+';border-color:'+stc+'">'+esc(st)+'</span></td></tr>';
@@ -689,7 +711,7 @@ function renderSchedDay(el){
   let html='<div class="sd-nav"><button class="sd-arrow" id="sdPrev">&#8249;</button>'
     +'<span class="sd-day">'+esc(label)+'</span>'
     +'<button class="sd-arrow" id="sdNext">&#8250;</button>'
-    +'<span class="sd-leg">Chips: scheduled slots. Dimmed = time passed. Border only = upcoming. Dashed yellow = not scheduled yet. Times ET. '+(window.innerWidth<=700?'Swipe the timeline sideways for the hours. Use the arrows to change day.':'Drag sideways or use the arrows to change day.')+'</span></div>';
+    +'<span class="sd-leg">Chips show posting slots. Dimmed = time passed. Dashed yellow = unconfirmed status, on hold, or failed. Check the slot for details. Times ET. '+(window.innerWidth<=700?'Swipe the timeline sideways for the hours. Use the arrows to change day.':'Drag sideways or use the arrows to change day.')+'</span></div>';
   html+='<div id="sdLanes" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>';
   el.innerHTML=html;
   const wrap=$('sdLanes');
@@ -735,7 +757,7 @@ $('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeOv()})
 document.querySelectorAll('.panel>header').forEach(h=>h.addEventListener('click',()=>openOv(h.dataset.ov)));
 /* ================= refresh all ================= */
 function renderAll(){renderGlobal();renderSched('schedBody');renderPerf('perfBody');renderQueue('queueBody');renderAlerts('alertsBody');renderAgents('agentsBody');renderMap();if(curOv)OV[curOv].b()}
-async function loadProd(){try{S.prod=PREVIEW?PREVIEW.prod:await api('/api/production');S.prodErr=null;S.prodAt=Date.now()}catch(e){S.prodErr=e.message}}
+async function loadProd(){try{S.prod=PREVIEW?PREVIEW.prod:await api('/api/production');S.prodErr=null;S.prodAt=Date.now();try{localStorage.setItem('lastProd',JSON.stringify(S.prod))}catch(_){}}catch(e){S.prodErr=e.message;if(!S.prod){try{S.prod=JSON.parse(localStorage.getItem('lastProd')||'null')}catch(_){}}}}
 async function loadSocial(){S.social=await window.__social();S.socialTried=true}
 async function loadStats(){const r=await getStats(7);S.stats=r;S.statsSaved=r&&r.saved;S.statsTried=true}
 async function loadSignins(){if(PREVIEW){S.signins=PREVIEW.signins||null;return}try{S.signins=await api('/api/signins')}catch(e){S.signins=null}}
@@ -762,5 +784,22 @@ document.addEventListener('visibilitychange',wake);window.addEventListener('focu
 $('refreshBtn').onclick=()=>{refresh('prod');refresh('social');refresh('stats')};
 window.addEventListener('resize',()=>{try{if(window.mapMain)mapMain.invalidateSize()}catch(e){}try{if(mapBigObj)mapBigObj.invalidateSize()}catch(e){}});
 boot();
+</script>
+<script>
+/* status snapshot: live from the Worker (/api/status, pushed by the AssetTales agents), status.json as fallback */
+(function(){var e=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function draw(d){
+var h='<div style="font-size:12px;color:var(--sec);padding:6px 0">Pool, usable backup clips ('+e(d.pool.asOf)+')</div><div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px">';
+d.pool.counts.forEach(function(c){h+='<span>'+e(c[0])+' <b>'+e(c[1])+'</b></span>'});
+h+='</div><div style="font-size:12px;color:var(--sec);padding:10px 0 4px">Today: '+e(d.today.story)+'</div>';
+d.today.posts.forEach(function(p){var ok=/^https:\/\//.test(p[1]);h+='<div style="font-size:13px;padding:3px 0;color:var(--text);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b style="min-width:84px">'+e(p[0])+'</b><span style="color:'+(/live/i.test(p[2])?'var(--ok)':'var(--text)')+'">'+e(p[2])+'</span>'+(ok?'<a href="'+e(p[1])+'" target="_blank" rel="noopener" style="color:var(--accent);word-break:break-all">view post &#8599;</a>':'')+'</div>'});
+h+='<div style="font-size:12px;color:var(--sec);padding:10px 0 4px">Production</div><div style="font-size:13px">'+e(d.production||'')+'</div>';
+document.getElementById('statusBody').innerHTML=h;var _m=(Date.now()-new Date(d.updatedAt).getTime())/6e4,_n=document.getElementById('statusNote');_n.textContent='updated '+new Date(d.updatedAt).toLocaleString()+(_m>120?' · STALE, last pushed '+Math.round(_m/60)+'h ago':'');_n.style.color=_m>120?'var(--warn)':'';}
+async function load(){var d=null;
+try{if(typeof client!=='undefined'&&client)d=await api('/api/status')}catch(_){}
+if(!d){try{var r=await fetch('/dashboard/status.json?'+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(_){}}
+if(d){window.__snap=d;draw(d);try{if(!S.prod)renderAll()}catch(_){}}else document.getElementById('statusBody').textContent='Status snapshot unavailable.'}
+load();setInterval(function(){if(!document.hidden&&!document.getElementById('app').classList.contains('hidden'))load()},30000);
+setTimeout(load,4000);})();
 </script>
 </body></html>

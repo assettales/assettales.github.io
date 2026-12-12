@@ -249,7 +249,7 @@ tr:last-child td{border-bottom:0}
     <div class="spacer"></div>
     <div class="meta" id="clock"></div>
     <button class="tb" id="refreshBtn">Refresh</button>
-    <a class="tb" href="/dashboard/">Classic view</a>
+    <a class="tb" href="/dashboard/?classic=1">Classic view</a>
     <button class="tb" id="logoutBtn">Log out</button>
   </div>
   <div id="grid">
@@ -797,7 +797,7 @@ h+='<div style="font-size:12px;color:var(--sec);padding:10px 0 4px">Production</
 document.getElementById('statusBody').innerHTML=h;var _m=(Date.now()-new Date(d.updatedAt).getTime())/6e4,_n=document.getElementById('statusNote');_n.textContent='updated '+new Date(d.updatedAt).toLocaleString()+(_m>120?' · STALE, last pushed '+Math.round(_m/60)+'h ago':'');_n.style.color=_m>120?'var(--warn)':'';}
 async function load(){var d=null;
 try{if(typeof client!=='undefined'&&client)d=await api('/api/status')}catch(_){}
-if(!d){try{var r=await fetch('status.json?'+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(_){}}
+if(!d){try{var r=await fetch('/dashboard/status.json?'+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(_){}}
 if(d){window.__snap=d;draw(d);try{if(!S.prod)renderAll()}catch(_){}}else document.getElementById('statusBody').textContent='Status snapshot unavailable.'}
 load();setInterval(function(){if(!document.hidden&&!document.getElementById('app').classList.contains('hidden'))load()},30000);
 setTimeout(load,4000);})();
