@@ -278,6 +278,10 @@ tr:last-child td{border-bottom:0}
       <header data-ov="map"><span class="ptitle">Audience map</span><span class="pnote" id="mapNote"></span><span class="spacer"></span><span class="chev">Open detail</span></header>
       <div class="pbody" id="mapBody"><div class="sk" style="padding-top:8px">Loading…</div></div>
     </section>
+    <section class="panel" id="pBackup">
+      <header><span class="ptitle">Backup videos</span></header>
+      <div class="pbody" id="backupBody"></div>
+    </section>
     <section class="panel" id="pStatus">
       <header><span class="ptitle">Status snapshot</span><span class="pnote" id="statusNote"></span></header>
       <div class="pbody" id="statusBody" style="overflow:auto"><div class="sk">Loading…</div></div>
@@ -759,7 +763,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
 $('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeOv()});
 document.querySelectorAll('.panel>header').forEach(h=>h.addEventListener('click',()=>openOv(h.dataset.ov)));
 /* ================= refresh all ================= */
-function renderAll(){renderGlobal();renderSched('schedBody');renderPerf('perfBody');renderQueue('queueBody');renderAlerts('alertsBody');renderAgents('agentsBody');renderMap();if(curOv)OV[curOv].b()}
+function renderBackup(){
+  const target=$('backupBody'); if(!target)return;
+  const p=S.prod?.pool, rows=p?.built_pool;
+  if(!Array.isArray(rows)||!Array.isArray(p.items)||p.count!==p.items.length){
+    target.innerHTML='<div style="font-size:13px;color:var(--text)">No verified backup clearance data. Refresh or sign in to check.</div>';return;
+  }
+  const held=rows.filter(r=>r&&!r.used&&r.state==='review');
+  if(held.length!==p.in_review_count){target.textContent='Backup data is incomplete. Refresh to check.';return;}
+  const used=rows.filter(r=>r&&r.used===true);
+  const style='font-size:13px;color:var(--text);padding:8px 0;line-height:1.45';
+  function list(entries){return entries.map(r=>'<div style="border-top:1px solid var(--line);padding:8px 0"><b>'+esc(r.name)+'</b>'+((Array.isArray(r.blockers)?r.blockers:[]).map(v=>'<div style="color:var(--sec)">• '+esc(v)+'</div>').join(''))+'</div>').join('');}
+  let h='<div style="font-size:15px"><b>'+p.count+' ready to post</b> · '+held.length+' built, awaiting clearance</div>';
+  h+='<div style="'+style+'">Ready requires a verified outside review pass and approved post copy for the exact unused cut.</div>';
+  if(S.prodErr)h+='<div style="color:var(--warn);font-size:13px">Saved data. Current clearance could not be checked.</div>';
+  if(p.items.length)h+='<div style="'+style+'">'+p.items.map(v=>esc(v)).join(' · ')+'</div>';
+  if(held.length||used.length)h+='<details><summary style="cursor:pointer;padding:8px 0;font-weight:600">Show build blockers</summary><div style="'+style+'">'+list(held)+(used.length?'<h4>Already used, not in reserve</h4>'+list(used):'')+'</div></details>';
+  if(p.as_of){const at=new Date(p.as_of);if(Number.isFinite(+at))h+='<div style="font-size:12px;color:var(--sec)">Last checked '+esc(at.toLocaleString('en-GB',{timeZone:'Asia/Jerusalem'}))+' Jerusalem</div>';}
+  const open=target.querySelector('details')?.open;
+  target.innerHTML=h;
+  if(open&&target.querySelector('details'))target.querySelector('details').open=true;
+}
+function renderAll(){renderGlobal();renderBackup();renderSched('schedBody');renderPerf('perfBody');renderQueue('queueBody');renderAlerts('alertsBody');renderAgents('agentsBody');renderMap();if(curOv)OV[curOv].b()}
 async function loadProd(){try{S.prod=PREVIEW?PREVIEW.prod:await api('/api/production');S.prodErr=null;S.prodAt=Date.now();try{localStorage.setItem('lastProd',JSON.stringify(S.prod))}catch(_){}}catch(e){S.prodErr=e.message;if(!S.prod){try{S.prod=JSON.parse(localStorage.getItem('lastProd')||'null')}catch(_){}}}}
 async function loadSocial(){S.social=await window.__social();S.socialTried=true}
 async function loadStats(){const r=await getStats(7);S.stats=r;S.statsSaved=r&&r.saved;S.statsTried=true}
