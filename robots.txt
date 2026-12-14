@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /dashboard/
+Disallow: /dashboard-next/
+Disallow: /dashboard-old/
 
 Sitemap: https://assettales.github.io/sitemap.xml
