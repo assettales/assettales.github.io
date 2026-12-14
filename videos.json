@@ -1,48 +1,186 @@
 {
+  "updated": "2026-12-14",
   "videos": [
     {
+      "id": "VL0wAVhyMJI",
+      "title": "BIC: Every Pen in This Jar Writes for 2 Kilometres",
+      "company": "BIC",
+      "slug": "bic",
+      "published": "2026-12-13T17:56:52+00:00",
+      "summary": "Every BIC Cristal can write for about 2 km before it runs dry. Marcel Bich launched it in 1950, and by 2005 more than 100 billion had been sold.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=VL0wAVhyMJI",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7718849740460330241",
+        "instagram": "https://www.instagram.com/reel/Dg6z2ojqCkm/"
+      }
+    },
+    {
+      "id": "ebztJ9vj7bI",
+      "title": "McDonald's Fired Its Own Carhops (1948)",
+      "company": "McDonald’s",
+      "slug": "mcdonalds",
+      "published": "2026-12-12T16:27:20+00:00",
+      "summary": "In 1948 the McDonald brothers closed for three months, let go all 20 carhops and turned the kitchen into an assembly line: 15-cent burgers in 30 seconds.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=ebztJ9vj7bI",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7718477542188961025",
+        "instagram": "https://www.instagram.com/reel/Dg5e9ocqPMW/",
+        "x": "https://x.com/assettales/status/2132175467222618591",
+        "facebook": "https://www.facebook.com/reel/1185519881030908"
+      }
+    },
+    {
       "id": "wPSUDOYARf0",
-      "title": "His Wife Kept Cutting Herself"
+      "title": "Band-Aid Was Invented Because His Wife Kept Cutting Herself",
+      "company": "Band-Aid",
+      "slug": "band-aid",
+      "published": "2026-12-11T00:00:05+00:00",
+      "summary": "In 1920 Earl Dickson's wife kept slicing her fingers in the kitchen, so he made a bandage she could put on with one hand. The first Band-Aid bandages were made by hand.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=wPSUDOYARf0",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7717653670686510354",
+        "instagram": "https://www.instagram.com/reel/DgyePMvq_XT/",
+        "x": "https://x.com/assettales/status/2131139391250641184"
+      }
     },
     {
       "id": "07PBo7_RLX0",
-      "title": "Gillette Made The Throwaway Razor"
+      "title": "Gillette Sold Just 51 Razors in Its First Year",
+      "company": "Gillette",
+      "slug": "gillette",
+      "published": "2026-12-10T16:30:05+00:00",
+      "summary": "Gillette sold 51 razors and 168 blades in 1903. A year later it sold 90,000 razors, and by 1926 it was making more than 2 million blades a day.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=07PBo7_RLX0",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7717652344686562568",
+        "instagram": "https://www.instagram.com/reel/Dgxo3ehq39w/",
+        "x": "https://x.com/assettales/status/2131056359550718286"
+      }
     },
     {
       "id": "_CKtZf74-GE",
-      "title": "Hershey sold it for one million. The story of Hershey."
+      "title": "Hershey Sold His Caramel Empire for $1 Million, Then Bet on Chocolate",
+      "company": "Hershey",
+      "slug": "hershey",
+      "published": "2026-12-09T21:42:18+00:00",
+      "summary": "In 1900 Milton Hershey sold his caramel company for $1 million and bet everything on milk chocolate, then a Swiss secret.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=_CKtZf74-GE",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7717424957290138881",
+        "instagram": "https://www.instagram.com/reel/Dgvlxdai3xP/",
+        "x": "https://x.com/assettales/status/2130779545930207440",
+        "facebook": "https://www.facebook.com/reel/1824774828775584"
+      }
     },
     {
       "id": "yfFvt1fCou8",
-      "title": "The bowl nobody bought. The story of Tupperware."
+      "title": "Tupperware Bowls Sat Unsold Until a Woman Started Throwing Parties",
+      "company": "Tupperware",
+      "slug": "tupperware",
+      "published": "2026-12-09T16:50:11+00:00",
+      "summary": "Shoppers didn't understand Tupperware's airtight seal until Brownie Wise showed it off at home parties. The parties built a sales force of 20,000.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=yfFvt1fCou8",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7717349229240323380",
+        "instagram": "https://www.instagram.com/reel/DgvEnV7KbID/",
+        "x": "https://x.com/assettales/status/2130706818607301117",
+        "facebook": "https://www.facebook.com/reel/1187230163825971"
+      }
     },
     {
       "id": "eLrLBEJl2j0",
-      "title": "A ruined waffle iron built Nike. The story of Nike."
+      "title": "Nike Started With a Waffle Iron That Got Ruined",
+      "company": "Nike",
+      "slug": "nike",
+      "published": "2026-12-09T00:55:10+00:00",
+      "summary": "Coach Bill Bowerman poured melted urethane into his wife's waffle iron and created Nike's famous waffle sole. The iron was glued shut for good.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=eLrLBEJl2j0",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7717100202854796596",
+        "instagram": "https://www.instagram.com/reel/DgtXxd2qo3T/",
+        "x": "https://x.com/assettales/status/2130436821603725697",
+        "facebook": "https://www.facebook.com/reel/1545102207464993"
+      }
     },
     {
       "id": "G31iMjCrBak",
-      "title": "Otis cut his own elevator rope in front of a crowd. The story of Otis."
+      "title": "Otis Cut His Own Elevator Rope in Front of a Crowd",
+      "company": "Otis",
+      "slug": "otis",
+      "published": "2026-12-08T16:30:40+00:00",
+      "summary": "In 1854 Elisha Otis rode his lift high above a crowd at New York's Crystal Palace and had the rope cut. It dropped a few inches and held.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=G31iMjCrBak",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7716934838518844679",
+        "instagram": "https://www.instagram.com/reel/DgsfYYuK3kZ/",
+        "x": "https://x.com/assettales/status/2130435350720069844"
+      }
     },
     {
       "id": "u-toR_B-G-o",
-      "title": "The $1.7B Snapple bottle swap. The story of Snapple."
+      "title": "Snapple Sold for $1.7 Billion, Then for $300 Million",
+      "company": "Snapple",
+      "slug": "snapple",
+      "published": "2026-12-08T00:00:23+00:00",
+      "summary": "Quaker Oats paid $1.7 billion for Snapple in 1994 and sold it for $300 million less than three years later.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=u-toR_B-G-o",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7716709808476294452",
+        "instagram": "https://www.instagram.com/reel/DgqvxfJKNHM/",
+        "x": "https://x.com/assettales/status/2130052230405353792"
+      }
     },
     {
       "id": "B4ZIwL6cRG8",
-      "title": "AC was invented to fix a printing problem. The story of Carrier"
+      "title": "Carrier Invented Modern Air Conditioning to Fix a Printing Problem",
+      "company": "Carrier",
+      "slug": "carrier",
+      "published": "2026-12-07T16:30:13+00:00",
+      "summary": "In 1902 humidity made paper swell in a Brooklyn print shop, so 25-year-old Willis Carrier built a machine to control the air.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=B4ZIwL6cRG8",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7716623575381232897",
+        "instagram": "https://www.instagram.com/reel/Dgp6luNqiIU/",
+        "x": "https://x.com/assettales/status/2129969193269264890"
+      }
     },
     {
       "id": "5ENZTB77tcg",
-      "title": "How Hyundai fought its way back. Every Fortune Has a Story."
+      "title": "Hyundai Sales Crashed, Then a 10-Year Warranty Brought Buyers Back",
+      "company": "Hyundai",
+      "slug": "hyundai",
+      "published": "2026-12-07T00:00:03+00:00",
+      "summary": "Hyundai's US sales fell from 264,000 cars to 90,000. Then it offered a 10-year, 100,000-mile engine warranty, and sales hit a record 346,000 by 2001.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=5ENZTB77tcg",
+        "instagram": "https://www.instagram.com/reel/DgoLjuQqPcs/",
+        "x": "https://x.com/assettales/status/2129689840178397253"
+      }
     },
     {
       "id": "4AjD3-Q32Q8",
-      "title": "The fall of Kodak. Every Fortune Has a Story."
+      "title": "Kodak Built the First Digital Camera in 1975, Then Went Bankrupt",
+      "company": "Kodak",
+      "slug": "kodak",
+      "published": "2026-12-06T16:30:12+00:00",
+      "summary": "Kodak engineer Steve Sasson built the first portable digital camera in 1975. Kodak kept investing in digital but couldn't make it replace film, and filed for bankruptcy in 2012.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=4AjD3-Q32Q8",
+        "instagram": "https://www.instagram.com/reel/DgnXEwjqUac/",
+        "x": "https://x.com/assettales/status/2129621897042133058"
+      }
     },
     {
       "id": "mk_YWF6iQPQ",
-      "title": "Why Toys R Us Closed (And Why the Giraffe Came Back)"
+      "title": "Toys \"R\" Us Paid $400M a Year in Debt Interest, Then Closed",
+      "company": "Toys “R” Us",
+      "slug": "toys-r-us",
+      "published": "2026-11-30T19:28:57+00:00",
+      "summary": "Toys \"R\" Us began in 1948 as a baby furniture shop. After a $6.6 billion buyout it paid about $400 million a year in interest, and in 2018 it closed every US store.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=mk_YWF6iQPQ",
+        "x": "https://x.com/assettales/status/2127483847835332930"
+      }
     }
   ]
 }
