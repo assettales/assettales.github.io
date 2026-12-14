@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.auth0.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://i.ytimg.com; connect-src 'self' https://assettales-stats.assettales.workers.dev https://dev-wgavb40putysrdim.us.auth0.com; frame-src https://dev-wgavb40putysrdim.us.auth0.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://dev-wgavb40putysrdim.us.auth0.com">
 <title>AssetTales Control Room</title>
-<script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.auth0.com/js/auth0-spa-js/2.1.2/auth0-spa-js.production.js" integrity="sha384-mURmJPI6DPGhKsMzPRIIv4Rorvqri3E57Y3tragDlkjiNE3fqAaCAs9YhUJXcecM" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;600;650&display=swap" rel="stylesheet">
 <style>
@@ -233,10 +235,45 @@ tr:last-child td{border-bottom:0}
 .sk{color:var(--text);font-size:12px;padding:6px 0}
 .errbox{color:var(--err);font-size:12px;padding:6px 0}
 .legend{font-size:10.5px;color:var(--mut)}
+
+/* ---------- AssetTales brand restyle ---------- */
+:root{--bg:#050f1e;--panel:#0a1b33;--surface:#0e2444;--border:#1d3a63;--text:#eef4fb;--sec:#c3d3e8;--mut:#93a9c6;--accent:#27c4ff;--blue:#0a84f5}
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",system-ui,sans-serif}
+.atlogo{display:block;height:auto}
+/* sign-in */
+#login{gap:14px;padding:32px 20px;text-align:center;background:radial-gradient(900px 520px at 50% 30%,rgba(10,132,245,.28),transparent 65%),linear-gradient(180deg,#040c18,#071a33 70%,#0a2140)}
+#login:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(circle at 50% 42%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 42%,#000,transparent 70%)}
+#login>*{position:relative}
+.loginbrand{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+.loginbrand .atlogo{width:min(58vw,230px);filter:drop-shadow(0 10px 26px rgba(10,132,245,.45))}
+.wordmark{font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1}
+.wordmark span{color:#27c4ff}
+.loginbrand .wordmark{font-size:clamp(2.2rem,8vw,3.2rem)}
+#login .brand{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#9fc4ff;white-space:nowrap}
+#login .sub{color:#bcd0e8;font-size:15px;max-width:22rem}
+#login .btn{background:#0a84f5;color:#fff;font-weight:700;padding:13px 34px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(10,132,245,.45);margin-top:6px}
+#login .btn:hover{background:#0b74dc}
+#login .btn:focus-visible{outline:2px solid #27c4ff;outline-offset:3px}
+/* top bar */
+#topbar{background:rgba(5,15,30,.96);border-bottom:1px solid #1d3a63}
+.tb-brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.tb-brand .atlogo{width:40px}
+.tb-brand .wordmark{font-size:17px}
+.tb-sep{width:1px;height:20px;background:#2a4a75}
+#topbar .brand{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9fc4ff}
+#topbar .tb{border-radius:999px}
+.panel{border-radius:12px}
+@media (max-width:700px){
+  #topbar .brand{font-size:0;letter-spacing:.08em}
+  #topbar .tb-brand .wordmark{font-size:15px}
+  #topbar .tb-brand .atlogo{width:34px}
+  #topbar .tb-sep,#topbar .brand{display:none}
+  #login .brand{letter-spacing:.16em}
+}
 </style></head>
 <body>
 <div id="login">
-  <div class="brand">ASSETTALES <span style="color:var(--accent)">CONTROL ROOM</span></div>
+  <div class="loginbrand"><picture><source srcset="/chart.webp" type="image/webp"><img class="atlogo" src="/chart.png" alt="AssetTales logo" width="634" height="282"></picture><div class="wordmark">Asset<span>Tales</span></div><div class="brand">Control Room</div></div>
   <div class="sub">Private operations dashboard. Sign in to continue.</div>
   <button class="btn" id="loginBtn">Sign in</button>
   <div class="err hidden" id="loginErr"></div>
@@ -244,7 +281,7 @@ tr:last-child td{border-bottom:0}
 
 <div id="app" class="hidden">
   <div id="topbar">
-    <div class="brand">ASSETTALES <span>CONTROL ROOM</span></div>
+    <div class="tb-brand"><picture><source srcset="/chart.webp" type="image/webp"><img class="atlogo" src="/chart.png" alt="" width="634" height="282"></picture><span class="wordmark">Asset<span>Tales</span></span><span class="tb-sep" aria-hidden="true"></span><span class="brand">Control Room</span></div>
     <div class="pill idle" id="globalPill"><span class="dot"></span><span id="globalTxt">loading</span></div>
     <div class="meta" id="topMeta"></div>
     <div class="spacer"></div>
@@ -847,7 +884,7 @@ window.addEventListener('resize',()=>{try{if(window.mapMain)mapMain.invalidateSi
 boot();
 </script>
 <script>
-/* status snapshot: live from the Worker (/api/status, pushed by the AssetTales agents), status.json as fallback */
+/* status snapshot: live from the Worker (/api/status, pushed by the AssetTales agents), no public fallback file */
 (function(){var e=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function draw(d){
 var h='<div style="font-size:12px;color:var(--sec);padding:6px 0">Pool, usable backup clips ('+e(d.pool.asOf)+')</div><div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px">';
@@ -858,7 +895,7 @@ h+='<div style="font-size:12px;color:var(--sec);padding:10px 0 4px">Production</
 document.getElementById('statusBody').innerHTML=h;var _m=(Date.now()-new Date(d.updatedAt).getTime())/6e4,_n=document.getElementById('statusNote');_n.textContent='updated '+new Date(d.updatedAt).toLocaleString()+(_m>120?' · STALE, last pushed '+Math.round(_m/60)+'h ago':'');_n.style.color=_m>120?'var(--warn)':'';}
 async function load(){var d=null;
 try{if(typeof client!=='undefined'&&client)d=await api('/api/status')}catch(_){}
-if(!d){try{var r=await fetch('/dashboard/status.json?'+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(_){}}
+
 if(d){window.__snap=d;draw(d);try{if(!S.prod)renderAll()}catch(_){}}else document.getElementById('statusBody').textContent='Status snapshot unavailable.'}
 load();setInterval(function(){if(!document.hidden&&!document.getElementById('app').classList.contains('hidden'))load()},30000);
 setTimeout(load,4000);})();
