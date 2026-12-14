@@ -422,10 +422,34 @@ function ilStr(h){return etToIL(h).str}
 function qRow(platform,h){const q=S.prod&&S.prod.queue;if(!q||!q.length)return null;const at=ilStr(h);for(let i=0;i<q.length;i++)if(q[i].platform===platform&&q[i].at===at)return q[i];return null}
 function qMap(st){return st==='live'?'live':st==='queued'||st==='draft'?'scheduled':'missing'}
 function qText(q,past,v){const t={queued:past?'past, not confirmed live':'queued',live:'posted, verified live',held:'on hold',failed:'failed',draft:'draft, posts from slot wake'}[q.status]||q.status;return t+(v&&q.video?' · '+q.video:'')}
+function renderJerusalemSchedule(el,offset){
+  const prod=S.prod, cfg=prod.schedule.template;
+  const tz=cfg.timezone;
+  const dateFmt=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'});
+  function key(ms){const p={};dateFmt.formatToParts(ms).forEach(v=>p[v.type]=v.value);return p.year+'-'+p.month+'-'+p.day;}
+  const today=key(Date.now()), day=new Date(today+'T12:00:00Z');day.setUTCDate(day.getUTCDate()+offset);
+  const date=day.toISOString().slice(0,10), current=key(Date.now());
+  const timeFmt=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const weekday=new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',day:'numeric',month:'short'}).format(day);
+  const active=date>=cfg.effective_from, queue=(prod.queue||[]).filter(q=>q.at?.slice(0,10)===date);
+  const label=t=>{const [h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM');};
+  const cls=q=>q?.status==='live'?'var(--ok)':q?.status==='queued'?'var(--accent)':q?.status==='failed'?'var(--err)':'var(--warn)';
+  function status(q,t){const past=date<current||(date===current&&t<timeFmt.format(Date.now()));return q?.status==='draft'?'Draft only, not booked'+(q.video?' · '+q.video:''):q?qText(q,past,true):past?'Not verified as posted':'Target only, not booked';}
+  let h='<div class="sd-note" style="margin-bottom:8px"><b>'+esc(cfg.times.map(label).join(' and '))+' Jerusalem</b> · '+esc(weekday)+'<br>Standing targets, not bookings. Existing holds and release gates still apply.'+(S.prodErr?'<br>Showing saved data; current bookings could not be checked.':'')+'</div>';
+  h+='<div style="overflow:auto"><table><tr><th>Channel</th>'+(active?cfg.times.map(t=>'<th>'+esc(label(t))+'</th>').join(''):'<th>Historical slot</th><th>Recorded status</th>')+'</tr>';
+  for(const p of prod.schedule.platforms||[]){
+    if(active){h+='<tr><td>'+esc(p.platform)+'</td>'+cfg.times.map(t=>{const q=queue.find(r=>r.platform===p.platform&&r.at===date+'T'+t);return '<td style="color:'+cls(q)+'">'+esc(status(q,t))+'</td>';}).join('')+'</tr>';}
+    for(const q of queue.filter(r=>r.platform===p.platform&&(!active||!cfg.times.includes(r.at.slice(11,16))))){const t=q.at.slice(11,16); if(/^\d{2}:\d{2}$/.test(t))h+='<tr><td>'+esc(p.platform)+(active?' · other recorded slot':'')+'</td><td>'+esc(label(t))+'</td><td style="color:'+cls(q)+'">'+esc(status(q,t))+'</td></tr>';}
+  }
+  if(!active&&!queue.length)h+='<tr><td colspan="3">No slot records for this date.</td></tr>';
+  el.innerHTML=h+'</table></div>';
+  $('schedNote').textContent='Jerusalem time · 2 target slots per posting day';
+}
 function renderSched(bodySel,detail,win){
   const el=typeof bodySel==='string'?$(bodySel):bodySel;
   if(!S.prod){el.innerHTML=fbHtml('Loading…');return}
   const sc=S.prod.schedule||{};
+  if(sc.template?.timezone==='Asia/Jerusalem')return renderJerusalemSchedule(el,0);
   const plats=sc.platforms||[];
   const now=etNow();const nowH=now.getHours()+now.getMinutes()/60;
   const span=win||{back:12,ahead:24};
@@ -710,6 +734,15 @@ function renderSchedDetail(el){
 }
 /* ---- schedule detail: navigable day timeline ---- */
 function renderSchedDay(el){
+  if(S.prod?.schedule?.template?.timezone==='Asia/Jerusalem'){
+    const offset=Number.isInteger(S.schedDay)?S.schedDay:0;
+    el.innerHTML='<div class="sd-nav"><button class="sd-arrow" id="sdPrev" aria-label="Previous day">&#8249;</button><button class="sd-arrow" id="sdToday">Today</button><button class="sd-arrow" id="sdNext" aria-label="Next day">&#8250;</button></div><div id="sdLanes" style="overflow:auto"></div>';
+    renderJerusalemSchedule($('sdLanes'),offset);
+    $('sdPrev').onclick=()=>{S.schedDay=offset-1;renderSchedDay(el)};
+    $('sdToday').onclick=()=>{S.schedDay=0;renderSchedDay(el)};
+    $('sdNext').onclick=()=>{S.schedDay=offset+1;renderSchedDay(el)};
+    return;
+  }
   if(S.schedDay==null)S.schedDay=noteDayOff(S.prod&&S.prod.schedule?S.prod.schedule.test:'');
   const off=S.schedDay;
   const now=etNow();const nowH=now.getHours()+now.getMinutes()/60;
