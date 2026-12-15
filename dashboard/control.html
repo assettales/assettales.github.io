@@ -95,7 +95,7 @@ tr:last-child td{border-bottom:0}
 .kpi .l{font-size:11px;color:var(--mut)}
 /* ---------- alerts ---------- */
 .healthstrip{display:flex;gap:8px;margin-bottom:10px}
-.hchip{flex:1;background:var(--surface);border-radius:7px;padding:7px 10px;font-size:11px}
+.hchip{flex:1 1 auto;background:var(--surface);border-radius:7px;padding:7px 10px;font-size:11px}
 .hchip .hname{display:flex;align-items:center;gap:6px;font-weight:650;font-size:12px;margin-bottom:2px}
 .hchip .hstat{color:var(--sec)}
 .alertrow{display:flex;align-items:flex-start;gap:9px;padding:7px 2px;border-bottom:1px solid rgba(39,54,75,.5);font-size:12px}
@@ -104,6 +104,7 @@ tr:last-child td{border-bottom:0}
 .alertrow .at{margin-left:auto;color:var(--mut);font-size:11px;white-space:nowrap;padding-top:2px}
 .empty{color:var(--mut);font-size:12px;padding:10px 2px}
 /* ---------- agents ---------- */
+#pAgents{height:auto;min-height:296px}#pAgents .pbody{overflow:visible}
 .agentcols{display:flex;gap:24px;height:100%}
 .agentcol{flex:1;min-width:0}
 .agentcol h4{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);padding:4px 0 6px}
@@ -270,6 +271,10 @@ body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro T
   #topbar .tb-sep,#topbar .brand{display:none}
   #login .brand{letter-spacing:.16em}
 }
+#alertsBody{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+/* production queue: hide columns with no data */
+table.qt.noline .c-line,table.qt.noeta .c-eta,table.qt.noid .c-id{display:none}
+@media (max-width:700px){table.qt td.e{display:none}}
 </style></head>
 <body>
 <div id="login">
@@ -342,7 +347,7 @@ const PREVIEW=/*__PREVIEW_DATA__*/null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtN=n=>typeof n==='number'?n.toLocaleString('en-US'):'—';
-function ago(ts){const t=new Date(ts);if(isNaN(t))return'';const sec=(Date.now()-t.getTime())/1e3;if(sec<90)return Math.max(1,Math.round(sec))+'s ago';const m=sec/60;if(m<1)return'just now';if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<24)return(h<1.5?'1 hr':Math.round(h)+' hrs')+' ago';return Math.round(h/24)+' d ago'}
+function ago(ts){const t=new Date(ts);if(isNaN(t))return'';const sec=(Date.now()-t.getTime())/1e3;if(sec<90)return Math.max(1,Math.round(sec))+'s ago';const m=sec/60;if(m<60)return Math.round(m)+' min ago';const hr=m/60;if(hr<24){const n=hr<1.5?1:Math.round(hr);return n+(n===1?' hr':' hrs')+' ago'}const d=Math.round(hr/24);return d+(d===1?' day':' days')+' ago'}
 function clockET(d){return d.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})}
 const PLATFORMS=[
  {key:'youtube',name:'YouTube',color:'var(--yt)',cadenceMin:90},
@@ -397,7 +402,8 @@ async function getStats(days){
         const kb=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k.k));
         const key=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);
         const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(e2.iv)},key,b(e2.ct));
-        return {d:JSON.parse(new TextDecoder().decode(pt)),saved:true}}} }catch(e3){}
+        const sj=JSON.parse(new TextDecoder().decode(pt));
+        return {d:(sj&&sj.ranges)?(sj.ranges[String(days)]||sj.ranges['7']||null):sj,saved:true,at:sj&&sj.generatedAt}}} }catch(e3){}
     return null}
 }
 /* ================= state ================= */
@@ -405,6 +411,25 @@ async function getStats(days){
 function fbHtml(msg){var d=window.__snap;if(!d)return '<div class="sk" style="color:var(--text)">'+esc(msg)+'</div>';var h=(typeof S!=='undefined'&&S.prodErr&&/token|login|auth/i.test(S.prodErr)?'<button class="btn" style="background:var(--accent);color:#08111f;font-weight:650;padding:8px 18px;border-radius:8px;margin:2px 0 8px" onclick="client.loginWithRedirect()">Session expired, tap to sign in again</button>':'')+'<div style="font-size:12px;color:var(--warn);padding:2px 0 6px">Showing last known data, updated '+esc(new Date(d.updatedAt).toLocaleString())+'</div>';h+='<div style="font-size:13px;color:var(--text);padding:2px 0 6px">'+esc(d.production||'')+'</div>';(d.today&&d.today.posts||[]).slice(0,5).forEach(function(p){h+='<div style="font-size:13px;color:var(--text);padding:2px 0"><b>'+esc(p[0])+'</b> <span style="color:var(--ok)">'+esc(p[2])+'</span> '+(/^https:/.test(p[1])?'<a href="'+esc(p[1])+'" target="_blank" rel="noopener" style="color:var(--accent)">view post &#8599;</a>':'')+'</div>'});return h}
 const S={prod:null,prodErr:null,social:null,socialTried:false,stats:null,statsSaved:false,statsTried:false,signins:null,timers:[]};
 /* ================= platform data merge ================= */
+/* One row per post. The public/API read (YouTube API, public TikTok page) is the authority for counts; the signed-in read fills the posts it does not list. */
+const SITEVID={yt:{},tt:{}};
+function vidKey(key,u){u=String(u||'');let m=null;if(key==='youtube')m=/(?:[?&]v=|shorts\/|youtu\.be\/)([\w-]{11})/.exec(u);else if(key==='tiktok')m=/video\/(\d+)/.exec(u);return m?m[1]:null}
+function tiktokDate(id){try{const t=Number(BigInt(id)>>32n)*1000;return t>1.6e12&&t<4e12?new Date(t).toISOString():null}catch(e){return null}}
+function mergePosts(key,lists){
+  const out=new Map();
+  [lists[1],lists[0]].forEach(L=>((L&&L.videos)||[]).forEach(v=>{
+    const id=v.id||vidKey(key,v.url)||v.url;const o=out.get(id)||{id};
+    for(const k in v){if(v[k]!=null&&v[k]!=='')o[k]=v[k]}
+    out.set(id,o)}));
+  const arr=[...out.values()];
+  arr.forEach(o=>{
+    const site=key==='youtube'?SITEVID.yt[o.id]:key==='tiktok'?SITEVID.tt[o.id]:null;
+    if(!o.title)o.title=site&&site.title?site.title:(key==='youtube'?'YouTube Short ('+o.id+')':'TikTok post '+String(o.id).slice(-6));
+    if(!o.publishedAt)o.publishedAt=(site&&site.published)||(key==='tiktok'?tiktokDate(o.id):null)||null;
+  });
+  return arr.map((o,i)=>({o,i})).sort((a,b)=>{const ta=a.o.publishedAt?+new Date(a.o.publishedAt):0,tb=b.o.publishedAt?+new Date(b.o.publishedAt):0;return (tb-ta)||(a.i-b.i)}).map(x=>x.o);
+}
+(async()=>{try{const r=await fetch('/videos.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();(j.videos||[]).forEach(v=>{const p=v.platforms||{};const y=vidKey('youtube',p.youtube),t=vidKey('tiktok',p.tiktok);if(y)SITEVID.yt[y]=v;if(t)SITEVID.tt[t]=v});try{renderPerf('perfBody');if(typeof curOv!=='undefined'&&curOv==='perf')renderPerf($('ovBody'),true)}catch(e){}}catch(e){}})();
 function platInfo(key){
   const soc=S.social;
   let fol=null,vid=null;
@@ -413,9 +438,13 @@ function platInfo(key){
     const bp=soc.browser&&soc.browser.platforms&&soc.browser.platforms[key];
     if(!fol&&bp&&typeof bp.n==='number')fol={n:bp.n,at:bp.at};
     /* TikTok and YouTube: public reads, unless the signed-in read lists more posts; prefers the signed-in read when it lists more posts */
-    let src=(key==='youtube'||key==='tiktok')?soc.video:soc.browser;
-    if(src&&src.platforms&&src.platforms[key])vid=src.platforms[key];
-    if((key==='tiktok'||key==='youtube')&&bp&&bp.videos&&bp.videos.length>((vid&&vid.videos)||[]).length)vid=bp;
+    if(key==='youtube'||key==='tiktok'){
+      const pub=soc.video&&soc.video.platforms&&soc.video.platforms[key];
+      if(pub||bp){
+        const ats=[pub&&pub.at,bp&&(bp.videosAt||bp.at)].filter(Boolean).map(a=>new Date(a).getTime()).filter(n=>!isNaN(n));
+        vid={state:pub&&pub.state==='unavailable'?'unavailable':'ok',at:ats.length?new Date(Math.max.apply(null,ats)).toISOString():null,videos:mergePosts(key,[pub,bp])};
+      }
+    }else if(bp)vid=bp;
   }
   return {fol,vid};
 }
@@ -427,7 +456,7 @@ function platHealth(p){
   if(!at)return{state:'unknown',label:'not read yet'};
   if(state==='down')return{state:'down',label:'last read failed',at};
   const mins=(Date.now()-new Date(at).getTime())/6e4;
-  if(mins>p.cadenceMin*2.5)return{state:'stale',label:'old read ('+ago(at)+')',at};
+  if(mins>p.cadenceMin*2.5)return{state:'stale',label:'read '+ago(at),at};
   return{state:'ok',label:'read '+ago(at),at};
 }
 /* ================= global status ================= */
@@ -565,13 +594,15 @@ function renderPerf(bodySel,detail){
   const _ats=PLATFORMS.map(p=>{const i=platInfo(p.key);return i.vid&&(i.vid.videosAt||i.vid.at)}).filter(Boolean).map(a=>new Date(a).getTime());
   const _asof=_ats.length?new Date(Math.max.apply(null,_ats)).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'not read yet';
   const _cnt=PLATFORMS.map(p=>{const i=platInfo(p.key);return p.name+' '+(((i.vid&&i.vid.videos)||[]).length)}).join(', ');
-  html+='<div class="rd">Latest read '+esc(_asof)+' (your local time). Views, likes and comments add up the posts read: '+esc(_cnt)+'. -- = not read or not exposed by the platform (shares are not shown by YouTube, TikTok Studio, Instagram or X; YouTube comments and X replies are not readable).</div>';
+  const _tv=(platInfo('tiktok').vid&&platInfo('tiktok').vid.videos)||[];
+  const _ttNote=(_tv.length&&_tv.every(v=>v.views===0)&&_tv.some(v=>v.likes>0||v.comments>0))?' TikTok itself reports 0 views on these posts, even where they have likes (its public pages and TikTok Studio agree), so that zero is TikTok’s figure, not a dashboard fault.':'';
+  html+='<div class="rd">Latest read '+esc(_asof)+' (your local time). Views, likes and comments add up the posts read: '+esc(_cnt)+'. -- = not read or not exposed by the platform (shares are not shown by YouTube, TikTok Studio, Instagram or X; YouTube comments and X replies are not readable).'+(detail?esc(_ttNote):'')+'</div>';
   if(detail&&posts.length){
     html+='<h3 style="margin:16px 0 6px;font-size:13px">Per post</h3><table><tr><th>Platform</th><th>Post</th><th>Posted</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th></tr>';
     posts.forEach(({p,v})=>{
       html+='<tr><td><span class="status"><span class="dot" style="background:'+p.color+'"></span>'+p.name+'</span></td>'
-        +'<td>'+(v.url?'<a href="'+esc(v.url)+'" target="_blank" rel="noopener" style="color:var(--accent)">':'')+esc((v.title||'post').slice(0,60))+(v.url?'</a>':'')+'</td>'
-        +'<td class="dim">'+(v.at||v.publishedAt?ago(v.at||v.publishedAt):'--')+'</td>'
+        +'<td>'+(v.url?'<a href="'+esc(v.url)+'" target="_blank" rel="noopener" style="color:var(--accent)">':'')+esc((v.title||'post').length>60?(v.title||'post').slice(0,59)+'…':(v.title||'post'))+(v.url?'</a>':'')+'</td>'
+        +'<td class="dim">'+(v.publishedAt?ago(v.publishedAt):'--')+'</td>'
         +'<td>'+one(v,'views')+'</td><td>'+one(v,'likes')+'</td><td>'+one(v,'comments')+'</td><td>'+one(v,'shares')+'</td></tr>';
     });
     html+='</table>';
@@ -589,27 +620,37 @@ function statusColor(s){s=(s||'').toLowerCase();
   if(s==='done'||s==='published')return'var(--ok)';
   return'var(--mut)'}
 const LINES=['Main','Pally 1','Pally 2','Boba 1','Boba 2','Boba 3','Boba 4'];
-function storyRow(st,detail){
-  const line=LINES.includes(st.worker)?st.worker:'--';
-  return '<tr><td class="dim">'+esc(line)+'</td>'
-    +'<td><span class="status"><span class="dot" style="background:'+statusColor(st.status)+'"></span>'+esc(st.status||'—')+'</span></td>'
-    +'<td class="dim" style="white-space:nowrap">'+esc(st.eta?new Date(st.eta).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'--')+'</td>'
-    +'<td>'+esc(st.name||'')+'</td><td class="dim">'+esc(st.id||'')+'</td>'
-    +'<td class="dim" style="max-width:'+(detail?480:380)+'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(st.note||'')+'</td></tr>';
+const stKey=s=>String((s&&s.status)||'').toLowerCase().trim();
+const isUnknown=s=>{const x=stKey(s);return !x||x==='unknown'||x==='status unknown'};
+const isActive=s=>!isUnknown(s)&&!['done','published','idle'].includes(stKey(s));
+const etaOk=s=>s&&s.eta&&!isNaN(new Date(s.eta));
+function storyRow(st,detail,cols){
+  const line=LINES.includes(st.worker)?st.worker:'';
+  const eta=etaOk(st)?new Date(st.eta).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+  const label=isUnknown(st)?'status unknown':st.status;
+  return '<tr><td class="dim c-line'+(line?'':' e')+'">'+esc(line)+'</td>'
+    +'<td><span class="status"><span class="dot" style="background:'+statusColor(isUnknown(st)?'':st.status)+'"></span>'+esc(label)+'</span></td>'
+    +'<td class="dim c-eta'+(eta?'':' e')+'" style="white-space:nowrap">'+esc(eta)+'</td>'
+    +'<td>'+esc(st.name||'')+'</td><td class="dim c-id'+(st.id?'':' e')+'">'+esc(st.id||'')+'</td>'
+    +'<td class="dim'+(st.note?'':' e')+'" style="max-width:'+(detail?480:380)+'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(st.note||'')+'</td></tr>';
 }
 function renderQueue(bodySel,detail){
   const el=typeof bodySel==='string'?$(bodySel):bodySel;
   if(!S.prod){el.innerHTML=fbHtml('Loading…');return}
   const stories=(S.prod.stories||[]).slice().sort((a,b)=>{
-    const sa=STATUS_ORDER[(a.status||'').toLowerCase()];const sb=STATUS_ORDER[(b.status||'').toLowerCase()];
-    return (sa==null?5:sa)-(sb==null?5:sb)||String(a.id).localeCompare(String(b.id))});
-  const active=stories.filter(s=>!['done','published'].includes((s.status||'').toLowerCase()));
-  const failed=stories.filter(s=>(s.status||'').toLowerCase()==='failed').length;
-  $('queueNote').textContent=stories.length+' stories · '+active.length+' active'+(failed?' · '+failed+' failed':'');
+    const sa=STATUS_ORDER[stKey(a)];const sb=STATUS_ORDER[stKey(b)];
+    return (isUnknown(a)?9:sa==null?5:sa)-(isUnknown(b)?9:sb==null?5:sb)||String(a.id).localeCompare(String(b.id))});
+  const active=stories.filter(isActive);
+  const failed=stories.filter(s=>stKey(s)==='failed').length;
+  const idle=stories.filter(s=>stKey(s)==='idle').length;
+  const unknown=stories.filter(isUnknown).length;
+  $('queueNote').textContent=stories.length+' stories · '+active.length+' active'+(failed?' · '+failed+' failed':'')+(idle?' · '+idle+' idle':'')+(unknown?' · '+unknown+' status unknown':'');
   const rows=(detail?stories:active);
-  let html='<div class="scrollwrap"><table class="qt"><tr><th>Line</th><th>Status</th><th>ETA</th><th>Story</th><th>ID</th><th>Note</th></tr>';
-  if(!rows.length)html+='<tr><td colspan="6" class="dim">Nothing in the queue right now.</td></tr>';
-  rows.forEach(s=>html+=storyRow(s,detail));
+  const cols={line:rows.some(s=>LINES.includes(s.worker)),eta:rows.some(etaOk),id:rows.some(s=>s.id)};
+  let html='<div class="scrollwrap"><table class="qt'+(cols.line?'':' noline')+(cols.eta?'':' noeta')+(cols.id?'':' noid')+'"><tr><th class="c-line">Line</th><th>Status</th><th class="c-eta">ETA</th><th>Story</th><th class="c-id">ID</th><th>Note</th></tr>';
+  if(!rows.length)html+='<tr><td colspan="6" class="dim">Nothing active in the queue right now.'+(unknown?' '+unknown+' stories have no status yet (open the detail to see them).':'')+'</td></tr>';
+  rows.forEach(s=>html+=storyRow(s,detail,cols));
+  if(!detail&&unknown)html+='<tr><td colspan="6" class="dim" style="padding-top:8px">+ '+unknown+' with no status recorded (not counted as active). Open the detail to see them.</td></tr>';
   html+='</table></div>';
   el.innerHTML=html;
 }
@@ -618,12 +659,12 @@ function buildAlerts(){
   const out=[];
   if(S.prod){
     const _bt=S.prod.beat_at||S.prod.updated_at;const mins=(Date.now()-new Date(_bt).getTime())/6e4;
-    if(mins>15)out.push({sev:'warn',text:'Production feed has not been confirmed current for '+ago(_bt)+'. The upkeep agent checks every 10 min, so this may be stale.',at:_bt});
+    if(mins>15)out.push({sev:'warn',text:'Production feed last confirmed '+ago(_bt)+'. The upkeep agent should confirm it every 10 minutes, so it may be out of date.',at:_bt});
     (S.prod.lines||[]).forEach(l=>{if(l.strikes>0)out.push({sev:'err',text:l.worker+': '+l.strikes+' strike'+(l.strikes>1?'s':'')+' on the current job.',at:l.updatedAt})});
   }else if(S.prodErr)out.push({sev:'err',text:'Production feed could not be loaded ('+S.prodErr+').'});
   PLATFORMS.forEach(p=>{const h=platHealth(p);
     if(h.state==='down')out.push({sev:'err',text:p.name+' hourly read failed at the last check. Shown numbers are the last good read.',at:h.at});
-    else if(h.state==='stale')out.push({sev:'warn',text:p.name+' numbers are '+h.label+'.',at:h.at})});
+    else if(h.state==='stale')out.push({sev:'warn',text:p.name+' numbers are out of date, last read '+ago(h.at)+'.',at:h.at})});
   if(S.signins&&Array.isArray(S.signins.signins)){
     const day=Date.now()-24*36e5;
     const recent=S.signins.signins.filter(s=>{const t=new Date(s.at||s.ts||s.time||s.date||0);return !isNaN(t)&&t.getTime()>day});
