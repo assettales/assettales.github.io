@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "videos": [
+    {
+      "id": "6m5s0mDoUd8",
+      "title": "Michelin's Flytrap: The Tyre That Changed the Road",
+      "company": "Michelin",
+      "slug": "michelin",
+      "published": "2026-12-15T00:00:33+00:00",
+      "summary": "In the late 1930s, tyres wore out fast: their sidewalls heated up until they gave out. Michelin engineer Marius Mignol rebuilt the tyre, and Michelin's own engineers nicknamed the new design the Flytrap. Michelin patented the radial tyre in 1946, and the design went on to take over the road.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=6m5s0mDoUd8",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7719211993605049621",
+        "instagram": "https://www.instagram.com/reel/Dg8sSZLz2AP/",
+        "x": "https://x.com/assettales/status/2132626695156871291",
+        "facebook": "https://www.facebook.com/reel/1803016070787931"
+      }
+    },
     {
       "id": "VL0wAVhyMJI",
       "title": "BIC: Every Pen in This Jar Writes for 2 Kilometres",
@@ -11,7 +26,8 @@
       "platforms": {
         "youtube": "https://www.youtube.com/watch?v=VL0wAVhyMJI",
         "tiktok": "https://www.tiktok.com/@assettales/video/7718849740460330241",
-        "instagram": "https://www.instagram.com/reel/Dg6z2ojqCkm/"
+        "instagram": "https://www.instagram.com/reel/Dg6z2ojqCkm/",
+        "facebook": "https://www.facebook.com/reel/1483865449821298"
       }
     },
     {
@@ -40,7 +56,8 @@
         "youtube": "https://www.youtube.com/watch?v=wPSUDOYARf0",
         "tiktok": "https://www.tiktok.com/@assettales/video/7717653670686510354",
         "instagram": "https://www.instagram.com/reel/DgyePMvq_XT/",
-        "x": "https://x.com/assettales/status/2131139391250641184"
+        "x": "https://x.com/assettales/status/2131139391250641184",
+        "facebook": "https://www.facebook.com/reel/2444960675910797"
       }
     },
     {
@@ -54,7 +71,8 @@
         "youtube": "https://www.youtube.com/watch?v=07PBo7_RLX0",
         "tiktok": "https://www.tiktok.com/@assettales/video/7717652344686562568",
         "instagram": "https://www.instagram.com/reel/Dgxo3ehq39w/",
-        "x": "https://x.com/assettales/status/2131056359550718286"
+        "x": "https://x.com/assettales/status/2131056359550718286",
+        "facebook": "https://www.facebook.com/reel/1235646395803703"
       }
     },
     {
@@ -113,7 +131,8 @@
         "youtube": "https://www.youtube.com/watch?v=G31iMjCrBak",
         "tiktok": "https://www.tiktok.com/@assettales/video/7716934838518844679",
         "instagram": "https://www.instagram.com/reel/DgsfYYuK3kZ/",
-        "x": "https://x.com/assettales/status/2130435350720069844"
+        "x": "https://x.com/assettales/status/2130435350720069844",
+        "facebook": "https://www.facebook.com/reel/3762621123887686"
       }
     },
     {
@@ -127,7 +146,8 @@
         "youtube": "https://www.youtube.com/watch?v=u-toR_B-G-o",
         "tiktok": "https://www.tiktok.com/@assettales/video/7716709808476294452",
         "instagram": "https://www.instagram.com/reel/DgqvxfJKNHM/",
-        "x": "https://x.com/assettales/status/2130052230405353792"
+        "x": "https://x.com/assettales/status/2130052230405353792",
+        "facebook": "https://www.facebook.com/reel/1494520319273263"
       }
     },
     {
@@ -154,7 +174,8 @@
       "platforms": {
         "youtube": "https://www.youtube.com/watch?v=5ENZTB77tcg",
         "instagram": "https://www.instagram.com/reel/DgoLjuQqPcs/",
-        "x": "https://x.com/assettales/status/2129689840178397253"
+        "x": "https://x.com/assettales/status/2129689840178397253",
+        "facebook": "https://www.facebook.com/reel/3068349670192104"
       }
     },
     {
@@ -167,7 +188,8 @@
       "platforms": {
         "youtube": "https://www.youtube.com/watch?v=4AjD3-Q32Q8",
         "instagram": "https://www.instagram.com/reel/DgnXEwjqUac/",
-        "x": "https://x.com/assettales/status/2129621897042133058"
+        "x": "https://x.com/assettales/status/2129621897042133058",
+        "facebook": "https://www.facebook.com/reel/1137545235811383"
       }
     },
     {
@@ -179,7 +201,8 @@
       "summary": "Toys \"R\" Us began in 1948 as a baby furniture shop. After a $6.6 billion buyout it paid about $400 million a year in interest, and in 2018 it closed every US store.",
       "platforms": {
         "youtube": "https://www.youtube.com/watch?v=mk_YWF6iQPQ",
-        "x": "https://x.com/assettales/status/2127483847835332930"
+        "x": "https://x.com/assettales/status/2127483847835332930",
+        "facebook": "https://www.facebook.com/reel/972778892349317"
       }
     }
   ]
