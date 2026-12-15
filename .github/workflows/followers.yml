@@ -68,7 +68,7 @@ jobs:
               if int(it["statistics"].get("videoCount", "0")) == 0:
                   return []
               pl = it["contentDetails"]["relatedPlaylists"]["uploads"]
-              j = json.loads(get("https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=2&playlistId=" + pl + "&key=" + k))
+              j = json.loads(get("https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=" + pl + "&key=" + k))
               ids = [x["contentDetails"]["videoId"] for x in j.get("items", [])]
               if not ids:
                   return []
@@ -82,7 +82,7 @@ jobs:
                           o[a] = int(s[b])
                   out.append(o)
               out.sort(key=lambda o: o["publishedAt"], reverse=True)
-              return out[:2]
+              return out[:50]
           def tkvideos():
               ids = []
               try:
@@ -92,7 +92,7 @@ jobs:
               if not ids:
                   ids = ["7714049620132793618"]
               items = []
-              for vid in ids[:12]:
+              for vid in ids[:20]:
                   try:
                       h = get("https://www.tiktok.com/@assettales/video/" + vid)
                       m = re.search(r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', h, re.S)
@@ -106,7 +106,7 @@ jobs:
                   return None
               items.sort(key=lambda t: t[0], reverse=True)
               out = []
-              for ct, vid, it, st in items[:2]:
+              for ct, vid, it, st in items[:20]:
                   v = {"id": vid, "title": (it.get("desc") or "")[:120], "url": "https://www.tiktok.com/@assettales/video/" + vid}
                   if ct:
                       v["publishedAt"] = datetime.datetime.fromtimestamp(ct, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
