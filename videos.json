@@ -1,6 +1,50 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "videos": [
+    {
+      "id": "bM1a6jeoJI0",
+      "title": "Nikon D850: The Camera That Did Both",
+      "company": "Nikon",
+      "slug": "nikon",
+      "published": "2026-12-16T16:30:15+00:00",
+      "summary": "Nikon built the D850 to capture fine detail without giving up speed. Strong D850 sales helped lift sales of its high-end cameras.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=bM1a6jeoJI0",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7719444993424903430",
+        "instagram": "https://www.instagram.com/reel/DhBCYlxFlBD/",
+        "facebook": "https://www.facebook.com/reel/1550723413781567"
+      }
+    },
+    {
+      "id": "xzJjlfXL1u4",
+      "title": "BlackBerry: The Keyboard That Lost the World",
+      "company": "BlackBerry",
+      "slug": "blackberry",
+      "published": "2026-12-16T00:00:38+00:00",
+      "summary": "In January 2010, 43% of American smartphones were BlackBerry. By November 2012, that share had fallen to just 7%. The company that taught the world to type on the go was beaten by a piece of glass.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=xzJjlfXL1u4",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7719235959493020949",
+        "instagram": "https://www.instagram.com/reel/Dg_RCIewyBK/",
+        "x": "https://x.com/assettales/status/2132989080816247082",
+        "facebook": "https://www.facebook.com/reel/1728866775449565"
+      }
+    },
+    {
+      "id": "VfD_JB_z5OY",
+      "title": "Dyson: 5,127 Prototypes Before the Bagless Vacuum",
+      "company": "Dyson",
+      "slug": "dyson",
+      "published": "2026-12-15T16:30:21+00:00",
+      "summary": "It took 5,127 prototypes. In 1978, James Dyson's new vacuum kept losing suction as its bag clogged. Then he saw a sawmill using a giant cyclone to rip sawdust out of the air.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=VfD_JB_z5OY",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7719217115747601685",
+        "instagram": "https://www.instagram.com/p/Dg-dod0u2Hz/",
+        "x": "https://x.com/assettales/status/2132875834742759543",
+        "facebook": "https://www.facebook.com/reel/1471782818376865"
+      }
+    },
     {
       "id": "6m5s0mDoUd8",
       "title": "Michelin's Flytrap: The Tyre That Changed the Road",
@@ -27,6 +71,7 @@
         "youtube": "https://www.youtube.com/watch?v=VL0wAVhyMJI",
         "tiktok": "https://www.tiktok.com/@assettales/video/7718849740460330241",
         "instagram": "https://www.instagram.com/reel/Dg6z2ojqCkm/",
+        "x": "https://x.com/assettales/status/2133238222419542257",
         "facebook": "https://www.facebook.com/reel/1483865449821298"
       }
     },
@@ -161,7 +206,8 @@
         "youtube": "https://www.youtube.com/watch?v=B4ZIwL6cRG8",
         "tiktok": "https://www.tiktok.com/@assettales/video/7716623575381232897",
         "instagram": "https://www.instagram.com/reel/Dgp6luNqiIU/",
-        "x": "https://x.com/assettales/status/2129969193269264890"
+        "x": "https://x.com/assettales/status/2129969193269264890",
+        "facebook": "https://www.facebook.com/reel/2094630317738720"
       }
     },
     {
