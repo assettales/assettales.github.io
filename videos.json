@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-17T17:12:34Z",
   "videos": [
     {
       "id": "bM1a6jeoJI0",
@@ -12,6 +12,7 @@
         "youtube": "https://www.youtube.com/watch?v=bM1a6jeoJI0",
         "tiktok": "https://www.tiktok.com/@assettales/video/7719444993424903430",
         "instagram": "https://www.instagram.com/reel/DhBCYlxFlBD/",
+        "x": "https://x.com/assettales/status/2133600610935325039",
         "facebook": "https://www.facebook.com/reel/1550723413781567"
       }
     },
@@ -78,7 +79,7 @@
     {
       "id": "ebztJ9vj7bI",
       "title": "McDonald's Fired Its Own Carhops (1948)",
-      "company": "McDonald’s",
+      "company": "McDonald\u2019s",
       "slug": "mcdonalds",
       "published": "2026-12-12T16:27:20+00:00",
       "summary": "In 1948 the McDonald brothers closed for three months, let go all 20 carhops and turned the kitchen into an assembly line: 15-cent burgers in 30 seconds.",
@@ -243,7 +244,7 @@
     {
       "id": "mk_YWF6iQPQ",
       "title": "Toys \"R\" Us Paid $400M a Year in Debt Interest, Then Closed",
-      "company": "Toys “R” Us",
+      "company": "Toys \u201cR\u201d Us",
       "slug": "toys-r-us",
       "published": "2026-11-30T19:28:57+00:00",
       "summary": "Toys \"R\" Us began in 1948 as a baby furniture shop. After a $6.6 billion buyout it paid about $400 million a year in interest, and in 2018 it closed every US store.",
