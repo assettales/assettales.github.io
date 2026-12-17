@@ -1,9 +1,9 @@
 {
-  "versionName": "3.8",
-  "versionCode": 23,
+  "versionName": "3.9",
+  "versionCode": 24,
   "minSupported": "1.9",
-  "apkUrl": "https://assettales.github.io/app/assettales-3.8.apk",
-  "notes": "Fixes the update checker getting stuck on some networks: it now times out cleanly, shows the real result in Settings, and falls back to a second download host. Editing sends changes with your sign-in; pending edits are marked until they apply.",
-  "sha256": "a1db89f57c6b0d9d193efcd181662f38b551cee683145cb9b4ac06733aea2158",
-  "bytes": 238525
+  "apkUrl": "https://assettales.github.io/app/assettales-3.9.apk",
+  "notes": "Adds the live 3D Manhattan HQ dashboard with a Classic view toggle, plus stricter SHA-256 update verification.",
+  "sha256": "2fc3e44d7f22d86cfd9fb073b0a407fbb8133588960bf2c44168089fa1cdb138",
+  "bytes": 54057
 }
