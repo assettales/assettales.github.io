@@ -1,9 +1,9 @@
 {
-  "versionName": "3.10",
-  "versionCode": 25,
+  "versionName": "3.11",
+  "versionCode": 26,
   "minSupported": "1.9",
-  "apkUrl": "https://assettales.github.io/app/assettales-3.10.apk",
-  "notes": "Built-in browser bar (Back, Forward, Refresh, HQ, URL/search bar, Settings), fixed blank screen on Auth0 dashboard (Chrome UA, callback params preserved, renderer-crash recovery), download confirmation prompt, dead Classic button removed.",
-  "sha256": "5e103ab33ee92c9048d1628fc549a2d419288c9f30a63df3faf554c9256ec662",
-  "bytes": 57954
+  "apkUrl": "https://assettales.github.io/app/assettales-3.11.apk",
+  "notes": "Restores the native AssetTales dashboard, adds Browser & Diagnostics, and adds 1-tap Install Browser for AssetTales Browser v1.0 (so Grok Bot can open a real browser on your phone).",
+  "sha256": "cbc43baf9998c1627cc654df700da594391b308e7154525384f8d6c469e17075",
+  "bytes": 250671
 }
