@@ -1,9 +1,9 @@
 {
-  "versionName": "3.9",
-  "versionCode": 24,
+  "versionName": "3.10",
+  "versionCode": 25,
   "minSupported": "1.9",
-  "apkUrl": "https://assettales.github.io/app/assettales-3.9.apk",
-  "notes": "Adds the live 3D Manhattan HQ dashboard with a Classic view toggle, plus stricter SHA-256 update verification.",
-  "sha256": "2fc3e44d7f22d86cfd9fb073b0a407fbb8133588960bf2c44168089fa1cdb138",
-  "bytes": 54057
+  "apkUrl": "https://assettales.github.io/app/assettales-3.10.apk",
+  "notes": "Built-in browser bar (Back, Forward, Refresh, HQ, URL/search bar, Settings), fixed blank screen on Auth0 dashboard (Chrome UA, callback params preserved, renderer-crash recovery), download confirmation prompt, dead Classic button removed.",
+  "sha256": "5e103ab33ee92c9048d1628fc549a2d419288c9f30a63df3faf554c9256ec662",
+  "bytes": 57954
 }
