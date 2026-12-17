@@ -1,0 +1,121 @@
+{
+  "asOf": "Thu 17 Dec 2026, 7:26 am Israel time",
+  "waiting": [
+    {
+      "id": "apple",
+      "title": "Apple & NeXT",
+      "stage": "Scheduled",
+      "slot": "Thu 17 Dec · 6:30 pm Israel time",
+      "series": "",
+      "link": "https://youtu.be/MRlVihXFITI",
+      "next": "3 Poster & Captions publishes it at the slot. Once live, 4 Website & SEO adds the story page and its book, Steve Jobs by Walter Isaacson.",
+      "place": "table"
+    },
+    {
+      "id": "dhl",
+      "title": "DHL",
+      "stage": "Scheduled",
+      "slot": "Fri 18 Dec · 1:30 pm Israel time",
+      "series": "",
+      "link": null,
+      "next": "3 Poster & Captions publishes it at the slot.",
+      "place": "table"
+    },
+    {
+      "id": "post-it",
+      "title": "Post-it",
+      "stage": "Scheduled",
+      "slot": "Sun 20 Dec · 6:30 pm Israel time",
+      "series": "",
+      "link": null,
+      "next": "3 Poster & Captions publishes it at the slot.",
+      "place": "table"
+    },
+    {
+      "id": "play-doh",
+      "title": "Play-Doh",
+      "stage": "Scheduled",
+      "slot": "Fri 18 Dec · 2:00 am Israel time",
+      "series": "Accidental Inventions",
+      "link": null,
+      "next": "Finished by 2a Video Maker (“PLAY-DOH CLEANED WALLS”, 38.6 s) and handed to 3 Poster & Captions for the Fri 2:00 am Israel slot.",
+      "place": "poster"
+    },
+    {
+      "id": "nokia",
+      "title": "Nokia",
+      "stage": "In production",
+      "slot": "Fri 18 Dec · 3:30 pm Israel time",
+      "series": "Fallen Giants",
+      "link": null,
+      "next": "2a Video Maker is building the cut from the 101-word (~38 s) script.",
+      "place": "studio"
+    },
+    {
+      "id": "nintendo",
+      "title": "Nintendo",
+      "stage": "Script buffer",
+      "slot": "Not slotted yet",
+      "series": "Comeback Kings",
+      "link": null,
+      "next": "Held as #3 in the rolling script buffer (104 words, ~39 s).",
+      "place": "research"
+    }
+  ],
+  "approvals": [
+    {
+      "title": "TikTok mobile region & local traffic routing",
+      "detail": "Confirm the pending United States region prompt in the TikTok mobile app (web doesn’t allow it), and optionally turn on “Route Bot’s traffic through this computer” (Settings → Permissions) so TikTok stops seeing a cloud IP."
+    }
+  ],
+  "completedToday": [
+    "TikTok Support ticket is being submitted.",
+    "Music & captions stay as they are.",
+    "Website Facebook Follow button approved.",
+    "Fiverr routine replies approved."
+  ],
+  "bots": [
+    {
+      "id": "ceo",
+      "name": "Asset Tales CEO",
+      "room": "CEO Corner Office",
+      "focus": "Keeping every posting slot filled, starting with Apple & NeXT tonight."
+    },
+    {
+      "id": "research",
+      "name": "1 Research, Trends & Script",
+      "room": "Research Room",
+      "focus": "Play-Doh, Nokia and Nintendo scripts are done; the trend scan is paused until Mon 21 Dec."
+    },
+    {
+      "id": "video",
+      "name": "2a Video Maker",
+      "room": "Video Team Studio",
+      "focus": "Play-Doh is finished and handed to 3 Poster & Captions; now producing Nokia (due before Shabbat)."
+    },
+    {
+      "id": "motion",
+      "name": "2b Motion Video Editor",
+      "room": "Video Team Studio",
+      "focus": "On standby."
+    },
+    {
+      "id": "poster",
+      "name": "3 Poster & Captions",
+      "room": "Publishing & Web Suite",
+      "focus": "Apple & NeXT, DHL and Post-it are scheduled; Play-Doh (finished) is handed over for Fri 2:00 am."
+    },
+    {
+      "id": "web",
+      "name": "4 Website & SEO",
+      "room": "Publishing & Web Suite",
+      "focus": "17 stories and 9 books are live on the site."
+    },
+    {
+      "id": "ext",
+      "name": "externel maneger",
+      "room": "External & Revenue Office",
+      "focus": "Watching Fiverr email alerts."
+    }
+  ]
+}

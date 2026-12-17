@@ -28,15 +28,15 @@ type Hit = { id: string; poly: [number, number][] | null; rect: Rect | null };
 type Book = { t: string; u: string };
 type Posted = { slug: string; company: string; title: string; yt: string; summary: string; books: Book[] };
 type Stage = "Scheduled" | "In production" | "Script buffer";
-type Place = "table" | "research" | "studio";
+type Place = "table" | "research" | "studio" | "poster";
 type Waiting = { id: string; title: string; stage: Stage; slot: string; series: string; link: string | null; next: string; place: Place };
 type Approval = { title: string; detail: string };
 type BotT = { id: string; name: string; short: string; room: string; role: string; focus: string; col: RGB; eye: RGB; dx: number; dz: number; hx: number; mons: [number, number][]; screen: string; lamp: boolean };
 
 const AMZ = "https://www.amazon.com/dp/";
 const TAG = "?tag=assettales-20";
-const DATA: { asOf: string; posted: Posted[]; waiting: Waiting[]; approvals: Approval[]; bots: BotT[] } = {
-  asOf: "Thu 17 Dec 2026, 7:10 am Israel time",
+const DATA: { asOf: string; posted: Posted[]; waiting: Waiting[]; approvals: Approval[]; completedToday: string[]; bots: BotT[] } = {
+  asOf: "Thu 17 Dec 2026, 7:26 am Israel time",
   posted: [
     { slug: "nikon", company: "Nikon", title: "Nikon D850: The Camera That Did Both", yt: "bM1a6jeoJI0", summary: "Nikon built the D850 to capture fine detail without giving up speed.", books: [] },
     { slug: "blackberry", company: "BlackBerry", title: "BlackBerry: The Keyboard That Lost the World", yt: "xzJjlfXL1u4", summary: "In January 2010, 43% of American smartphones were BlackBerry.", books: [{ t: "Losing the Signal", u: AMZ + "1250060176" + TAG }] },
@@ -60,17 +60,25 @@ const DATA: { asOf: string; posted: Posted[]; waiting: Waiting[]; approvals: App
     { id: "apple", title: "Apple & NeXT", stage: "Scheduled", slot: "Thu 17 Dec \u00B7 6:30 pm Israel time", series: "", link: "https://youtu.be/MRlVihXFITI", next: "3 Poster & Captions publishes it at the slot. Once live, 4 Website & SEO adds the story page and its book, Steve Jobs by Walter Isaacson.", place: "table" },
     { id: "dhl", title: "DHL", stage: "Scheduled", slot: "Fri 18 Dec \u00B7 1:30 pm Israel time", series: "", link: null, next: "3 Poster & Captions publishes it at the slot.", place: "table" },
     { id: "post-it", title: "Post-it", stage: "Scheduled", slot: "Sun 20 Dec \u00B7 6:30 pm Israel time", series: "", link: null, next: "3 Poster & Captions publishes it at the slot.", place: "table" },
-    { id: "play-doh", title: "Play-Doh", stage: "In production", slot: "Fri 18 Dec \u00B7 2:00 am Israel time", series: "Accidental Inventions", link: null, next: "2a Video Maker is building the cut from the 97-word (~36 s) script.", place: "studio" },
+    { id: "play-doh", title: "Play-Doh", stage: "Scheduled", slot: "Fri 18 Dec \u00B7 2:00 am Israel time", series: "Accidental Inventions", link: null, next: "Finished by 2a Video Maker (\u201CPLAY-DOH CLEANED WALLS\u201D, 38.6 s) and handed to 3 Poster & Captions for the Fri 2:00 am Israel slot.", place: "poster" },
     { id: "nokia", title: "Nokia", stage: "In production", slot: "Fri 18 Dec \u00B7 3:30 pm Israel time", series: "Fallen Giants", link: null, next: "2a Video Maker is building the cut from the 101-word (~38 s) script.", place: "studio" },
     { id: "nintendo", title: "Nintendo", stage: "Script buffer", slot: "Not slotted yet", series: "Comeback Kings", link: null, next: "Held as #3 in the rolling script buffer (104 words, ~39 s).", place: "research" },
   ],
-  approvals: [],
+  approvals: [
+    { title: "TikTok mobile region & local traffic routing", detail: "Confirm the pending United States region prompt in the TikTok mobile app (web doesn\u2019t allow it), and optionally turn on \u201CRoute Bot\u2019s traffic through this computer\u201D (Settings \u2192 Permissions) so TikTok stops seeing a cloud IP." },
+  ],
+  completedToday: [
+    "TikTok Support ticket is being submitted.",
+    "Music & captions stay as they are.",
+    "Website Facebook Follow button approved.",
+    "Fiverr routine replies approved.",
+  ],
   bots: [
     { id: "ceo", name: "Asset Tales CEO", short: "Asset Tales CEO", room: "CEO Corner Office", role: "Runs the team, reviews every video before it goes out, and forwards anything that needs Shloime to Google Chat.", focus: "Keeping every posting slot filled, starting with Apple & NeXT tonight.", col: [196, 150, 62], eye: [255, 200, 110], dx: 8.5, dz: -4.2, hx: 1.2, mons: [[7.9, 0.8]], screen: "ceo", lamp: true },
     { id: "research", name: "1 Research, Trends & Script", short: "1 Research & Script", room: "Research Room", role: "Finds stories, checks sources and writes 30\u201340 s archive-first scripts.", focus: "Play-Doh, Nokia and Nintendo scripts are done; the trend scan is paused until Mon 21 Dec.", col: [64, 120, 180], eye: [120, 230, 255], dx: -8.5, dz: -4.2, hx: 1.1, mons: [[-9.05, 0.8]], screen: "research", lamp: true },
-    { id: "video", name: "2a Video Maker", short: "2a Video Maker", room: "Video Team Studio", role: "Builds each video from archival clips, voice-over and subtle music.", focus: "Producing Play-Doh (Fri 2:00 am) and Nokia (Fri 3:30 pm).", col: [200, 82, 70], eye: [120, 230, 255], dx: -9.6, dz: 3.0, hx: 1.4, mons: [[-10.55, 0.62], [-9.88, 0.62]], screen: "timeline", lamp: false },
+    { id: "video", name: "2a Video Maker", short: "2a Video Maker", room: "Video Team Studio", role: "Builds each video from archival clips, voice-over and subtle music.", focus: "Play-Doh is finished and handed to 3 Poster & Captions; now producing Nokia (due before Shabbat).", col: [200, 82, 70], eye: [120, 230, 255], dx: -9.6, dz: 3.0, hx: 1.4, mons: [[-10.55, 0.62], [-9.88, 0.62]], screen: "timeline", lamp: false },
     { id: "motion", name: "2b Motion Video Editor", short: "2b Motion Editor", room: "Video Team Studio", role: "Motion editing, and paid Fiverr video orders handed over by externel maneger.", focus: "On standby.", col: [150, 92, 170], eye: [190, 170, 255], dx: -8.2, dz: 6.6, hx: 1.1, mons: [[-8.75, 0.8]], screen: "standby", lamp: false },
-    { id: "poster", name: "3 Poster & Captions", short: "3 Poster & Captions", room: "Publishing & Web Suite", role: "Writes captions and posts or schedules every video on every account.", focus: "Apple & NeXT, DHL and Post-it are scheduled.", col: [52, 160, 140], eye: [140, 255, 220], dx: -2.4, dz: 5.4, hx: 1.1, mons: [[-2.95, 0.8]], screen: "schedule", lamp: false },
+    { id: "poster", name: "3 Poster & Captions", short: "3 Poster & Captions", room: "Publishing & Web Suite", role: "Writes captions and posts or schedules every video on every account.", focus: "Apple & NeXT, DHL and Post-it are scheduled; Play-Doh (finished) is handed over for Fri 2:00 am.", col: [52, 160, 140], eye: [140, 255, 220], dx: -2.4, dz: 5.4, hx: 1.1, mons: [[-2.95, 0.8]], screen: "schedule", lamp: false },
     { id: "web", name: "4 Website & SEO", short: "4 Website & SEO", room: "Publishing & Web Suite", role: "Runs assettales.github.io and adds each new story with its matching assettales-20 book once it goes live.", focus: "17 stories and 9 books are live on the site.", col: [90, 110, 200], eye: [120, 230, 255], dx: 2.4, dz: 5.4, hx: 1.1, mons: [[1.85, 0.8]], screen: "web", lamp: false },
     { id: "ext", name: "externel maneger", short: "externel maneger", room: "External & Revenue Office", role: "Owns the Fiverr account (assettales), screens buyers and brings side-income ideas.", focus: "Watching Fiverr email alerts.", col: [104, 160, 70], eye: [200, 255, 140], dx: 8.5, dz: 4.4, hx: 1.1, mons: [[7.95, 0.8]], screen: "fiverr", lamp: true },
   ],
@@ -88,7 +96,7 @@ const ROOMS: Room[] = [
   { id: "bay", name: "Dispatch & Loading Bay", x0: 5, x1: 12, z0: 9, z1: 14, floor: [118, 116, 112], marble: false, step: 1.5 },
 ];
 const PRESETS: Record<string, Cam> = {
-  "Full HQ": { yaw: 0.42, pitch: 0.78, dist: 50, tx: 0, ty: 0, tz: 3.5 },
+  "Full HQ": { yaw: 0.42, pitch: 0.8, dist: 60, tx: 2, ty: 0, tz: 5 },
   "Entrance": { yaw: 0.05, pitch: 0.3, dist: 14, tx: 0, ty: 1.8, tz: 10.5 },
   "Shelf Close-Up": { yaw: 0, pitch: 0.1, dist: 9, tx: 0, ty: 2.0, tz: -8.4 },
   "Table Close-Up": { yaw: 0, pitch: 0.95, dist: 8.5, tx: 0, ty: 0.9, tz: -3.4 },
@@ -97,7 +105,7 @@ const PRESETS: Record<string, Cam> = {
   "Research": { yaw: 0.45, pitch: 0.55, dist: 11, tx: -8.5, ty: 0.8, tz: -5 },
   "Video Studio": { yaw: 0.5, pitch: 0.6, dist: 12, tx: -8.6, ty: 0.8, tz: 3.6 },
   "Publishing & Revenue": { yaw: 0.15, pitch: 0.65, dist: 19, tx: 3.2, ty: 0.6, tz: 4.0 },
-  "Dispatch Bay": { yaw: 0.25, pitch: 0.42, dist: 19, tx: 6, ty: 1, tz: 13.5 },
+  "Dispatch Bay": { yaw: 0.2, pitch: 0.5, dist: 34, tx: 10, ty: 1, tz: 16 },
 };
 const TOUR = ["Entrance", "Library & Table", "Shelf Close-Up", "Table Close-Up", "CEO Office", "Research", "Video Studio", "Publishing & Revenue", "Dispatch Bay"];
 const MOODS = ["Warm Study", "Daylight", "Cinema Night"];
@@ -109,7 +117,8 @@ const MARBLE: RGB = [232, 226, 218];
 const DARKMARBLE: RGB = [36, 34, 38];
 const PAGES: RGB = [232, 220, 192];
 const BRASS: RGB = [200, 158, 74];
-const WH = 5;
+const WH = 1.2; // low outer cutaway walls
+const PH = 0.7; // low interior glass dividers
 const BRANDS: { name: string; col: RGB }[] = [{ name: "YouTube", col: [196, 22, 28] }, { name: "TikTok", col: [20, 20, 24] }, { name: "Instagram", col: [193, 53, 132] }, { name: "Facebook", col: [28, 92, 204] }, { name: "X", col: [26, 26, 30] }];
 
 let FONT = "system-ui, sans-serif";
@@ -155,23 +164,6 @@ function box(out: Item[], b: BoxSpec): void {
   out.push(P([Q(-hx, 0, -hz), Q(-hx, 0, hz), Q(-hx, h, hz), Q(-hx, h, -hz)], b.nx ?? b.col, N(-1, 0, 0), 1, bias, false, id));
 }
 
-// ---------- posted stories from /videos.json (embedded DATA.posted is the fallback) ----------
-(() => {
-  try {
-    const j: any = (window as any).__AT_VIDEOS;
-    if (!j || !Array.isArray(j.videos) || !j.videos.length) return;
-    const booksBySlug: Record<string, Book[]> = {};
-    for (const p of DATA.posted) booksBySlug[p.slug] = p.books;
-    const list: Posted[] = [];
-    for (const v of j.videos) {
-      if (!v || typeof v.slug !== "string" || !v.slug) continue;
-      const yt: string = typeof v.id === "string" && v.id ? v.id : String((v.platforms && v.platforms.youtube) || "").replace(/^.*(?:v=|shorts\/|youtu\.be\/)/, "").replace(/[?&].*$/, "");
-      list.push({ slug: v.slug, company: String(v.company || v.title || v.slug), title: String(v.title || v.company || v.slug), yt, summary: String(v.summary || ""), books: booksBySlug[v.slug] || [] });
-    }
-    if (list.length) DATA.posted = list;
-  } catch (e) { /* keep the embedded list */ }
-})();
-
 // ---------- book layout ----------
 type ShelfBook = { id: string; x0: number; w: number; y: number; h: number; col: RGB; label: string; k: number };
 type DecorBook = { x0: number; w: number; y: number; h: number; col: RGB };
@@ -180,16 +172,10 @@ const LEVELS = [0.12, 1.12, 2.12, 3.12];
 const PLAN: [number, number, number][] = [[2, 0, 5], [2, 1, 4], [1, 0, 4], [1, 1, 4]];
 const SHELF: ShelfBook[] = [];
 const DECOR: DecorBook[] = [];
-const FOCUS: Record<string, V3> = { approvals: [7.9, 1.0, -4.0] };
 function layoutShelf(): void {
   SHELF.length = 0; DECOR.length = 0;
-  for (const k of Object.keys(FOCUS)) { if (k.startsWith("p:")) delete FOCUS[k]; }
   let idx = 0; let seed = 1; const endX: Record<number, number> = {};
-  const plan: [number, number, number][] = PLAN.slice();
-  // future stories beyond the 17 planned slots go on the spare rows (level 3, then level 0)
-  for (const L of [3, 0]) for (const ci of [0, 1]) plan.push([L, ci, 6]);
-  for (const pl of plan) {
-    if (idx >= DATA.posted.length) break;
+  for (const pl of PLAN) {
     const L = pl[0], ci = pl[1]; let x = CASES[ci][0] + 0.14; const y = LEVELS[L] + 0.06;
     for (let k = 0; k < pl[2] && idx < DATA.posted.length; k++, idx++) {
       const p = DATA.posted[idx];
@@ -202,20 +188,31 @@ function layoutShelf(): void {
     let x = endX[L * 2 + ci] ?? CASES[ci][0] + 0.14; const x1 = CASES[ci][1] - 0.14 - (L === 0 || L === 3 ? 1.6 : 0); const y = LEVELS[L] + 0.06;
     while (x < x1 - 0.12) { const w = 0.16 + rnd(seed++) * 0.12; if (x + w > x1) break; DECOR.push({ x0: x, w, y, h: 0.5 + rnd(seed++) * 0.32, col: mul(SPINES[Math.floor(rnd(seed++) * SPINES.length)], 0.6) }); x += w + 0.02; }
   }
-  for (const b of SHELF) FOCUS[b.id] = [b.x0 + b.w / 2, b.y + 0.4, -8.5];
 }
 layoutShelf();
 type PlacedBook = { id: string; x: number; y: number; z: number; ang: number; k: number; col: RGB; w: Waiting; stack: boolean };
-const TB: PlacedBook[] = (() => {
-  const out: PlacedBook[] = []; let ti = 0, si = 0;
+const TB: PlacedBook[] = [];
+function layoutTable(): void {
+  const out = TB; out.length = 0; let ti = 0, si = 0;
   for (const w of DATA.waiting) {
     if (w.place === "table") { out.push({ id: "w:" + w.id, x: [-2.2, 0, 2.2][ti], y: 0.88, z: -3.4, ang: [0.1, -0.07, 0.14][ti], k: 1, col: STAGE_COL[w.stage], w, stack: true }); ti++; }
     else if (w.place === "studio") { out.push({ id: "w:" + w.id, x: [-10.55, -9.75][si], y: 0.75, z: 3.22, ang: [0.08, -0.1][si], k: 0.5, col: STAGE_COL[w.stage], w, stack: false }); si++; }
+    else if (w.place === "poster") { out.push({ id: "w:" + w.id, x: -3.75, y: 0.75, z: 5.62, ang: 0.06, k: 0.5, col: STAGE_COL[w.stage], w, stack: false }); }
     else out.push({ id: "w:" + w.id, x: -8.6, y: 0.75, z: -3.98, ang: 0.1, k: 0.55, col: STAGE_COL[w.stage], w, stack: false });
   }
-  return out;
-})();
+}
+layoutTable();
+const FOCUS: Record<string, V3> = { approvals: [7.9, 1.0, -4.0] };
+for (const b of SHELF) FOCUS[b.id] = [b.x0 + b.w / 2, b.y + 0.4, -8.5];
 for (const b of TB) FOCUS[b.id] = [b.x, b.y + 0.1, b.z];
+function layoutBooks(): void {
+  layoutShelf(); layoutTable();
+  for (const k in FOCUS) delete FOCUS[k];
+  FOCUS.approvals = [7.9, 1.0, -4.0];
+  for (const b of SHELF) FOCUS[b.id] = [b.x0 + b.w / 2, b.y + 0.4, -8.5];
+  for (const b of TB) FOCUS[b.id] = [b.x, b.y + 0.1, b.z];
+  for (const b of DATA.bots) FOCUS["b:" + b.id] = [RUN[b.id].home[0], 1.0, RUN[b.id].home[2]];
+}
 
 // ---------- simulation: walking bots, dispatch, ticker ----------
 type BotRun = { bot: BotT; home: V3; pos: V3; mode: number; path: V3[]; seg: number; wait: number; say: string; sayFrom: number; sayUntil: number; prop: RGB | null; phase: number; reply: [string, string] | null; tick: string };
@@ -248,7 +245,7 @@ function deskFront(id: string): V3 { const b = DATA.bots.find((x: BotT) => x.id 
 type Act = { bot: string; to: V3; say: string; reply: [string, string] | null; prop: RGB | null; tick: string };
 const SCRIPT: RGB = [90, 170, 255], REEL: RGB = [255, 96, 80], GOLD: RGB = [255, 206, 100], CUP: RGB = [240, 236, 226];
 const ACTS: Act[] = [
-  { bot: "research", to: deskFront("video"), say: "Play-Doh script ready!", reply: ["video", "On it!"], prop: SCRIPT, tick: "1 Research & Script handed the Play-Doh script to 2a Video Maker" },
+  { bot: "research", to: deskFront("video"), say: "Nintendo script is in the buffer!", reply: ["video", "Got it!"], prop: SCRIPT, tick: "1 Research & Script checked the Nintendo script with 2a Video Maker" },
   { bot: "ceo", to: TRAY_PT, say: "4 items for Shloime.", reply: null, prop: null, tick: "Asset Tales CEO checked the Approval Tray: 4 items wait for Shloime" },
   { bot: "video", to: TABLE_PT, say: "Cut rendered \u2014 zero AI!", reply: null, prop: REEL, tick: "2a Video Maker brought a cut to the Editorial Table" },
   { bot: "poster", to: deskFront("web"), say: "Apple & NeXT is set for 6:30 pm!", reply: ["web", "Story page and book go up once it posts."], prop: SCRIPT, tick: "3 Poster & Captions briefed 4 Website & SEO on Apple & NeXT" },
@@ -270,31 +267,57 @@ function startWalk(r: BotRun, to: V3, say: string, reply: [string, string] | nul
   r.path = [[r.home[0], 0.5, r.home[2]], a1, a2, ...mid, ...via, to]; r.seg = 0; r.mode = 1; r.say = say; r.reply = reply; r.prop = prop; r.tick = tk;
   return true;
 }
-type Disp = { on: boolean; t0: number; story: string; loaded: boolean[]; archived: boolean };
-const DISP: Disp = { on: false, t0: 0, story: "", loaded: [false, false, false, false, false], archived: false };
+type Disp = { on: boolean; t0: number; story: string; loaded: boolean[]; delivered: boolean[]; archived: boolean };
+const DISP: Disp = { on: false, t0: 0, story: "", loaded: [false, false, false, false, false], delivered: [false, false, false, false, false], archived: false };
 let NEXT_TITLE = "Apple & NeXT";
 let launchReq = false;
-let autoNext = 9, actNext = 2.5, actIdx = 0;
-function truckX(i: number, t: number): number | null {
-  if (!DISP.on) return null; const tau = t - DISP.t0 - 1.2 - i * 1.3;
-  if (tau < 0) return null; if (tau < 2.5) { const u = tau / 2.5; return -28 + 36.5 * (1 - (1 - u) * (1 - u)); }
-  if (tau < 3.4) return 8.5; if (tau < 5.6) { const u = (tau - 3.4) / 2.2; return 8.5 + 32 * u * u; } return null;
+let actNext = 2.5, actIdx = 0;
+// garage bays (parked all day), lanes, platform tower drop-offs
+const BAY_X = [13.4, 15.2, 17.0, 18.8, 20.6];
+const TOWER_X = [6.4, 10.0, 13.6, 17.2, 20.8];
+const PARK_Z = 11.5, OUT_Z = 15.6, RET_Z = 17.2, DROP_Z = 18.2, DOCK_X = 8.5;
+const TRIP = 30; // seconds per truck; trucks run strictly one after another
+type Pose = { x: number; z: number; h: number; busy: boolean; load: boolean };
+type WP = [number, number, number, number]; // time, x, z, heading (0 = +x, PI/2 = +z)
+function truckPose(i: number, t: number): Pose {
+  const park: Pose = { x: BAY_X[i], z: PARK_Z, h: Math.PI / 2, busy: false, load: false };
+  if (!DISP.on) return park;
+  const tau = t - DISP.t0 - 1 - i * TRIP;
+  if (tau <= 0 || tau >= TRIP) return park;
+  const bx = BAY_X[i], tx = TOWER_X[i];
+  const wps: WP[] = [[0, bx, PARK_Z, Math.PI / 2], [3, bx, OUT_Z, Math.PI / 2], [3.6, bx, OUT_Z, Math.PI], [7.5, DOCK_X, OUT_Z, Math.PI], [9.5, DOCK_X, OUT_Z, Math.PI], [13.5, tx, OUT_Z, 0], [14.1, tx, OUT_Z, Math.PI / 2], [15.5, tx, DROP_Z, Math.PI / 2], [17.5, tx, DROP_Z, Math.PI / 2], [18.9, tx, RET_Z, -Math.PI / 2], [19.5, tx, RET_Z, 0], [23, bx, RET_Z, 0], [23.6, bx, RET_Z, -Math.PI / 2], [28.5, bx, PARK_Z, -Math.PI / 2], [TRIP, bx, PARK_Z, Math.PI / 2]];
+  for (let k = 0; k < wps.length - 1; k++) {
+    const a = wps[k], b = wps[k + 1];
+    if (tau >= a[0] && tau <= b[0]) {
+      const u = b[0] > a[0] ? (tau - a[0]) / (b[0] - a[0]) : 1; const s = u * u * (3 - 2 * u);
+      let h = a[3]; if (Math.abs(b[1] - a[1]) > 0.01) h = b[1] > a[1] ? 0 : Math.PI;
+      return { x: a[1] + (b[1] - a[1]) * s, z: a[2] + (b[2] - a[2]) * s, h, busy: true, load: tau >= 7.5 && tau <= 9.5 };
+    }
+  }
+  return park;
+}
+function startDispatch(t: number, why: string): void {
+  if (DISP.on) return;
+  DISP.on = true; DISP.t0 = t; DISP.story = NEXT_TITLE; DISP.loaded = [false, false, false, false, false]; DISP.delivered = [false, false, false, false, false]; DISP.archived = false;
+  tick("Dispatch started (" + why + "): 3 Poster & Captions boxes " + DISP.story + " for the 5 platform trucks");
+  startWalk(RUN["poster"], DOCK_PT, "Boxing " + DISP.story + "!", null, GOLD, "");
 }
 function sim(dt: number, t: number): void {
   if (t >= actNext) {
     for (let tries = 0; tries < ACTS.length; tries++) { const a = ACTS[actIdx % ACTS.length]; actIdx++; if (startWalk(RUN[a.bot], a.to, a.say, a.reply, a.prop, a.tick)) break; }
     actNext = t + 4.2;
   }
-  if ((launchReq || t >= autoNext) && !DISP.on) {
-    launchReq = false; DISP.on = true; DISP.t0 = t; DISP.story = NEXT_TITLE; DISP.loaded = [false, false, false, false, false]; DISP.archived = false; autoNext = t + 15;
-    tick("3 Poster & Captions boxed " + DISP.story + " for the 5 platform trucks");
-    startWalk(RUN["poster"], DOCK_PT, "Boxing " + DISP.story + "!", null, GOLD, "");
-  }
+  if (launchReq) { launchReq = false; if (!DISP.on) startDispatch(t, "Launch Post"); }
   if (DISP.on) {
     const el = t - DISP.t0;
-    for (let i = 0; i < 5; i++) { const tau = el - 1.2 - i * 1.3; if (!DISP.loaded[i] && tau >= 2.7) { DISP.loaded[i] = true; tick(BRANDS[i].name + " truck picked up " + DISP.story); } }
-    if (!DISP.archived && el > 11.6) { DISP.archived = true; tick("Archive copy of " + DISP.story + " slid onto the Library bookcase"); }
-    if (el > 13) DISP.on = false;
+    for (let i = 0; i < 5; i++) {
+      const tau = el - 1 - i * TRIP;
+      if (!DISP.loaded[i] && tau >= 7.5) { DISP.loaded[i] = true; tick(BRANDS[i].name + " truck picked up " + DISP.story + " at the loading dock"); }
+      if (!DISP.delivered[i] && tau >= 15.5) { DISP.delivered[i] = true; tick(BRANDS[i].name + " truck delivered " + DISP.story + " to the " + BRANDS[i].name + " tower"); }
+    }
+    const end = 1 + 5 * TRIP;
+    if (!DISP.archived && el > end + 0.5) { DISP.archived = true; tick("Archive copy of " + DISP.story + " slid onto the Library bookcase"); }
+    if (el > end + 3.5) DISP.on = false;
   }
   for (const id in RUN) {
     const r = RUN[id];
@@ -322,7 +345,7 @@ function screen(kind: string): (c: CanvasRenderingContext2D, e: Env) => void {
     const head = (t: string, col: string) => { c.fillStyle = col; c.font = "700 11px " + FONT; c.fillText(t, 8, 7); };
     const line = (t: string, y: number) => { c.fillStyle = "#cfe3ff"; fit(c, t, 128, 10, 500); c.fillText(t, 8, y); };
     if (kind === "timeline" || kind === "standby") {
-      head(kind === "timeline" ? "TIMELINE \u00B7 PLAY-DOH" : "STANDBY", kind === "timeline" ? "#ffd27a" : "#b9a6ff");
+      head(kind === "timeline" ? "TIMELINE \u00B7 NOKIA" : "STANDBY", kind === "timeline" ? "#ffd27a" : "#b9a6ff");
       const cols = ["#e0644f", "#4fa3e0", "#6fd0a0"];
       for (let r = 0; r < 3; r++) for (let k = 0; k < 5; k++) { c.fillStyle = cols[r]; c.globalAlpha = kind === "timeline" ? 0.85 : 0.3; c.fillRect(8 + k * 26 + (r * 7) % 13, 28 + r * 16, 20 - ((k + r) % 3) * 4, 11); }
       c.globalAlpha = 1; if (kind === "timeline") { c.fillStyle = "#ffffff"; c.fillRect(8 + ((e.t * 22) % 128), 24, 1.5, 54); }
@@ -456,7 +479,8 @@ function buildScene(): { bg: Item[]; st: Item[] } {
   const bg: Item[] = []; const st: Item[] = [];
   bg.push(P([[-34, -0.02, 14], [36, -0.02, 14], [36, -0.02, 14.8], [-34, -0.02, 14.8]], [150, 146, 140], [0, 1, 0]));
   bg.push(P([[-34, -0.03, 14.8], [36, -0.03, 14.8], [36, -0.03, 18], [-34, -0.03, 18]], [46, 46, 50], [0, 1, 0]));
-  for (let x = -34; x < 36; x += 2.4) bg.push({ k: 3, a: [x, -0.01, 16.4], b: [x + 1.2, -0.01, 16.4], col: "rgba(240,210,120,0.8)", w: 2, bias: 0 });
+  bg.push(P([[-34, -0.02, 18], [36, -0.02, 18], [36, -0.02, 24], [-34, -0.02, 24]], [150, 146, 140], [0, 1, 0]));
+  bg.push({ k: 3, a: [-34, -0.01, 16.4], b: [36, -0.01, 16.4], col: "rgba(240,210,120,0.8)", w: 2, bias: 0 });
   for (const r of ROOMS) {
     bg.push(P([[r.x0, 0, r.z0], [r.x1, 0, r.z0], [r.x1, 0, r.z1], [r.x0, 0, r.z1]], r.floor, [0, 1, 0]));
     const lc = r.marble ? "rgba(0,0,0,0.07)" : "rgba(0,0,0,0.2)";
@@ -489,22 +513,45 @@ function buildScene(): { bg: Item[]; st: Item[] } {
     const g = c.createRadialGradient(50, 50, 0, 50, 50, 50); g.addColorStop(0, ["rgba(255,196,120,0.34)", "rgba(255,240,210,0.08)", "rgba(255,186,100,0.45)"][e.mood]); g.addColorStop(1, "rgba(255,196,120,0)");
     c.globalCompositeOperation = e.mood === 1 ? "source-over" : "lighter"; c.fillStyle = g; c.fillRect(0, 0, 100, 100); c.globalCompositeOperation = "source-over";
   } });
-  const sky = (o: V3, u: V3, n: V3, len: number, seed: number, empire: boolean) => bg.push({ k: 2, o, u, v: [0, -WH, 0], W: Math.round(len * 80), H: 400, n, bias: 0, minPx: 4, render: (c: CanvasRenderingContext2D, e: Env) => {
-    c.drawImage(skyCanvas(seed, len, e.mood, empire), 0, 0);
-    if (e.mood !== 1) for (let k = 0; k < 10; k++) { const on = Math.sin(e.t * (0.7 + rnd(k + seed) * 1.3) + k * 2) > 0.55; if (on) { c.fillStyle = "rgba(255,246,220,0.95)"; c.fillRect(rnd(k * 5 + seed) * len * 80, 200 + rnd(k * 9 + seed) * 180, 4, 5); } }
-  } });
-  sky([-12, WH, -8.99], [7, 0, 0], [0, 0, 1], 7, 1, false);
-  sky([5, WH, -8.99], [7, 0, 0], [0, 0, 1], 7, 2, true);
-  sky([-11.99, WH, -1], [0, 0, -8], [1, 0, 0], 8, 3, false);
-  sky([11.99, WH, -9], [0, 0, 6], [-1, 0, 0], 6, 4, false);
-  sky([11.99, WH, -3], [0, 0, 6], [-1, 0, 0], 6, 5, true);
-  sky([11.99, WH, 3], [0, 0, 6], [-1, 0, 0], 6, 6, false);
-  sky([-4.99, WH, 14], [0, 0, -5], [1, 0, 0], 5, 7, false);
-  sky([-5, WH, 8.99], [-7, 0, 0], [0, 0, -1], 7, 8, false);
-  sky([12, WH, 8.99], [-7, 0, 0], [0, 0, -1], 7, 9, false);
+  const sky = (o: V3, u: V3, n: V3, len: number, seed: number, empire: boolean) => {
+    const cols = Math.max(1, Math.round(len));
+    for (let q = 0; q < cols; q++) {
+      const f0 = q / cols, f1 = (q + 1) / cols; const W = Math.round(len * 80 / cols);
+      bg.push({ k: 2, o: [o[0] + u[0] * f0, o[1], o[2] + u[2] * f0], u: [u[0] / cols, 0, u[2] / cols], v: [0, -7, 0], W, H: 400, n, bias: 0, minPx: 2, render: (c: CanvasRenderingContext2D, e: Env) => {
+        const img = skyCanvas(seed, len, e.mood, empire); const sw = img.width / cols;
+        c.drawImage(img, q * sw, 0, sw, img.height, 0, 0, W, 400);
+        if (e.mood !== 1) for (let k = 0; k < 3; k++) { const on = Math.sin(e.t * (0.7 + rnd(k + q + seed) * 1.3) + k * 2) > 0.55; if (on) { c.fillStyle = "rgba(255,246,220,0.95)"; c.fillRect(rnd(k * 5 + q + seed) * W, 200 + rnd(k * 9 + q + seed) * 180, 2, 5); } }
+      } });
+    }
+  };
+  sky([-27, 7, -17], [54, 0, 0], [0, 0, 1], 54, 1, true);
+  sky([-27, 7, 3], [0, 0, -20], [1, 0, 0], 20, 3, false);
+  sky([27, 7, -17], [0, 0, 20], [-1, 0, 0], 20, 5, true);
+  // low outer cutaway walls with skyline glass band and brass rail
+  const outer = (a: [number, number], b: [number, number], n: V3, seed: number) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]); const cols = Math.max(1, Math.round(len));
+    for (let q = 0; q < cols; q++) {
+      const f0 = q / cols, f1 = (q + 1) / cols;
+      const p0: [number, number] = [a[0] + (b[0] - a[0]) * f0, a[1] + (b[1] - a[1]) * f0], p1: [number, number] = [a[0] + (b[0] - a[0]) * f1, a[1] + (b[1] - a[1]) * f1];
+      bg.push(P([[p0[0], 0, p0[1]], [p1[0], 0, p1[1]], [p1[0], WH, p1[1]], [p0[0], WH, p0[1]]], [196, 214, 224], n, 0.55));
+      bg.push({ k: 2, o: [p0[0], WH, p0[1]], u: [p1[0] - p0[0], 0, p1[1] - p0[1]], v: [0, -WH, 0], W: 100, H: 100, n, bias: -0.01, minPx: 2, render: (c: CanvasRenderingContext2D, e: Env) => {
+        const img = skyCanvas(seed, len, e.mood, false); const sw = img.width / cols;
+        c.globalAlpha = 0.85; c.drawImage(img, q * sw, img.height * 0.45, sw, img.height * 0.55, 0, 0, 100, 100); c.globalAlpha = 1;
+      } });
+    }
+    bg.push({ k: 3, a: [a[0], WH, a[1]], b: [b[0], WH, b[1]], col: "rgba(214,176,98,0.95)", w: 2.5, bias: -0.02 });
+    bg.push({ k: 3, a: [a[0], 0.01, a[1]], b: [b[0], 0.01, b[1]], col: "rgba(60,44,28,0.8)", w: 2, bias: -0.02 });
+  };
+  outer([-12, -9], [-5, -9], [0, 0, 1], 1); outer([5, -9], [12, -9], [0, 0, 1], 2);
+  outer([-12, -9], [-12, -1], [1, 0, 0], 3);
+  outer([12, -9], [12, 9], [-1, 0, 0], 5);
+  outer([-12, 9], [-5, 9], [0, 0, -1], 8); outer([5, 9], [12, 9], [0, 0, -1], 9);
+  outer([-5, 9], [-5, 14], [1, 0, 0], 7);
+  outer([-5, 14], [-1.3, 14], [0, 0, -1], 7); outer([1.3, 14], [5, 14], [0, 0, -1], 7);
   bg.push(P([[-5, 0, -9], [5, 0, -9], [5, WH, -9], [-5, WH, -9]], WALNUT, [0, 0, 1]));
+  bg.push({ k: 3, a: [-5, WH, -9], b: [5, WH, -9], col: "rgba(214,176,98,0.95)", w: 2.5, bias: -0.02 });
   for (let x = -4.5; x < 5; x += 1) bg.push({ k: 3, a: [x, 0, -8.995], b: [x, WH, -8.995], col: "rgba(0,0,0,0.25)", w: 1, bias: 0 });
-  bg.push({ k: 2, o: [-4.8, 4.85, -8.985], u: [9.6, 0, 0], v: [0, -0.6, 0], W: 960, H: 60, n: [0, 0, 1], bias: 0, minPx: 30, render: (c: CanvasRenderingContext2D, e: Env) => {
+  bg.push({ k: 2, o: [-4.8, 2.05, -8.985], u: [9.6, 0, 0], v: [0, -0.6, 0], W: 960, H: 60, n: [0, 0, 1], bias: -0.3, minPx: 30, render: (c: CanvasRenderingContext2D, e: Env) => {
     c.fillStyle = "#0b0906"; rr(c, 0, 0, 960, 60, 10); c.fill(); c.strokeStyle = "#c9a04e"; c.lineWidth = 3; c.stroke();
     c.save(); c.beginPath(); c.rect(150, 0, 800, 60); c.clip();
     const txt = "NEXT SLOT  \u00B7  " + NEXT_TXT + "  \u00B7  " + DATA.posted.length + " STORIES ON THE SHELVES  \u00B7  " + DATA.approvals.length + " ITEMS WAIT FOR SHLOIME";
@@ -513,7 +560,8 @@ function buildScene(): { bg: Item[]; st: Item[] } {
     c.fillStyle = "#c9a04e"; c.font = "800 26px " + FONT; c.fillText("NEXT SLOT", 16, 31);
   } });
   bg.push(P([[-12, 0, -1], [-12, 0, 9], [-12, WH, 9], [-12, WH, -1]], [40, 44, 56], [1, 0, 0]));
-  bg.push({ k: 2, o: [-11.98, 4.6, -0.8], u: [0, 0, 9.6], v: [0, -4.4, 0], W: 960, H: 440, n: [1, 0, 0], bias: 0, minPx: 30, render: (c: CanvasRenderingContext2D, e: Env) => {
+  bg.push({ k: 3, a: [-12, WH, -1], b: [-12, WH, 9], col: "rgba(214,176,98,0.95)", w: 2.5, bias: -0.02 });
+  bg.push({ k: 2, o: [-11.98, 1.15, -0.8], u: [0, 0, 9.6], v: [0, -1.05, 0], W: 960, H: 110, n: [1, 0, 0], bias: -0.02, minPx: 30, render: (c: CanvasRenderingContext2D, e: Env) => {
     for (let i = 0; i < 32; i++) { c.fillStyle = i % 2 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.25)"; c.fillRect(i * 30, 0, 26, 440); }
     c.fillStyle = "rgba(255,80,80," + (0.6 + 0.4 * Math.sin(e.t * 3)).toFixed(2) + ")"; c.beginPath(); c.arc(60, 40, 12, 0, 6.283); c.fill();
     c.fillStyle = "rgba(255,240,230,0.92)"; c.font = "800 30px " + FONT; c.textBaseline = "middle"; c.fillText("ON AIR", 84, 41);
@@ -548,7 +596,7 @@ function buildScene(): { bg: Item[]; st: Item[] } {
   };
   lamp(-3.15, 0.78, -4.75, 0.45, 0.9); lamp(3.15, 0.78, -4.75, 0.45, 0.9);
   lamp(-6.6, 0, 1.4, 2.0, 1.6);
-  const pendant = (x: number, z: number, y: number) => { st.push({ k: 3, a: [x, y, z], b: [x, WH, z], col: "rgba(40,30,20,0.8)", w: 1, bias: 0 }); st.push({ k: 1, p: [x, y, z], bias: -0.05, id: null, draw: glow(1.1, "255,206,140") }); };
+  const pendant = (x: number, z: number, y: number) => { st.push({ k: 3, a: [x, y, z], b: [x, y + 0.6, z], col: "rgba(40,30,20,0.8)", w: 1, bias: 0 }); st.push({ k: 1, p: [x, y, z], bias: -0.05, id: null, draw: glow(1.1, "255,206,140") }); };
   for (const px of [-1.8, 0, 1.8]) { pendant(px, -3.4, 3.3); pendant(px, 11, 3.6); }
   pendant(8.5, -5.2, 3.4);
   // desks, monitors, chairs
@@ -592,11 +640,11 @@ function buildScene(): { bg: Item[]; st: Item[] } {
   box(st, { c: [-4.5, 1.0, 1.7], s: [0.2, 0.38, 0.18], col: [190, 190, 196] });
   box(st, { c: [-4.45, 1.0, 2.3], s: [0.05, 0.09, 0.05], col: [245, 240, 232] }); box(st, { c: [-4.45, 1.0, 2.45], s: [0.05, 0.09, 0.05], col: [245, 240, 232] });
   st.push({ k: 1, p: [-4.4, 1.45, 1.7], bias: -0.1, id: null, draw: steam });
-  st.push({ k: 2, o: [-4.84, 2.0, 1.4], u: [0, 0, 1.1], v: [0, -0.32, 0], W: 220, H: 64, n: [1, 0, 0], bias: 0, minPx: 16, render: (c: CanvasRenderingContext2D) => { c.fillStyle = "#1a120c"; rr(c, 0, 0, 220, 64, 10); c.fill(); c.fillStyle = "#e6c27a"; c.textAlign = "center"; c.textBaseline = "middle"; fit(c, "ESPRESSO BAR", 196, 28, 800); c.fillText("ESPRESSO BAR", 110, 33); c.textAlign = "left"; } });
+  st.push({ k: 2, o: [-4.84, 1.85, 1.4], u: [0, 0, 1.1], v: [0, -0.32, 0], W: 220, H: 64, n: [1, 0, 0], bias: 0, minPx: 16, render: (c: CanvasRenderingContext2D) => { c.fillStyle = "#1a120c"; rr(c, 0, 0, 220, 64, 10); c.fill(); c.fillStyle = "#e6c27a"; c.textAlign = "center"; c.textBaseline = "middle"; fit(c, "ESPRESSO BAR", 196, 28, 800); c.fillText("ESPRESSO BAR", 110, 33); c.textAlign = "left"; } });
   // grand entrance: feature wall, logo, reception, doors
-  box(st, { c: [0, 0, 8.95], s: [2.8, 3.6, 0.08], col: WALNUT, pz: DARKMARBLE });
-  st.push({ k: 3, a: [-2.8, 3.6, 9.04], b: [2.8, 3.6, 9.04], col: "rgba(214,176,98,0.95)", w: 2.5, bias: -0.05 });
-  st.push({ k: 2, o: [-2.6, 3.35, 9.04], u: [5.2, 0, 0], v: [0, -2.8, 0], W: 520, H: 280, n: [0, 0, 1], bias: -0.06, minPx: 30, render: (c: CanvasRenderingContext2D, e: Env) => {
+  box(st, { c: [0, 0, 8.95], s: [2.8, 1.3, 0.08], col: WALNUT, pz: DARKMARBLE });
+  st.push({ k: 3, a: [-2.8, 1.3, 9.04], b: [2.8, 1.3, 9.04], col: "rgba(214,176,98,0.95)", w: 2.5, bias: -0.05 });
+  st.push({ k: 2, o: [-2.6, 1.22, 9.04], u: [5.2, 0, 0], v: [0, -1.1, 0], W: 520, H: 280, n: [0, 0, 1], bias: -0.06, minPx: 30, render: (c: CanvasRenderingContext2D, e: Env) => {
     if (e.mood !== 1) { const g = c.createRadialGradient(260, 130, 10, 260, 130, 260); g.addColorStop(0, "rgba(255,200,110,0.28)"); g.addColorStop(1, "rgba(255,200,110,0)"); c.fillStyle = g; c.fillRect(0, 0, 520, 280); }
     const gold = c.createLinearGradient(0, 40, 0, 220); gold.addColorStop(0, "#f7dc95"); gold.addColorStop(0.5, "#d4a449"); gold.addColorStop(1, "#a87a2a");
     c.strokeStyle = gold; c.lineWidth = 6; c.beginPath(); c.arc(92, 132, 66, 0, 6.283); c.stroke(); c.lineWidth = 2; c.beginPath(); c.arc(92, 132, 56, 0, 6.283); c.stroke();
@@ -610,19 +658,44 @@ function buildScene(): { bg: Item[]; st: Item[] } {
   st.push({ k: 3, a: [-1.8, 0.85, 11.425], b: [1.8, 0.85, 11.425], col: "rgba(214,176,98,0.95)", w: 2, bias: -0.1 });
   st.push({ k: 3, a: [-1.8, 1.05, 11.425], b: [1.8, 1.05, 11.425], col: "rgba(214,176,98,0.95)", w: 2, bias: -0.1 });
   for (let x = -4.6; x <= 4.6; x += 9.2) for (let z = 9.6; z < 14; z += 1) st.push({ k: 1, p: [x, 0.02, z], bias: 0, id: null, draw: glow(0.5, "255,210,140") });
-  for (const dx of [-1.3, 0]) st.push(P([[dx, 0, 14], [dx, 3, 14], [dx + 1.3, 3, 14], [dx + 1.3, 0, 14]], [200, 226, 240], null, 0.14));
-  for (const lx of [-1.3, 0, 1.3]) st.push({ k: 3, a: [lx, 0, 14], b: [lx, 3, 14], col: "rgba(214,176,98,0.95)", w: 2.5, bias: -0.05 });
-  st.push({ k: 3, a: [-1.3, 3, 14], b: [1.3, 3, 14], col: "rgba(214,176,98,0.95)", w: 2.5, bias: -0.05 });
+  for (const dx of [-1.3, 0]) st.push(P([[dx, 0, 14], [dx, WH, 14], [dx + 1.3, WH, 14], [dx + 1.3, 0, 14]], [200, 226, 240], null, 0.2));
+  for (const lx of [-1.3, 0, 1.3]) st.push({ k: 3, a: [lx, 0, 14], b: [lx, WH, 14], col: "rgba(214,176,98,0.95)", w: 2.5, bias: -0.05 });
+  st.push({ k: 3, a: [-1.3, WH, 14], b: [1.3, WH, 14], col: "rgba(214,176,98,0.95)", w: 2.5, bias: -0.05 });
   for (const hx of [-0.15, 0.15]) box(st, { c: [hx, 0.9, 14.05], s: [0.02, 0.7, 0.03], col: BRASS });
   // plants
   const plants: [number, number][] = [[-11.4, -8.4], [11.4, -8.4], [-4.5, 2.5], [4.5, 2.5], [11.4, 8.4], [-5.6, 8.4], [-4.4, 13.4], [4.4, 13.4], [-3.4, 9.6], [3.0, -1.0]];
   plants.forEach((p: [number, number], i: number) => st.push({ k: 1, p: [p[0], 0, p[1]], bias: 0, id: null, draw: plant(i) }));
   // dispatch dock + crates base
   box(st, { c: [8.5, 0, 12.9], s: [3.45, 0.25, 1.05], col: [130, 128, 122], pz: [150, 120, 40] });
-  st.push({ k: 2, o: [5.6, 3.2, 9.05], u: [5.8, 0, 0], v: [0, -0.7, 0], W: 580, H: 70, n: [0, 0, 1], bias: -0.05, minPx: 20, render: (c: CanvasRenderingContext2D) => { c.fillStyle = "#14100c"; rr(c, 0, 0, 580, 70, 10); c.fill(); c.fillStyle = "#ffb43c"; c.textAlign = "center"; c.textBaseline = "middle"; fit(c, "5-PLATFORM DISPATCH", 540, 38, 800); c.fillText("5-PLATFORM DISPATCH", 290, 37); c.textAlign = "left"; } });
+  st.push({ k: 2, o: [5.6, 2.0, 9.05], u: [5.8, 0, 0], v: [0, -0.7, 0], W: 580, H: 70, n: [0, 0, 1], bias: -0.05, minPx: 20, render: (c: CanvasRenderingContext2D) => { c.fillStyle = "#14100c"; rr(c, 0, 0, 580, 70, 10); c.fill(); c.fillStyle = "#ffb43c"; c.textAlign = "center"; c.textBaseline = "middle"; fit(c, "5-PLATFORM DISPATCH", 540, 38, 800); c.fillText("5-PLATFORM DISPATCH", 290, 37); c.textAlign = "left"; } });
+  // 5-bay HQ garage beside the Dispatch Bay
+  bg.push(P([[12, 0.004, 9], [22.4, 0.004, 9], [22.4, 0.004, 14], [12, 0.004, 14]], [92, 92, 96], [0, 1, 0]));
+  box(st, { c: [17.2, 0, 9.2], s: [5.2, 2.6, 0.2], col: [58, 52, 50], pz: [70, 62, 58] });
+  box(st, { c: [12.15, 0, 11.6], s: [0.15, 2.6, 2.6], col: [58, 52, 50] });
+  box(st, { c: [22.25, 0, 11.6], s: [0.15, 2.6, 2.6], col: [58, 52, 50] });
+  for (let k = 0; k <= 5; k++) { const x = 12.5 + k * 1.8; bg.push({ k: 3, a: [x, 0.01, 9.6], b: [x, 0.01, 13.9], col: "rgba(240,210,120,0.85)", w: 2, bias: 0 }); }
+  BAY_X.forEach((bx: number, i: number) => bg.push({ k: 2, o: [bx - 0.8, 0.012, 13.75], u: [1.6, 0, 0], v: [0, 0, -0.5], W: 160, H: 50, n: [0, 1, 0], bias: 0, minPx: 12, render: (c: CanvasRenderingContext2D) => { c.fillStyle = rgba(BRANDS[i].col[0] + BRANDS[i].col[1] + BRANDS[i].col[2] < 120 ? [230, 230, 230] : BRANDS[i].col, 0.95); c.textAlign = "center"; c.textBaseline = "middle"; fit(c, BRANDS[i].name, 150, 34, 800); c.fillText(BRANDS[i].name, 80, 26); c.textAlign = "left"; } }));
+  box(st, { c: [17.2, 2.75, 14.2], s: [2.6, 0.6, 0.08], col: [20, 16, 12] });
+  st.push({ k: 2, o: [14.7, 3.3, 14.29], u: [5.0, 0, 0], v: [0, -0.5, 0], W: 500, H: 50, n: [0, 0, 1], bias: -0.05, minPx: 20, render: (c: CanvasRenderingContext2D) => { c.fillStyle = "#14100c"; c.fillRect(0, 0, 500, 50); c.fillStyle = "#ffcf6a"; c.textAlign = "center"; c.textBaseline = "middle"; fit(c, "HQ GARAGE \u00B7 5 BAYS", 470, 32, 800); c.fillText("HQ GARAGE \u00B7 5 BAYS", 250, 26); c.textAlign = "left"; } });
+  // Manhattan platform towers across the street
+  TOWER_X.forEach((tx: number, i: number) => {
+    const hgt = 5.2 + (i % 3) * 0.9; const col = BRANDS[i].col;
+    box(st, { c: [tx, 0, 21.2], s: [1.45, hgt, 1.6], col: [52, 58, 72], pz: [64, 70, 86] });
+    for (let wy = 0.6; wy < hgt - 0.8; wy += 0.7) st.push({ k: 3, a: [tx - 1.3, wy, 19.59], b: [tx + 1.3, wy, 19.59], col: "rgba(255,214,140,0.35)", w: 2, bias: -0.02 });
+    box(st, { c: [tx, hgt, 19.75], s: [1.35, 0.9, 0.08], col: [14, 12, 10], pz: [14, 12, 10], bias: -0.05 });
+    const nm = BRANDS[i].name;
+    st.push({ k: 2, o: [tx - 1.3, hgt + 0.86, 19.66], u: [2.6, 0, 0], v: [0, -0.82, 0], W: 260, H: 82, n: [0, 0, -1], bias: -0.08, minPx: 12, render: (c: CanvasRenderingContext2D, e: Env) => {
+      const lit = DISP.on && DISP.delivered[i];
+      c.fillStyle = "#0c0a08"; c.fillRect(0, 0, 260, 82);
+      const glowC = i === 1 || i === 4 ? "#7fe9ff" : i === 2 ? "#ff7ad0" : i === 3 ? "#6aa8ff" : "#ff5a5a";
+      c.shadowColor = glowC; c.shadowBlur = lit ? 30 : 14; c.strokeStyle = glowC; c.lineWidth = 4; rr(c, 6, 6, 248, 70, 10); c.stroke();
+      c.fillStyle = glowC; c.textAlign = "center"; c.textBaseline = "middle"; fit(c, nm, 220, 46, 800); c.fillText(nm, 130, 43); c.textAlign = "left"; c.shadowBlur = 0;
+      if (lit) { c.fillStyle = "rgba(255,240,180," + (0.25 + 0.2 * Math.sin(e.t * 6)).toFixed(2) + ")"; c.fillRect(0, 0, 260, 82); }
+    } });
+  });
   // brass-framed glass partitions, floor to ceiling
-  const glassX = (x: number, z0: number, z1: number) => { for (let z = z0; z < z1 - 0.001; z += 1) { const ze = Math.min(z + 1, z1); st.push(P([[x, 0, z], [x, WH, z], [x, WH, ze], [x, 0, ze]], [200, 226, 240], null, 0.08)); } for (const y of [0.01, WH]) st.push({ k: 3, a: [x, y, z0], b: [x, y, z1], col: "rgba(214,176,98,0.9)", w: 2, bias: -0.01 }); for (let z = z0; z <= z1 + 0.001; z += Math.max(0.5, (z1 - z0) / Math.max(1, Math.round((z1 - z0) / 2)))) st.push({ k: 3, a: [x, 0, z], b: [x, WH, z], col: "rgba(214,176,98,0.75)", w: 1.5, bias: -0.01 }); };
-  const glassZ = (z: number, x0: number, x1: number) => { for (let x = x0; x < x1 - 0.001; x += 1) { const xe = Math.min(x + 1, x1); st.push(P([[x, 0, z], [x, WH, z], [xe, WH, z], [xe, 0, z]], [200, 226, 240], null, 0.08)); } for (const y of [0.01, WH]) st.push({ k: 3, a: [x0, y, z], b: [x1, y, z], col: "rgba(214,176,98,0.9)", w: 2, bias: -0.01 }); for (let x = x0; x <= x1 + 0.001; x += Math.max(0.5, (x1 - x0) / Math.max(1, Math.round((x1 - x0) / 2)))) st.push({ k: 3, a: [x, 0, z], b: [x, WH, z], col: "rgba(214,176,98,0.75)", w: 1.5, bias: -0.01 }); };
+  const glassX = (x: number, z0: number, z1: number) => { for (let z = z0; z < z1 - 0.001; z += 1) { const ze = Math.min(z + 1, z1); st.push(P([[x, 0, z], [x, PH, z], [x, PH, ze], [x, 0, ze]], [200, 226, 240], null, 0.08)); } for (const y of [0.01, PH]) st.push({ k: 3, a: [x, y, z0], b: [x, y, z1], col: "rgba(214,176,98,0.9)", w: 2, bias: -0.01 }); for (let z = z0; z <= z1 + 0.001; z += Math.max(0.5, (z1 - z0) / Math.max(1, Math.round((z1 - z0) / 2)))) st.push({ k: 3, a: [x, 0, z], b: [x, PH, z], col: "rgba(214,176,98,0.75)", w: 1.5, bias: -0.01 }); };
+  const glassZ = (z: number, x0: number, x1: number) => { for (let x = x0; x < x1 - 0.001; x += 1) { const xe = Math.min(x + 1, x1); st.push(P([[x, 0, z], [x, PH, z], [xe, PH, z], [xe, 0, z]], [200, 226, 240], null, 0.08)); } for (const y of [0.01, PH]) st.push({ k: 3, a: [x0, y, z], b: [x1, y, z], col: "rgba(214,176,98,0.9)", w: 2, bias: -0.01 }); for (let x = x0; x <= x1 + 0.001; x += Math.max(0.5, (x1 - x0) / Math.max(1, Math.round((x1 - x0) / 2)))) st.push({ k: 3, a: [x, 0, z], b: [x, PH, z], col: "rgba(214,176,98,0.75)", w: 1.5, bias: -0.01 }); };
   for (const x of [-5, 5]) { glassX(x, -9, -2.4); glassX(x, -1, 4.8); glassX(x, 6, 9); }
   glassX(5, 9, 10.5); glassX(5, 12, 14);
   glassZ(-1, -12, -9.4); glassZ(-1, -8.2, -5); glassZ(-1, 5, 8.2); glassZ(-1, 9.4, 12); glassZ(3, -5, -1.2); glassZ(3, 1.2, 3.6); glassZ(3, 4.4, 5);
@@ -675,7 +748,7 @@ function dynamic(e: Env): Item[] {
     } });
   }
   for (const id in RUN) { const r = RUN[id]; out.push({ k: 1, p: [r.pos[0], r.pos[1], r.pos[2]], bias: -0.12, id: "b:" + id, draw: drawBot(r) }); }
-  // crates + trucks
+  // crates on the dock + trucks (parked in the garage unless a dispatch is running)
   for (let i = 0; i < 5; i++) {
     if (DISP.on && DISP.loaded[i]) continue;
     const cx = 6.0 + i * 1.0, cz = 13.25; const bc = BRANDS[i].col;
@@ -683,10 +756,14 @@ function dynamic(e: Env): Item[] {
     out.push(P([[cx - 0.36, 0.62, cz + 0.362], [cx + 0.36, 0.62, cz + 0.362], [cx + 0.36, 0.72, cz + 0.362], [cx - 0.36, 0.72, cz + 0.362]], bc, [0, 0, 1], 1, -0.15, true));
   }
   for (let i = 0; i < 5; i++) {
-    const x = truckX(i, e.t); if (x === null) continue; const z = 15.7; const br = BRANDS[i];
-    box(out, { c: [x, 0.35, z], s: [1.3, 1.5, 0.6], col: mul(br.col, 0.85), pz: br.col });
-    box(out, { c: [x + 1.75, 0.35, z], s: [0.45, 1.05, 0.6], col: mul(br.col, 0.75), px: [150, 190, 220] });
-    out.push({ k: 2, o: [x - 1.2, 1.75, z + 0.605], u: [2.4, 0, 0], v: [0, -1.3, 0], W: 240, H: 130, n: [0, 0, 1], bias: -0.05, minPx: 20, render: (c: CanvasRenderingContext2D) => {
+    const p = truckPose(i, e.t); const br = BRANDS[i]; const ang = -p.h;
+    const cx = p.x, z = p.z;
+    const L = (lx: number, lz: number): [number, number] => { const r = rot(lx, lz, ang); return [cx + r[0], z + r[1]]; };
+    box(out, { c: [cx, 0.35, z], s: [1.2, 1.5, 0.58], col: mul(br.col, 0.85), pz: br.col, ang, bias: -0.05 });
+    const cab = L(1.62, 0);
+    box(out, { c: [cab[0], 0.35, cab[1]], s: [0.42, 1.05, 0.58], col: mul(br.col, 0.75), px: [150, 190, 220], ang, bias: -0.05 });
+    const s0 = L(-1.12, 0.585), su = rot(2.24, 0, ang);
+    out.push({ k: 2, o: [s0[0], 1.75, s0[1]], u: [su[0], 0, su[1]], v: [0, -1.3, 0], W: 240, H: 130, n: [rot(0, 1, ang)[0], 0, rot(0, 1, ang)[1]], bias: -0.08, minPx: 20, render: (c: CanvasRenderingContext2D) => {
       c.textBaseline = "middle"; c.textAlign = "center";
       if (i === 2) { const g = c.createLinearGradient(0, 0, 240, 130); g.addColorStop(0, "#c13584"); g.addColorStop(1, "#f5a623"); c.fillStyle = g; c.fillRect(0, 0, 240, 130); }
       if (i === 1) { c.fillStyle = "#25f4ee"; c.fillRect(0, 112, 240, 6); c.fillStyle = "#fe2c55"; c.fillRect(0, 120, 240, 6); }
@@ -697,15 +774,16 @@ function dynamic(e: Env): Item[] {
       if (i === 1) { c.fillStyle = "#ffffff"; c.font = "800 40px " + FONT; c.fillText("\u266A", 120, 40); }
       c.fillStyle = "#ffffff"; fit(c, br.name + " \u00B7 AssetTales", 220, 24, 800); c.fillText(br.name + " \u00B7 AssetTales", 120, 90); c.textAlign = "left";
     } });
-    for (const wx of [x - 0.9, x + 0.6, x + 1.75]) out.push({ k: 1, p: [wx, 0.3, z + 0.62], bias: -0.2, id: null, draw: (c: CanvasRenderingContext2D, sx: number, sy: number, s: number): Rect | null => { c.fillStyle = "#151515"; c.beginPath(); c.arc(sx, sy, 0.3 * s, 0, 6.283); c.fill(); c.fillStyle = "#9a9a9a"; c.beginPath(); c.arc(sx, sy, 0.12 * s, 0, 6.283); c.fill(); return null; } });
-    const loading = x === 8.5; const flash = loading && Math.sin(e.t * 14) > 0;
-    out.push({ k: 1, p: [x + 2.22, 0.75, z + 0.4], bias: -0.3, id: null, draw: glow(loading ? 0.5 : 0.9, "255,250,220") });
-    if (flash) { out.push({ k: 1, p: [x - 1.32, 0.7, z + 0.5], bias: -0.3, id: null, draw: glow(0.7, "255,170,40") }); out.push({ k: 1, p: [x + 2.22, 0.55, z + 0.55], bias: -0.3, id: null, draw: glow(0.6, "255,170,40") }); }
+    for (const wl of [[-0.8, 0.6], [0.65, 0.6], [1.62, 0.6]] as [number, number][]) { const w = L(wl[0], wl[1]); out.push({ k: 1, p: [w[0], 0.3, w[1]], bias: -0.2, id: null, draw: (c: CanvasRenderingContext2D, sx: number, sy: number, s: number): Rect | null => { c.fillStyle = "#151515"; c.beginPath(); c.arc(sx, sy, 0.3 * s, 0, 6.283); c.fill(); c.fillStyle = "#9a9a9a"; c.beginPath(); c.arc(sx, sy, 0.12 * s, 0, 6.283); c.fill(); return null; } }); }
+    const front = L(2.08, 0.3);
+    out.push({ k: 1, p: [front[0], 0.75, front[1]], bias: -0.3, id: null, draw: glow(p.busy ? 0.8 : 0.35, "255,250,220") });
+    if (p.load && Math.sin(e.t * 14) > 0) { const bk = L(-1.22, 0.4); out.push({ k: 1, p: [bk[0], 0.7, bk[1]], bias: -0.3, id: null, draw: glow(0.7, "255,170,40") }); }
   }
   if (DISP.on) {
     const el = e.t - DISP.t0;
-    if (el > 8.6 && el < 11.6) {
-      const u = (el - 8.6) / 3; const a: V3 = [7.4, 1.4, 12.4], b: V3 = [2.4, 2.6, -8.3];
+    const aEnd = 1 + 5 * TRIP;
+    if (el > aEnd + 0.5 && el < aEnd + 3.5) {
+      const u = (el - aEnd - 0.5) / 3; const a: V3 = [7.4, 1.4, 12.4], b: V3 = [2.4, 2.6, -8.3];
       const p: V3 = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + Math.sin(u * Math.PI) * 3.5, a[2] + (b[2] - a[2]) * u];
       const story = DISP.story;
       out.push({ k: 1, p, bias: -1, id: null, draw: (c: CanvasRenderingContext2D, x: number, y: number, s: number): Rect | null => {
@@ -737,6 +815,16 @@ function view(F: Frame, p: V3): V3 {
   return [x1, dy * F.cP - z1 * F.sP, F.cam.dist - (dy * F.sP + z1 * F.cP)];
 }
 function scr(F: Frame, v: V3): [number, number] { return [F.cx + F.f * v[0] / v[2], F.cy - F.f * v[1] / v[2]]; }
+function persp(p0: [number, number], p1: [number, number], p3: [number, number], pc: [number, number], u: number, v: number): [number, number] {
+  const sx = p0[0] - p1[0] + pc[0] - p3[0], sy = p0[1] - p1[1] + pc[1] - p3[1];
+  const dx1 = p1[0] - pc[0], dx2 = p3[0] - pc[0], dy1 = p1[1] - pc[1], dy2 = p3[1] - pc[1];
+  const den = dx1 * dy2 - dx2 * dy1;
+  let g = 0, h = 0;
+  if (Math.abs(den) > 1e-9) { g = (sx * dy2 - dx2 * sy) / den; h = (dx1 * sy - sx * dy1) / den; }
+  const a = p1[0] - p0[0] + g * p1[0], b = p3[0] - p0[0] + h * p3[0], d = p1[1] - p0[1] + g * p1[1], e2 = p3[1] - p0[1] + h * p3[1];
+  const w = g * u + h * v + 1;
+  return [(a * u + b * v + p0[0]) / w, (d * u + e2 * v + p0[1]) / w];
+}
 function clipPoly(vs: V3[]): V3[] {
   const out: V3[] = [];
   for (let i = 0; i < vs.length; i++) {
@@ -785,8 +873,20 @@ function drawItem(c: CanvasRenderingContext2D, F: Frame, it: Item, e: Env, hits:
     const a = view(F, o), b = view(F, pu), d = view(F, pv); if (a[2] < NEAR || b[2] < NEAR || d[2] < NEAR) return;
     const p0 = scr(F, a), p1 = scr(F, b), p3 = scr(F, d);
     if (Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < it.minPx) return;
-    c.save(); c.transform((p1[0] - p0[0]) / it.W, (p1[1] - p0[1]) / it.W, (p3[0] - p0[0]) / it.H, (p3[1] - p0[1]) / it.H, p0[0], p0[1]);
-    it.render(c, e); c.restore(); return;
+    const pc = scr(F, view(F, [pu[0] + it.v[0], pu[1] + it.v[1], pu[2] + it.v[2]]));
+    const m = 6, cw = it.W / m, ch = it.H / m;
+    const pt = (uu: number, vv: number): [number, number] => persp(p0, p1, p3, pc, uu, vv);
+    for (let gi = 0; gi < m; gi++) for (let gj = 0; gj < m; gj++) {
+      const u0 = gi / m, u1 = (gi + 1) / m, v0 = gj / m, v1 = (gj + 1) / m;
+      const a00 = pt(u0, v0), a10 = pt(u1, v0), a01 = pt(u0, v1);
+      c.save();
+      c.beginPath(); c.moveTo(a00[0], a00[1]); const e1 = pt(u1, v0), e2 = pt(u1, v1), e3 = pt(u0, v1); c.lineTo(e1[0], e1[1]); c.lineTo(e2[0], e2[1]); c.lineTo(e3[0], e3[1]); c.closePath(); c.clip();
+      c.transform((a10[0] - a00[0]) / cw, (a10[1] - a00[1]) / cw, (a01[0] - a00[0]) / ch, (a01[1] - a00[1]) / ch, a00[0], a00[1]);
+      c.translate(-gi * cw, -gj * ch);
+      c.beginPath(); c.rect(0, 0, it.W, it.H); c.clip();
+      it.render(c, e); c.restore();
+    }
+    return;
   }
   if (it.flowOnly && !e.flow) return;
   const a = view(F, it.a), b = view(F, it.b); if (a[2] < NEAR || b[2] < NEAR) return;
@@ -853,6 +953,31 @@ function nextSlot(now: number): { at: number; label: string; title: string } {
 function fmtCd(ms: number): string { const s = Math.max(0, Math.floor(ms / 1000)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return h + "h " + (m < 10 ? "0" : "") + m + "m " + (x < 10 ? "0" : "") + x + "s"; }
 function ilClock(at: number): string { const d = new Date(at + 2 * 3600000); const p = (n: number) => (n < 10 ? "0" : "") + n; return p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()); }
 
+// Live data hook: the standalone /dashboard/ copy calls this after fetching videos.json / hq-state.json. The canvas never fetches.
+function applyLiveState(v: unknown, st: unknown): void {
+  const vids = Array.isArray(v) ? v : v && typeof v === "object" && Array.isArray((v as { videos?: unknown[] }).videos) ? (v as { videos: unknown[] }).videos : null;
+  if (vids) {
+    const posted: Posted[] = [];
+    for (const raw of vids) {
+      const x = raw as { slug?: string; id?: string; company?: string; title?: string; summary?: string };
+      if (!x || !x.slug) continue;
+      const old = DATA.posted.find((p: Posted) => p.slug === x.slug);
+      posted.push({ slug: x.slug, company: x.company ?? old?.company ?? x.slug, title: old?.title ?? x.title ?? x.company ?? x.slug, yt: x.id ?? old?.yt ?? "", summary: old?.summary ?? (x.summary ?? "").split(/(?<=\.)\s/)[0], books: old?.books ?? [] });
+    }
+    if (posted.length) { DATA.posted.length = 0; for (const p of posted) DATA.posted.push(p); }
+  }
+  if (st && typeof st === "object") {
+    const s = st as { waiting?: Waiting[]; approvals?: Approval[]; completedToday?: string[]; bots?: { id: string; focus: string }[]; asOf?: string };
+    if (Array.isArray(s.waiting)) { DATA.waiting.length = 0; for (const w of s.waiting) DATA.waiting.push(w); }
+    if (Array.isArray(s.approvals)) { DATA.approvals.length = 0; for (const a of s.approvals) DATA.approvals.push(a); }
+    if (Array.isArray(s.completedToday)) { DATA.completedToday.length = 0; for (const d of s.completedToday) DATA.completedToday.push(d); }
+    if (Array.isArray(s.bots)) for (const b of s.bots) { const t = DATA.bots.find((q: BotT) => q.id === b.id); if (t && b.focus) t.focus = b.focus; }
+    if (s.asOf) DATA.asOf = s.asOf;
+  }
+  layoutBooks();
+}
+(globalThis as unknown as { __assettalesApply?: (v: unknown, st: unknown) => void }).__assettalesApply = applyLiveState;
+
 function App() {
   const theme = useGrokTheme();
   FONT = theme.font.family;
@@ -891,6 +1016,11 @@ function App() {
   useEffect(() => { envRef.current.flow = flow; }, [flow]);
   useEffect(() => { autoRef.current = auto; }, [auto]);
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
+  const slotRef = useRef<number>(0);
+  useEffect(() => {
+    if (slotRef.current === 0) { slotRef.current = nx.at; return; }
+    if (nx.at !== slotRef.current) { if (now >= slotRef.current - 1500) launchReq = true; slotRef.current = nx.at; }
+  }, [now]);
   useEffect(() => {
     if (!tour) return; let i = 0; goPreset(TOUR[0]);
     const id = setInterval(() => { i = (i + 1) % TOUR.length; goPreset(TOUR[i]); }, 5200);
@@ -946,22 +1076,22 @@ function App() {
   const linkStyle: CSSProperties = { color: theme.text.accent, textDecoration: "none", fontSize: 13 };
   const sep = " \u00B7 ";
 
-  type Card = { kicker: string; title: string; body: string; rows: [string, string][]; links: { t: string; u: string }[]; items: Approval[] };
+  type Card = { kicker: string; title: string; body: string; rows: [string, string][]; links: { t: string; u: string }[]; items: Approval[]; done: string[] };
   const card = useMemo((): Card | null => {
     if (!sel) return null;
-    if (sel === "approvals") return { kicker: "CEO desk" + sep + "Approval Inbox Tray", title: "Waiting for You (" + apprCount + ")", body: "Open items that need Shloime\u2019s decision.", rows: [], links: [], items: DATA.approvals };
+    if (sel === "approvals") return { kicker: "CEO desk" + sep + "Approval Inbox Tray", title: "Waiting for You (" + apprCount + ")", body: "Open items that need Shloime\u2019s decision.", rows: [], links: [], items: DATA.approvals, done: DATA.completedToday };
     if (sel.startsWith("p:")) {
       const p = DATA.posted.find((x: Posted) => "p:" + x.slug === sel); if (!p) return null;
-      return { kicker: "Posted" + sep + "on the Library bookcase", title: p.title, body: p.summary, rows: [], items: [], links: [{ t: "Watch on YouTube", u: "https://www.youtube.com/watch?v=" + p.yt }, { t: "Read the story", u: "https://assettales.github.io/stories/" + p.slug + "/" }].concat(p.books.map((b: Book) => ({ t: "Book: " + b.t, u: b.u }))) };
+      return { kicker: "Posted" + sep + "on the Library bookcase", title: p.title, body: p.summary, rows: [], items: [], done: [], links: [{ t: "Watch on YouTube", u: "https://www.youtube.com/watch?v=" + p.yt }, { t: "Read the story", u: "https://assettales.github.io/stories/" + p.slug + "/" }].concat(p.books.map((b: Book) => ({ t: "Book: " + b.t, u: b.u }))) };
     }
     if (sel.startsWith("w:")) {
       const w = DATA.waiting.find((x: Waiting) => "w:" + x.id === sel); if (!w) return null;
       const rows: [string, string][] = [["Stage", w.stage], ["Slot", w.slot]]; if (w.series) rows.push(["Series", w.series]);
-      const where = w.place === "table" ? "on the Editorial Table" : w.place === "studio" ? "on 2a Video Maker\u2019s desk" : "on 1 Research & Script\u2019s desk";
-      return { kicker: "Waiting" + sep + where, title: w.title, body: w.next, rows, items: [], links: w.link ? [{ t: "Open on YouTube", u: w.link }] : [] };
+      const where = w.place === "table" ? "on the Editorial Table" : w.place === "studio" ? "on 2a Video Maker\u2019s desk" : w.place === "poster" ? "on 3 Poster & Captions\u2019 desk" : "on 1 Research & Script\u2019s desk";
+      return { kicker: "Waiting" + sep + where, title: w.title, body: w.next, rows, items: [], done: [], links: w.link ? [{ t: "Open on YouTube", u: w.link }] : [] };
     }
     const b = DATA.bots.find((x: BotT) => "b:" + x.id === sel); if (!b) return null;
-    return { kicker: b.room, title: b.name, body: b.role, rows: [["Now", b.focus]], links: [], items: [] };
+    return { kicker: b.room, title: b.name, body: b.role, rows: [["Now", b.focus]], links: [], done: [], items: [] };
   }, [sel]);
 
   const groups: { h: string; items: { id: string; label: string; col: RGB }[] }[] = [
@@ -1056,6 +1186,7 @@ function App() {
                 <div style={{ fontSize: 13, color: theme.text.secondary, lineHeight: "18px", marginTop: 2 }}>{a.detail}</div>
               </div>
             ))}
+            {card.done.length ? <div style={{ borderTop: "1px solid " + theme.border.default, paddingTop: 8 }}><div style={{ fontSize: 12, fontWeight: 700, color: theme.text.secondary }}>Completed Today</div>{card.done.map((d: string) => <div key={d} style={{ fontSize: 13, lineHeight: "18px", marginTop: 2 }}>{"\u2713 " + d}</div>)}</div> : null}
             {card.rows.map((r: [string, string]) => <div key={r[0]} style={{ fontSize: 13, display: "flex", gap: 8 }}><span style={{ color: theme.text.tertiary, minWidth: 48 }}>{r[0]}</span><span>{r[1]}</span></div>)}
             {card.links.map((l: { t: string; u: string }) => <a key={l.u} href={l.u} target="_blank" rel="noopener noreferrer" style={linkStyle}>{l.t + " \u2192"}</a>)}
           </div>
@@ -1066,12 +1197,19 @@ function App() {
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+
+// Live data for /dashboard/: non-blocking; falls back to the embedded data if offline or missing.
+(function () {
+  var get = function (u) { try { return fetch(u, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); } catch (e) { return Promise.resolve(null); } };
+  Promise.all([get("../videos.json"), get("./hq-state.json")]).then(function (res) {
+    if (!res[0] && !res[1]) return;
+    var apply = globalThis.__assettalesApply; if (typeof apply === "function") apply(res[0], res[1]);
+    ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+  });
+})();
+
 </script>
 <script>
-(function(){var run=function(){var s=document.getElementById("hq-src").textContent;var out=Babel.transform(s,{filename:"hq.tsx",presets:[["typescript",{isTSX:true,allExtensions:true}],"react"]}).code;new Function(out)();};
-var done=false;var go=function(){if(!done){done=true;run();}};
-setTimeout(go,6000);
-try{fetch("/videos.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null;}).then(function(j){window.__AT_VIDEOS=j;go();}).catch(go);}catch(e){go();}
-})();
+(function(){var s=document.getElementById("hq-src").textContent;var out=Babel.transform(s,{filename:"hq.tsx",presets:[["typescript",{isTSX:true,allExtensions:true}],"react"]}).code;new Function(out)();})();
 </script>
 </body></html>
