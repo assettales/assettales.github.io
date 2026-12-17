@@ -3324,6 +3324,8 @@ function App() {
   const [q, setQ] = useState("");
   const [preset, setPreset] = useState("Full HQ");
   const [now, setNow] = useState(Date.now());
+  const [menu, setMenu] = useState(false);
+  const [mfeed, setMfeed] = useState(false);
   const postedCount = DATA.posted.length,
     waitingCount = DATA.waiting.length,
     botCount = DATA.bots.length,
@@ -3345,6 +3347,7 @@ function App() {
   }, []);
   const select = useCallback((id, fly) => {
     setSel(id);
+    if (id && window.matchMedia && window.matchMedia("(max-width: 768px), (max-height: 520px)").matches) setDrawer(false);
     envRef.current.sel = id;
     if (id && fly) {
       const f = FOCUS[id] ?? [0, 1, 0];
@@ -3674,6 +3677,7 @@ function App() {
     }))
   }];
   return /*#__PURE__*/React.createElement("div", {
+    className: "hq-app" + (menu ? " hq-menu-open" : "") + (mfeed ? " hq-mfeed" : ""),
     style: {
       display: "flex",
       flexDirection: "column",
@@ -3684,6 +3688,7 @@ function App() {
       fontFamily: theme.font.family
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: "hq-head",
     style: {
       padding: "10px 12px 8px",
       display: "flex",
@@ -3766,6 +3771,7 @@ function App() {
       color: theme.text.tertiary
     }
   }, "Drag to orbit" + sep + "scroll to zoom" + sep + "click any book, bot or the tray" + sep + "data as of " + DATA.asOf))), /*#__PURE__*/React.createElement("div", {
+    className: "hq-stage",
     style: {
       position: "relative",
       flex: 1,
@@ -3782,6 +3788,7 @@ function App() {
       touchAction: "none"
     }
   }), /*#__PURE__*/React.createElement("div", {
+    className: "hq-zoom",
     style: {
       position: "absolute",
       right: 12,
@@ -3797,6 +3804,7 @@ function App() {
     style: btn(false),
     onClick: () => zoom(1.25)
   }, "\u2212")), !drawer ? /*#__PURE__*/React.createElement("div", {
+    className: "hq-feed",
     style: {
       ...panel,
       left: 12,
@@ -3871,6 +3879,7 @@ function App() {
       maxWidth: 280
     }
   }, nameOf(tip.id)) : null, drawer ? /*#__PURE__*/React.createElement("div", {
+    className: "hq-find",
     style: {
       ...panel,
       left: 12,
@@ -3902,7 +3911,12 @@ function App() {
       fontSize: 13,
       fontFamily: theme.font.family
     }
-  })), /*#__PURE__*/React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "hq-find-x",
+    "aria-label": "Close search",
+    onClick: () => setDrawer(false)
+  }, "\u00D7")), /*#__PURE__*/React.createElement("div", {
     style: {
       overflowY: "auto",
       padding: "6px 4px 10px"
@@ -3937,6 +3951,7 @@ function App() {
       style: swatch(it.col)
     }), /*#__PURE__*/React.createElement("span", null, it.label))));
   }))) : null, card ? /*#__PURE__*/React.createElement("div", {
+    className: "hq-card",
     style: {
       ...panel,
       right: 12,
@@ -4033,6 +4048,115 @@ function App() {
     target: "_blank",
     rel: "noopener noreferrer",
     style: linkStyle
-  }, l.t + " \u2192"))) : null));
+  }, l.t + " \u2192"))) : null
+, /*#__PURE__*/React.createElement("div", {
+  className: "hq-mbar"
+}, /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  className: "hq-mpill",
+  "aria-label": "Open controls menu",
+  "aria-expanded": menu ? "true" : "false",
+  onClick: () => setMenu(true)
+}, "\u2630")), menu ? /*#__PURE__*/React.createElement("div", {
+  className: "hq-msheet",
+  role: "dialog",
+  "aria-label": "HQ controls"
+}, /*#__PURE__*/React.createElement("div", {
+  className: "hq-msheet-h"
+}, /*#__PURE__*/React.createElement("strong", null, "AssetTales HQ \u00B7 Controls"), /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  className: "hq-mx",
+  "aria-label": "Close controls",
+  onClick: () => setMenu(false)
+}, "\u00D7")), /*#__PURE__*/React.createElement("div", {
+  className: "hq-msheet-b"
+}, /*#__PURE__*/React.createElement("div", {
+  className: "hq-mstats"
+}, postedCount + " Posted" + sep + waitingCount + " Waiting" + sep + apprCount + " Need Approval" + sep + botCount + " Bots", /*#__PURE__*/React.createElement("br", null), "Next post in " + fmtCd(nx.at - now) + " (" + nx.title + ", " + nx.label + " Israel time)"), /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  className: "hq-mrow hq-mamber",
+  onClick: () => {
+    setMenu(false);
+    select("approvals", true);
+  }
+}, "Waiting for You (" + apprCount + ")"), /*#__PURE__*/React.createElement("div", {
+  className: "hq-mlabel"
+}, "Camera views"), /*#__PURE__*/React.createElement("div", {
+  className: "hq-mgrid"
+}, Object.keys(PRESETS).map(n => /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  key: n,
+  className: "hq-mrow" + (preset === n ? " on" : ""),
+  onClick: () => {
+    setTour(false);
+    goPreset(n);
+    setMenu(false);
+  }
+}, n))), /*#__PURE__*/React.createElement("div", {
+  className: "hq-mlabel"
+}, "Animation"), /*#__PURE__*/React.createElement("div", {
+  className: "hq-mgrid"
+}, /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  className: "hq-mrow" + (tour ? " on" : ""),
+  onClick: () => setTour(!tour)
+}, "Auto-Tour" + (tour ? " \u2713" : "")), /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  className: "hq-mrow" + (auto ? " on" : ""),
+  onClick: () => setAuto(!auto)
+}, "Auto-Orbit" + (auto ? " \u2713" : "")), /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  className: "hq-mrow" + (flow ? " on" : ""),
+  onClick: () => setFlow(!flow)
+}, "Pipeline Flow" + (flow ? " \u2713" : "")), /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  className: "hq-mrow",
+  onClick: () => {
+    launchReq = true;
+    setMenu(false);
+  }
+}, "Launch Post"), /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  className: "hq-mrow" + (mfeed ? " on" : ""),
+  onClick: () => {
+    setMfeed(!mfeed);
+    setMenu(false);
+  }
+}, mfeed ? "Hide Live Activity" : "Show Live Activity")), /*#__PURE__*/React.createElement("div", {
+  className: "hq-mlabel"
+}, "Lighting"), /*#__PURE__*/React.createElement("div", {
+  className: "hq-mgrid"
+}, MOODS.map((m, i) => /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  key: m,
+  className: "hq-mrow" + (mood === i ? " on" : ""),
+  onClick: () => setMood(i)
+}, m))), /*#__PURE__*/React.createElement("div", {
+  className: "hq-mlabel"
+}, "Find & pages"), /*#__PURE__*/React.createElement("div", {
+  className: "hq-mgrid"
+}, /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  className: "hq-mrow",
+  onClick: () => {
+    setMenu(false);
+    setDrawer(true);
+  }
+}, "Find books & bots"), /*#__PURE__*/React.createElement("a", {
+  className: "hq-mrow",
+  href: "/dashboard/control.html"
+}, "Control Room"), /*#__PURE__*/React.createElement("a", {
+  className: "hq-mrow",
+  href: "/dashboard/classic.html?classic=1"
+}, "Classic view"), /*#__PURE__*/React.createElement("button", {
+  type: "button",
+  className: "hq-mrow",
+  onClick: () => {
+    var b = document.getElementById("hqout");
+    if (b) b.click();
+  }
+}, "Sign out")), /*#__PURE__*/React.createElement("div", {
+  className: "hq-mstats"
+}, "Drag to orbit" + sep + "use + / \u2212 to zoom" + sep + "tap any book, bot or the tray" + sep + "data as of " + DATA.asOf))) : null));
 }
 window.__assettalesRoot = ReactDOM.createRoot(document.getElementById("root")); window.__assettalesApp = App; window.__assettalesRoot.render(React.createElement(App));
