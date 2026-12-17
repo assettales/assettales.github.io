@@ -1,9 +1,9 @@
 {
-  "versionName": "3.12",
-  "versionCode": 27,
+  "versionName": "3.13",
+  "versionCode": 28,
   "minSupported": "1.9",
-  "apkUrl": "https://assettales.github.io/app/assettales-3.12.apk",
-  "notes": "Adds built-in Android Default Browser + Custom Tabs support inside AssetTales (with Open/Cancel confirmation prompts on external links and OAuth return callbacks), plus built-in sign-in WebView.",
-  "sha256": "38482631c1e1c12ce474e2de4c6a301c02354889220bc8594cf7a6ed73e526dc",
-  "bytes": 250671
+  "apkUrl": "https://assettales.github.io/app/assettales-3.13.apk",
+  "notes": "3D Manhattan HQ dashboard only (browser stripped out).",
+  "sha256": "16f5b82f142b0a18f09f195b2c2d65784752ca54e9b3daac2d37c9e89ac0d59f",
+  "bytes": 49843
 }
