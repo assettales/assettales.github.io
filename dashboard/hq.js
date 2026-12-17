@@ -3426,22 +3426,73 @@ function App() {
       const r = cv.getBoundingClientRect();
       return [ev.clientX - r.left, ev.clientY - r.top];
     };
-    const down = ev => {
-      const [x, y] = local(ev);
-      drag = {
-        x,
-        y,
+    const pts = new Map();
+    let pinch = null;
+    let pinched = false;
+    const rebase = () => {
+      const p = pts.values().next().value;
+      drag = p ? {
+        x: p.x,
+        y: p.y,
         yaw: goalRef.current.yaw,
         pitch: goalRef.current.pitch,
-        moved: false
+        moved: true
+      } : null;
+    };
+    const span = () => {
+      const it = pts.values();
+      const a = it.next().value,
+        b = it.next().value;
+      return {
+        d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+        mx: (a.x + b.x) / 2,
+        my: (a.y + b.y) / 2
       };
+    };
+    const down = ev => {
+      const [x, y] = local(ev);
+      pts.set(ev.pointerId, {
+        x,
+        y
+      });
       try {
         cv.setPointerCapture(ev.pointerId);
       } catch (err) {/* ignore */}
+      if (pts.size === 1) {
+        pinched = false;
+        drag = {
+          x,
+          y,
+          yaw: goalRef.current.yaw,
+          pitch: goalRef.current.pitch,
+          moved: false
+        };
+      } else if (pts.size === 2) {
+        const s = span();
+        pinch = {
+          d: s.d,
+          dist: goalRef.current.dist
+        };
+        pinched = true;
+        drag = null;
+        setTour(false);
+        envRef.current.hov = null;
+        setTip(null);
+      }
     };
     const move = ev => {
       const [x, y] = local(ev);
-      if (drag) {
+      if (pts.has(ev.pointerId)) pts.set(ev.pointerId, {
+        x,
+        y
+      });
+      if (pinch && pts.size >= 2) {
+        const s = span();
+        const g = goalRef.current;
+        g.dist = Math.max(3.5, Math.min(80, pinch.dist * (pinch.d / s.d)));
+        return;
+      }
+      if (drag && pts.size <= 1) {
         const dx = x - drag.x,
           dy = y - drag.y;
         if (Math.abs(dx) + Math.abs(dy) > 5 && !drag.moved) {
@@ -3455,6 +3506,7 @@ function App() {
         }
         return;
       }
+      if (ev.pointerType === "touch") return;
       const id = pick(hitsRef.current, x, y);
       envRef.current.hov = id;
       cv.style.cursor = id ? "pointer" : "grab";
@@ -3470,12 +3522,33 @@ function App() {
     };
     const up = ev => {
       const [x, y] = local(ev);
-      if (drag && !drag.moved) {
+      const wasPinch = pinched;
+      pts.delete(ev.pointerId);
+      if (pinch) {
+        if (pts.size >= 2) {
+          const s = span();
+          pinch = {
+            d: s.d,
+            dist: goalRef.current.dist
+          };
+        } else {
+          pinch = null;
+          rebase();
+        }
+        cv.style.cursor = "grab";
+        return;
+      }
+      if (pts.size > 0) return;
+      if (drag && !drag.moved && !wasPinch && ev.type !== "pointercancel") {
         const id = pick(hitsRef.current, x, y);
         select(id, id !== null);
       }
       drag = null;
+      pinched = false;
       cv.style.cursor = "grab";
+    };
+    const touchGuard = ev => {
+      if (ev.touches && ev.touches.length >= 2 && ev.cancelable) ev.preventDefault();
     };
     const leave = () => {
       envRef.current.hov = null;
@@ -3491,6 +3564,13 @@ function App() {
     cv.addEventListener("pointermove", move);
     cv.addEventListener("pointerup", up);
     cv.addEventListener("pointerleave", leave);
+    cv.addEventListener("pointercancel", up);
+    cv.addEventListener("touchstart", touchGuard, {
+      passive: false
+    });
+    cv.addEventListener("touchmove", touchGuard, {
+      passive: false
+    });
     cv.addEventListener("wheel", wheel, {
       passive: false
     });
@@ -3528,6 +3608,9 @@ function App() {
       cv.removeEventListener("pointermove", move);
       cv.removeEventListener("pointerup", up);
       cv.removeEventListener("pointerleave", leave);
+      cv.removeEventListener("pointercancel", up);
+      cv.removeEventListener("touchstart", touchGuard);
+      cv.removeEventListener("touchmove", touchGuard);
       cv.removeEventListener("wheel", wheel);
     };
   }, [select]);
@@ -4157,6 +4240,6 @@ function App() {
   }
 }, "Sign out")), /*#__PURE__*/React.createElement("div", {
   className: "hq-mstats"
-}, "Drag to orbit" + sep + "use + / \u2212 to zoom" + sep + "tap any book, bot or the tray" + sep + "data as of " + DATA.asOf))) : null));
+}, "Drag to orbit" + sep + "pinch or use + / \u2212 to zoom" + sep + "tap any book, bot or the tray" + sep + "data as of " + DATA.asOf))) : null));
 }
 window.__assettalesRoot = ReactDOM.createRoot(document.getElementById("root")); window.__assettalesApp = App; window.__assettalesRoot.render(React.createElement(App));
