@@ -1,9 +1,9 @@
 {
-  "versionName": "3.11",
-  "versionCode": 26,
+  "versionName": "3.12",
+  "versionCode": 27,
   "minSupported": "1.9",
-  "apkUrl": "https://assettales.github.io/app/assettales-3.11.apk",
-  "notes": "Restores the native AssetTales dashboard, adds Browser & Diagnostics, and adds 1-tap Install Browser for AssetTales Browser v1.0 (so Grok Bot can open a real browser on your phone).",
-  "sha256": "cbc43baf9998c1627cc654df700da594391b308e7154525384f8d6c469e17075",
+  "apkUrl": "https://assettales.github.io/app/assettales-3.12.apk",
+  "notes": "Adds built-in Android Default Browser + Custom Tabs support inside AssetTales (with Open/Cancel confirmation prompts on external links and OAuth return callbacks), plus built-in sign-in WebView.",
+  "sha256": "38482631c1e1c12ce474e2de4c6a301c02354889220bc8594cf7a6ed73e526dc",
   "bytes": 250671
 }
