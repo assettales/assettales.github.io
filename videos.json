@@ -1,6 +1,34 @@
 {
-  "updated": "2026-12-17T17:12:34Z",
+  "updated": "2026-12-18T04:54:35Z",
   "videos": [
+    {
+      "id": "NJVSM8hOWUw",
+      "title": "Play-Doh Was Invented to Clean Wallpaper | Accident #5",
+      "company": "Play-Doh",
+      "slug": "play-doh",
+      "published": "2026-12-18T00:00:20+00:00",
+      "summary": "Play-Doh cleaned wallpaper in the 1930s. For about twenty years it was sold only as wallpaper cleaner, until a teacher tried the dough with her class. It launched as Play-Doh in 1956 and has since sold billions of cans.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=NJVSM8hOWUw",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7720145912453942534",
+        "x": "https://x.com/assettales/status/2133713861656433114",
+        "facebook": "https://www.facebook.com/reel/1881008842931339"
+      }
+    },
+    {
+      "id": "MRlVihXFITI",
+      "title": "Apple Wrote Off $375 Million on NeXT | Comeback #3",
+      "company": "Apple & NeXT",
+      "slug": "apple-next",
+      "published": "2026-12-17T16:30:30+00:00",
+      "summary": "Apple wrote off $375 million on NeXT, yet the software it bought went on to underpin the Mac, iPhone and iPad. On 20 December 1996, Apple announced it would buy NeXT for $400 million, the company Steve Jobs started after leaving Apple in 1985. The deal also brought Steve Jobs back to Apple.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=MRlVihXFITI",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7720112385503022354",
+        "x": "https://x.com/assettales/status/2133600613456093324",
+        "facebook": "https://www.facebook.com/reel/1522489396610545"
+      }
+    },
     {
       "id": "bM1a6jeoJI0",
       "title": "Nikon D850: The Camera That Did Both",
