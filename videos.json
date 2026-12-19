@@ -1,6 +1,34 @@
 {
-  "updated": "2026-12-18T04:54:35Z",
+  "updated": "2026-12-19T17:30:00Z",
   "videos": [
+    {
+      "id": "lv5pXozp4oo",
+      "title": "Why Did Zippo Name Its Lighter After the Zipper?",
+      "company": "Zippo",
+      "slug": "zippo",
+      "published": "2026-12-19T16:30:22+00:00",
+      "summary": "In 1932, George Blaisdell watched a friend struggle with a clumsy Austrian lighter outside a Pennsylvania country club. He kept its windproof flame, redesigned it into a sturdy brass case, and named it Zippo because he liked the sound of the zipper. Priced at $1.95 in 1933, it came with a promise that still stands: it works, or we fix it free.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=lv5pXozp4oo",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7720592752093744392",
+        "x": "https://x.com/assettales/status/2134325388147040336",
+        "facebook": "https://www.facebook.com/reel/1735298004864382"
+      }
+    },
+    {
+      "id": "F2Som4_DNzU",
+      "title": "Poundland Sold Everything for £1. Then It Was Sold for £1.",
+      "company": "Poundland",
+      "slug": "poundland",
+      "published": "2026-12-18T14:22:12+00:00",
+      "summary": "Poundland began by selling everything for £1: every item, one price. In 1990, Steve Smith opened the first shop in Burton upon Trent, and on its very first day it took £13,000. In June 2025, Poundland was itself sold for a nominal £1, and on 25 November 2026 it entered administration.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=F2Som4_DNzU",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7720567380606209300",
+        "x": "https://x.com/assettales/status/2133930784922775644",
+        "facebook": "https://www.facebook.com/reel/1952173419131460"
+      }
+    },
     {
       "id": "NJVSM8hOWUw",
       "title": "Play-Doh Was Invented to Clean Wallpaper | Accident #5",
@@ -107,7 +135,7 @@
     {
       "id": "ebztJ9vj7bI",
       "title": "McDonald's Fired Its Own Carhops (1948)",
-      "company": "McDonald\u2019s",
+      "company": "McDonald’s",
       "slug": "mcdonalds",
       "published": "2026-12-12T16:27:20+00:00",
       "summary": "In 1948 the McDonald brothers closed for three months, let go all 20 carhops and turned the kitchen into an assembly line: 15-cent burgers in 30 seconds.",
@@ -272,7 +300,7 @@
     {
       "id": "mk_YWF6iQPQ",
       "title": "Toys \"R\" Us Paid $400M a Year in Debt Interest, Then Closed",
-      "company": "Toys \u201cR\u201d Us",
+      "company": "Toys “R” Us",
       "slug": "toys-r-us",
       "published": "2026-11-30T19:28:57+00:00",
       "summary": "Toys \"R\" Us began in 1948 as a baby furniture shop. After a $6.6 billion buyout it paid about $400 million a year in interest, and in 2018 it closed every US store.",
