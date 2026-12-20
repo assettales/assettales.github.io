@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-19T17:30:00Z",
+  "updated": "2026-12-20T00:20:00Z",
   "videos": [
+    {
+      "id": "p1nsFFQ1YS0",
+      "title": "Why Did Polaroid Begin With a 3-Year-Old's Question?",
+      "company": "Polaroid",
+      "slug": "polaroid",
+      "published": "2026-12-20T00:00:36+00:00",
+      "summary": "In December 1943, on a holiday in Santa Fe, inventor Edwin Land photographed his three-year-old daughter, Jennifer, and she asked why she couldn't see her picture right away. He pictured a camera that developed its own photo on the spot, and from 1943 to 1946 he and his team worked in secret to shrink a wet darkroom into a sheet of film. In November 1948, the Polaroid Land Camera went on sale in Boston, and all 56 cameras at the demonstration sold out.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=p1nsFFQ1YS0",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7720615429873487105",
+        "x": "https://x.com/assettales/status/2134438640147214723",
+        "facebook": "https://www.facebook.com/reel/3117045021966493"
+      }
+    },
     {
       "id": "lv5pXozp4oo",
       "title": "Why Did Zippo Name Its Lighter After the Zipper?",
