@@ -1,6 +1,19 @@
 {
-  "updated": "2026-12-20T00:20:00Z",
+  "updated": "2026-12-20T17:25:00Z",
   "videos": [
+    {
+      "id": "GCzolCcNEOQ",
+      "title": "Post-it Notes Began as a Failed Glue | Accident #4",
+      "company": "Post-it",
+      "slug": "post-it",
+      "published": "2026-12-20T16:30:25+00:00",
+      "summary": "In 1968, 3M chemist Spencer Silver was trying to make a super-strong glue, but got the opposite: an adhesive made of tiny acrylic spheres that sticks lightly and peels off clean. In 1974, 3M developer Art Fry was singing in his church choir when his paper bookmark slipped out of his hymn book, and the weak glue could hold it in place without hurting the page. After a disappointing 1977 test run under the name Press 'n Peel, Post-it Notes launched across the US in 1980.",
+      "platforms": {
+        "youtube": "https://www.youtube.com/shorts/GCzolCcNEOQ",
+        "tiktok": "https://www.tiktok.com/@assettales/video/7719445425626959124",
+        "x": "https://x.com/assettales/status/2134687776717021433"
+      }
+    },
     {
       "id": "p1nsFFQ1YS0",
       "title": "Why Did Polaroid Begin With a 3-Year-Old's Question?",
