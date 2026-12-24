@@ -2,11 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://assettales.github.io/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://assettales.github.io/stories/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://assettales.github.io/stories/taco-bell/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://assettales.github.io/stories/starbucks/</loc>
@@ -130,7 +134,7 @@
   </url>
   <url>
     <loc>https://assettales.github.io/books/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://assettales.github.io/about/</loc>
