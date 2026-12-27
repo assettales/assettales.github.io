@@ -1,9 +1,9 @@
 {
-  "versionName": "3.13",
-  "versionCode": 28,
+  "versionName": "3.14",
+  "versionCode": 29,
   "minSupported": "1.9",
-  "apkUrl": "https://assettales.github.io/app/assettales-3.13.apk",
-  "notes": "3D Manhattan HQ dashboard only (browser stripped out).",
-  "sha256": "16f5b82f142b0a18f09f195b2c2d65784752ca54e9b3daac2d37c9e89ac0d59f",
-  "bytes": 49843
+  "apkUrl": "https://assettales.github.io/app/assettales-3.14.apk",
+  "notes": "Re-enables built-in Android Default Browser + Custom Tabs inside AssetTales for Grok Bot sign-in.",
+  "sha256": "9660b8b9259c9720b93b45e6031155f7ce22fcf605ca59638b15601ee9b3a7d8",
+  "bytes": 250671
 }
